@@ -1,10 +1,11 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useApp } from '../AppContext'
 import Icon from '../components/Icon'
 import { Avatar } from '../components/Avatar'
 import { ProgressBar } from '../components/primitives'
 import { useSheetDrag } from '../lib/useSheetDrag'
 import { REFERRAL, INVITE_PERKS } from '../data/invites'
+import { lienInvitation, mesInvitations } from '../lib/membre'
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
@@ -17,9 +18,28 @@ function validEmail(v) {
    exercer. » Deux membres qui te cooptent ouvrent le Cercle. */
 export default function InviteSheet({ onClose }) {
   const {
-    plan, invites, sendInvite, referralJoined,
-    teammates, inviteTeammate, openPlans, showToast,
+    plan, invites: invitesDemo, sendInvite, referralJoined: rejointsDemo,
+    teammates, inviteTeammate, openPlans, showToast, membre, estDemo,
   } = useApp()
+
+  /* Le vrai membre : son code vient de la base du site, et la liste est celle
+     des personnes entrées avec ce code. La démo garde ses exemples. */
+  const lien = estDemo ? REFERRAL.url : lienInvitation(membre.invitation)
+  const [vraies, setVraies] = useState(null)
+  useEffect(() => {
+    if (estDemo) return
+    let vivant = true
+    mesInvitations(membre).then((r) => { if (vivant && r.invites) setVraies(r.invites) })
+    return () => { vivant = false }
+  }, [estDemo, membre])
+  const invites = estDemo
+    ? invitesDemo
+    : (vraies || []).map((i, n) => ({
+      id: `i-${n}`, name: `${i.prenom} ${i.nom}`, status: 'joined',
+      context: [i.fonction, i.entreprise].filter(Boolean).join(', '),
+      date: new Date(i.le).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' }),
+    }))
+  const referralJoined = estDemo ? rejointsDemo : invites.length
   const drag = useSheetDrag(onClose)
   const [view, setView] = useState('email')
   const [email, setEmail] = useState('')
@@ -28,12 +48,12 @@ export default function InviteSheet({ onClose }) {
   const isCercle = plan === 'cercle'
 
   function copyLink() {
-    try { navigator.clipboard?.writeText(REFERRAL.url) } catch { /* presse-papier indisponible */ }
-    showToast('Lien de cooptation copié')
+    try { navigator.clipboard?.writeText(lien) } catch { /* presse-papier indisponible */ }
+    showToast('Lien d’invitation copié')
   }
   function shareLink() {
     if (navigator.share) {
-      navigator.share({ title: 'Un dossard R.O.I pour toi', text: 'Une course par an, un réseau toute l’année. Je t’invite.', url: REFERRAL.url }).catch(() => {})
+      navigator.share({ title: 'Je t’invite à R.O.I.', text: 'Une course le matin, des affaires l’après-midi. Mon invitation vaut justificatif.', url: lien }).catch(() => {})
     } else {
       copyLink()
     }
@@ -41,7 +61,11 @@ export default function InviteSheet({ onClose }) {
   function submitInvite(e) {
     e.preventDefault()
     if (!validEmail(email)) { showToast('E-mail invalide'); return }
-    sendInvite(email.trim())
+    if (estDemo) { sendInvite(email.trim()); setEmail(''); return }
+    // L'app n'envoie pas d'e-mail : elle ouvre le tien, avec le lien déjà écrit.
+    const objet = encodeURIComponent('Je t’invite à R.O.I.')
+    const corps = encodeURIComponent(`Une course le matin, des affaires l’après-midi : Édition 01, Paris La Défense.\n\nMon invitation vaut justificatif. Ouvre ce lien pour entrer :\n${lien}`)
+    window.location.href = `mailto:${email.trim()}?subject=${objet}&body=${corps}`
     setEmail('')
   }
   function submitTeammate(e) {
@@ -82,7 +106,7 @@ export default function InviteSheet({ onClose }) {
                 <div className="truncate text-[14.5px] font-medium text-fg">{inv.name || inv.email}</div>
                 <div className="mt-0.5 truncate text-[13px] text-fg-muted">{inv.context} · {inv.date}</div>
               </div>
-              <span className={`tag shrink-0 ${joined ? 'on' : ''}`}>{joined ? 'Dossard pris' : 'Envoyée'}</span>
+              <span className={`tag shrink-0 ${joined ? 'on' : ''}`}>{joined ? 'Entré' : 'Envoyée'}</span>
             </div>
           )
         })}
@@ -106,8 +130,8 @@ export default function InviteSheet({ onClose }) {
             </button>
           </div>
           <p className="aide mt-2">
-            Un seul critère : la personne doit exercer une activité. Ton invitation lui tient lieu de justificatif —
-            elle n’a plus qu’à prendre son dossard sur le site. Et si deux personnes t’invitent, le Cercle s’ouvre pour toi.
+            Un seul critère : la personne doit exercer une activité professionnelle. Ton invitation lui tient lieu de
+            justificatif, et la fait entrer dans l’app avec son profil.
           </p>
           <div className="mt-3 flex divide-x divide-line border border-line">
             {tabs.map((t) => (
@@ -134,8 +158,8 @@ export default function InviteSheet({ onClose }) {
                   <label htmlFor="coopte-mail">Son adresse e-mail</label>
                   <input id="coopte-mail" type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="prenom@entreprise.com" autoComplete="email" inputMode="email" />
                 </div>
-                <p className="mt-2 text-[13px] leading-snug text-fg-muted">La personne reçoit ton invitation et prend son dossard sur le site, en cinq minutes.</p>
-                <button type="submit" className="btn btn-impact btn-sm mt-3 w-full justify-between"><span>Envoyer l’invitation</span><span className="arr">→</span></button>
+                <p className="mt-2 text-[13px] leading-snug text-fg-muted">Ton application de mail s’ouvre avec ton lien d’invitation. La personne entre dans l’app en une minute.</p>
+                <button type="submit" className="btn btn-impact btn-sm mt-3 w-full justify-between"><span>Écrire l’invitation</span><span className="arr">→</span></button>
               </form>
 
               {/* Ce que ça ouvre : trois cellules du cadre */}
@@ -160,10 +184,10 @@ export default function InviteSheet({ onClose }) {
               {/* Lien & partage */}
               <section className="border border-line p-4">
                 <div className="champ">
-                  <span className="lbl">Ton lien de cooptation</span>
-                  <div className="input-ligne truncate font-mono text-[12px] text-fg" style={{ padding: '9px 0' }}>{REFERRAL.url}</div>
+                  <span className="lbl">Ton lien d’invitation{!estDemo && membre.invitation ? ` · code ${membre.invitation}` : ''}</span>
+                  <div className="input-ligne truncate font-mono text-[12px] text-fg" style={{ padding: '9px 12px' }}>{lien}</div>
                 </div>
-                <p className="mt-2 text-[13px] leading-snug text-fg-muted">Envoie-le comme tu veux. L’invitation reste reliée à ton nom ; le dossard se prend ensuite sur le site.</p>
+                <p className="mt-2 text-[13px] leading-snug text-fg-muted">Envoie-le comme tu veux. Qui l’ouvre entre dans l’app à ton invitation ; son dossier se complète ensuite sur le site.</p>
                 <div className="mt-3 grid grid-cols-2 gap-2">
                   <button onClick={copyLink} className="btn btn-ghost btn-sm justify-center"><Icon name="copy" className="h-4 w-4" /><span>Copier</span></button>
                   <button onClick={shareLink} className="btn btn-impact btn-sm justify-center"><Icon name="share" className="h-4 w-4" /><span>Partager</span></button>

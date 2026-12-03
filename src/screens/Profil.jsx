@@ -3,7 +3,7 @@ import Icon from '../components/Icon'
 import { SectionTitle, PlanBadge, Tuile } from '../components/primitives'
 import { CURRENT_USER } from '../data/user'
 import { SERVICES } from '../data/integrations'
-import { EDITION, EDITION_PILOTE, numeroDossard, distanceById } from '../data/race'
+import { EDITION, numeroDossard, distanceById } from '../data/race'
 import { dateLongue } from '../data/plans'
 import { initials } from '../lib/avatar'
 
@@ -26,9 +26,11 @@ export default function Profil() {
     showToast, openEditProfile, replayOnboarding, openIntegrations, integrations,
     profile, resetDemo, plan, planMeta, openPlans, openInvite, referralJoined,
     meetings, openAgenda, eco, toggleEco, openRace, openPipeline, openRoiInfo, pipeline,
-    etatAbo, simulerExpiration, simulerFinisher, openNews, openLegal, openSuppression, bloques, debloquer, estNatif,
+    etatAbo, simulerExpiration, openNews, openLegal, openSuppression, bloques, debloquer, estNatif,
+    membre, estDemo, quitter,
   } = useApp()
   const u = CURRENT_USER
+  const preinscrit = u.dossard.statut === 'preinscrit'
   const connectes = SERVICES.filter((s) => integrations[s.id]).length
 
   return (
@@ -46,7 +48,7 @@ export default function Profil() {
           </p>
           <p className="mt-px text-[13.5px] text-fg-faint">{u.location} · {EDITION.label}</p>
           <p className="mt-1.5 text-[13.5px] text-fg-muted">
-            Dossard n° <b className="font-semibold tabular-nums text-fg">{numeroDossard(u.dossard.numero)}</b>
+            {preinscrit ? 'Préinscription n° ' : 'Dossard n° '}<b className="font-semibold tabular-nums text-fg">{numeroDossard(u.dossard.numero)}</b>
             {' '}· {distanceById(u.dossard.distance).label}
           </p>
         </div>
@@ -60,6 +62,19 @@ export default function Profil() {
       </div>
 
       {/* ---- Ce que tu as déjà couru : le laissez-passer ---- */}
+      {/* Avant la première édition : comment tu es entré. Après : tes courses. */}
+      {u.editions.length === 0 ? (
+        <section className="mt-[26px]">
+          <SectionTitle>Ton entrée</SectionTitle>
+          <div className="border-2 border-line p-[18px]">
+            <p className="text-[15.5px] font-semibold">{u.joined}</p>
+            <p className="mt-2 text-[13.5px] leading-snug text-fg-muted">
+              {EDITION.label}, {EDITION.lieu}, {EDITION.mois.toLowerCase()}. Tes courses s’afficheront ici après la ligne d’arrivée.
+              {membre?.reference && !estDemo ? ` Référence ${membre.reference}.` : ''}
+            </p>
+          </div>
+        </section>
+      ) : (
       <section className="mt-[26px]">
         <SectionTitle>Tes courses</SectionTitle>
         <div className="flex flex-col gap-2.5">
@@ -85,11 +100,9 @@ export default function Profil() {
               <p className="mt-3.5 border-t border-line-soft pt-3 text-[13.5px] leading-snug text-fg-muted">{e.note}</p>
             </div>
           ))}
-          <p className="text-[13px] leading-snug text-fg-faint">
-            C’est {EDITION_PILOTE.nom} qui t’ouvre l’app : sans une ligne franchie, on n’entre pas.
-          </p>
         </div>
       </section>
+      )}
 
       {/* ---- Ce que tu cherches : la seule chose que les autres lisent ---- */}
       <section className="mt-[26px]">
@@ -160,14 +173,14 @@ export default function Profil() {
             </button>
           </div>
 
-          {!estNatif && <LigneReglage icon="refresh" label="Réinitialiser la démo" onClick={resetDemo} />}
+          {!estNatif && estDemo && <LigneReglage icon="refresh" label="Réinitialiser la démo" onClick={resetDemo} />}
           <LigneReglage icon="x" label="Supprimer mon compte" onClick={openSuppression} />
         </div>
       </section>
 
       {/* ---- Démo : voir les deux états d'accès tels qu'ils sont ---- */}
-      {!estNatif && <section className="mt-[26px]">
-        <SectionTitle help="L’app n’a pas de compte : ces deux interrupteurs montrent ce que voit quelqu’un dont l’abonnement a expiré, ou qui n’a encore couru aucun R.O.I.">
+      {!estNatif && estDemo && <section className="mt-[26px]">
+        <SectionTitle help="Cet interrupteur montre ce que voit quelqu’un dont l’abonnement a expiré.">
           Aperçu des états
         </SectionTitle>
         <div>
@@ -184,27 +197,14 @@ export default function Profil() {
               <span className={`inter ${etatAbo.statut === 'expire' ? 'on' : ''}`} aria-hidden />
             </button>
           </div>
-          <div className="flex w-full items-center gap-3.5 border-b border-line-soft px-0.5 py-[15px]">
-            <Icon name="flag" className="h-[19px] w-[19px] shrink-0 text-fg-muted" />
-            <span className="min-w-0 flex-1 text-[15px] font-medium">Compte sans édition courue</span>
-            <button
-              onClick={simulerFinisher}
-              role="switch"
-              aria-checked={false}
-              aria-label="Simuler un compte sans édition courue"
-              className="shrink-0 tap"
-            >
-              <span className="inter" aria-hidden />
-            </button>
-          </div>
         </div>
       </section>}
 
       <button
-        onClick={() => showToast('À bientôt')}
+        onClick={quitter}
         className="mt-6 flex w-full items-center justify-center gap-2 py-3 text-[14px] font-medium text-fg-faint tap"
       >
-        <Icon name="logout" className="h-[18px] w-[18px]" /> Se déconnecter
+        <Icon name="logout" className="h-[18px] w-[18px]" /> {estDemo ? 'Quitter la démo' : 'Quitter cet appareil'}
       </button>
     </div>
   )

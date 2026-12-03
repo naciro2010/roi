@@ -1,20 +1,17 @@
 /* ==========================================================================
    R.O.I — RUN ON INVESTMENT · L'édition
-   La course annuelle, fin novembre : Édition 01, Paris La Défense, samedi
-   27 novembre 2027. Une course le matin (5, 10 ou 21,1 km), un après-midi
-   entier dans l'Arena. Puis chaque année, à la même période.
+   Édition 01, Paris La Défense, septembre 2027. Une course le matin (5, 10 ou
+   21,1 km), un après-midi entier dans l'Arena.
 
-   Avant elle, une pré-édition : LA PILOTE (novembre 2025, Bois de Vincennes,
-   380 finishers). C'est elle qui sert de laissez-passer — l'app est réservée
-   à celles et ceux qui ont déjà couru un R.O.I (voir data/user.js).
-
-   Ces données sont celles du site (runoninvest.fr) : distances, vagues,
-   formules, programme. L'inscription se fait SUR LE SITE — l'app lit le
-   dossier, elle ne le crée jamais (voir lib/dossier.js).
+   Ces données sont celles du site (runoninvest.fr) : date, lieu, distances,
+   vagues, programme. Le site est la référence : ce fichier le suit, mot pour
+   mot quand c'est possible. Le jour exact n'est pas encore annoncé : l'app dit
+   « septembre 2027 », comme le site, et n'invente pas de date.
    ========================================================================== */
+import { SITE_URL as SITE } from '../lib/membre'
 
-/* Le site : la source de vérité de l'inscription. */
-export const SITE_URL = 'https://runoninvest.fr'
+/* Le site : le backend et la base que l'app partage. */
+export const SITE_URL = SITE
 export const APP_URL = 'https://roi-mvp.up.railway.app'
 
 export function siteUrl(path = '', params) {
@@ -28,18 +25,18 @@ export const EDITION = {
   label: 'Édition 01',
   nom: 'R.O.I — Run On Investment',
   lieu: 'Paris La Défense',
-  arrivee: 'Paris La Défense Arena',
+  arrivee: 'Plénitude Arena',
   depart: 'Grande Arche',
-  // La course est datée : samedi 27 novembre 2027. Le compte à rebours part
-  // de là, et la cadence est annuelle — fin novembre, chaque année.
-  mois: 'Novembre 2027',
-  moisCourt: 'Nov. 2027',
-  jour: 'Samedi 27 novembre 2027',
-  date: '2027-11-27',
-  cadence: 'Chaque année, fin novembre.',
-  jauge: '10 000 décideurs attendus',
+  // Le site annonce le mois, pas encore le jour. Le compte à rebours vise le
+  // 1er septembre et se lit « avant septembre 2027 ».
+  mois: 'Septembre 2027',
+  moisCourt: 'Sept. 2027',
+  jour: 'En septembre 2027',
+  date: '2027-09-01',
+  cadence: 'Chaque année.',
+  jauge: 'Jauge visée : 10 000 participants',
   accroche: "L'impact après la ligne d'arrivée.",
-  manifeste: 'On ne se rencontre jamais aussi bien qu’essoufflé.',
+  manifeste: 'Une course le matin. Des affaires l’après-midi.',
 }
 
 /* ------------------------------------------------------------- la pilote
@@ -71,7 +68,7 @@ export function daysToRace(now = new Date()) {
 }
 
 /* ---------------------------------------------------------------- parcours
-   Boucles tracées autour de Paris La Défense Arena (départ & arrivée). */
+   Boucles indicatives entre la Grande Arche et la Plénitude Arena. */
 export const LOOP_10K = [
   [48.8957, 2.2286], [48.8946, 2.2320], [48.8932, 2.2352], [48.8922, 2.2388],
   [48.8908, 2.2425], [48.8896, 2.2458], [48.8924, 2.2486], [48.8958, 2.2492],
@@ -110,12 +107,12 @@ export const ACCES_RESEAU = 'Accès réseau ■ total'
 export const distanceById = (id) => DISTANCES.find((d) => d.id === String(id)) || DISTANCES[1]
 
 /* -------------------------------------------------------------------- vagues
-   Trois vagues, un tarif qui monte. Les dates vivent aussi dans server.js et
-   index.html côté site — à garder alignées. */
+   Trois vagues, un tarif qui monte. Les dates sont celles du site (index.html,
+   Referentiel.kt) — à garder alignées. */
 export const VAGUES = [
-  { code: 'early', nom: 'Early Bird', prix: 350, fin: '2027-02-28T23:59:59+01:00', periode: 'Jusqu’au 28 février 2027' },
-  { code: 'regulier', nom: 'Régulier', prix: 400, fin: '2027-06-30T23:59:59+02:00', periode: 'Mars → fin juin 2027' },
-  { code: 'last', nom: 'Last Call', prix: 500, fin: null, periode: 'Juillet 2027 → jour J' },
+  { code: 'early', nom: 'Early Bird', prix: 350, fin: '2026-11-30T23:59:59+01:00', periode: 'Jusqu’au 30 novembre 2026' },
+  { code: 'regulier', nom: 'Régulier', prix: 400, fin: '2027-01-31T23:59:59+01:00', periode: 'Jusqu’au 31 janvier 2027' },
+  { code: 'last', nom: 'Last Call', prix: 500, fin: null, periode: 'Février 2027 → jour de la course' },
 ]
 export function vagueCourante(now = Date.now()) {
   return VAGUES.find((v) => !v.fin || now <= Date.parse(v.fin)) || VAGUES[VAGUES.length - 1]
@@ -130,7 +127,7 @@ export const FORMULES = [
   {
     id: 'dossard', n: '01', nom: 'Dossard', pour: 'La journée entière', prix: 'Tarif de la vague', etat: 'Inclus',
     base: 'Early Bird, Régulier ou Last Call : les trois vagues. Même prix quelle que soit la distance.',
-    points: ['Course chronométrée, t-shirt R.O.I, médaille finisher', 'L’arrivée dans l’Arena et le déjeuner des finishers', 'Tout l’après-midi : rencontres de huit minutes, conversations debout, soirée', 'Ton profil dans l’annuaire des participants, le jour J'],
+    points: ['Course chronométrée, t-shirt R.O.I, médaille finisher', 'L’arrivée dans l’Arena et le déjeuner des finishers', 'Tout l’après-midi : rendez-vous acceptés des deux côtés, prises de parole, soirée', 'Ton profil dans l’annuaire des participants, le jour J'],
   },
   {
     id: 'premium', n: '02', nom: 'Premium', pour: 'Le réseau commence avant la ligne', prix: 'Sur demande', etat: 'Sur demande', mise: true,
@@ -160,7 +157,7 @@ export const ETAPES = [
   { id: 'valide', n: '03', titre: 'Validation', texte: 'Réponse sous 48 h ouvrées. S’il manque quelque chose, on te dit précisément quoi.' },
   { id: 'paye', n: '04', titre: 'Paiement', texte: 'Après validation seulement. Le lien de paiement arrive par mail, ton dossard devient définitif.' },
 ]
-export const ETAT_INDEX = { demande: 1, justificatif: 2, valide: 3, paye: 4 }
+export const ETAT_INDEX = { preinscrit: 0, demande: 1, justificatif: 2, valide: 3, paye: 4 }
 
 /* ------------------------------------------------- l'avancement de l'édition
    « Ta route vers l'Édition 01 » : ce qui est fait, ce qui s'ouvre quand.
@@ -192,14 +189,18 @@ export function avancementEdition({ dossard, rdv = 0, now = new Date() } = {}) {
     dossard: {
       fait: !!d?.numero,
       texte: d?.numero
-        ? `Dossard n° ${numeroDossard(d.numero)} — ta place est prise.`
-        : 'Prends ta place : l’inscription se fait sur le site, en cinq minutes.',
+        ? (d.statut === 'preinscrit'
+          ? `Préinscription n° ${numeroDossard(d.numero)} — ta place est gardée, au tarif de ta vague.`
+          : `Dossard n° ${numeroDossard(d.numero)} — ta place est prise.`)
+        : 'Garde ta place : la préinscription se fait sur le site, en une minute.',
     },
     dossier: {
       fait: d?.statut === 'valide' || d?.statut === 'paye',
       texte: d?.statut === 'valide' || d?.statut === 'paye'
         ? 'Justificatif reçu, dossier validé.'
-        : 'Envoie ton Kbis, ton avis SIRENE ou ta cooptation depuis ton espace.',
+        : d?.statut === 'preinscrit'
+          ? 'Complète ton dossier sur le site : un mot de passe, un justificatif, ton temps visé.'
+          : 'Envoie ton Kbis, ton avis SIRENE ou ta cooptation depuis ton espace.',
     },
     distance: {
       fait: !!dist,
@@ -211,13 +212,13 @@ export function avancementEdition({ dossard, rdv = 0, now = new Date() } = {}) {
       fait: !!d?.sas,
       texte: d?.sas
         ? `Sas ${d.sas} — départ par vagues d’allure.`
-        : 'Les sas s’attribuent trois mois avant, sur l’allure que tu annonces.',
+        : 'Ton sas dépend du temps visé que tu indiques en complétant ton dossier sur le site.',
     },
     rdv: {
       fait: rdv > 0,
       texte: rdv > 0
         ? `${rdv} rencontre${rdv > 1 ? 's' : ''} réservée${rdv > 1 ? 's' : ''} pour l’après-midi.`
-        : 'Les huit-minutes de l’après-midi se réservent six semaines avant.',
+        : 'Les rendez-vous de l’après-midi se proposent depuis l’app ; chacun n’existe que si l’autre l’accepte.',
     },
     jourj: {
       fait: jours === 0,
@@ -258,7 +259,7 @@ export const AVANT = {
 }
 export const APRES = {
   titre: 'Le réseau',
-  lead: 'La ligne est dans Paris La Défense Arena. On reprend son souffle, et la journée continue, jusqu’au soir.',
+  lead: 'La ligne est dans la Plénitude Arena. On reprend son souffle, et la journée continue, jusqu’au soir.',
   points: ['Arrivée scénarisée dans l’Arena, café des finishers', 'Ton dossard porte ton nom, ta fonction, ton entreprise', 'Déjeuner par tables, rencontres courtes, conversations debout', 'Dîner des fondateurs et soirée, jusqu’au soir'],
 }
 
@@ -266,7 +267,7 @@ export const APRES = {
 export const PROGRAMME = [
   { t: 'T+00', h: 'Dès 11 h', quoi: 'L’arrivée', texte: 'La ligne est dans l’Arena. On reprend son souffle, on prend un café, et les premières conversations commencent là : en sueur, sans carte de visite.' },
   { t: 'T+01', h: '12 h 30', quoi: 'Le déjeuner des finishers', texte: 'Tables par distance d’abord : on s’assoit avec ceux qui ont couru la même chose. Puis par secteur, si tu préfères. Personne ne déjeune seul.' },
-  { t: 'T+02', h: '14 h', quoi: 'Les rencontres', texte: 'Des rendez-vous de huit minutes, proposés depuis ton profil : recruter, lever, vendre, s’associer. Tu choisis qui, on s’occupe du où. En Premium, tu les réserves des semaines à l’avance.' },
+  { t: 'T+02', h: '14 h', quoi: 'Les rencontres', texte: 'Des rendez-vous proposés depuis ton profil : recruter, lever, vendre, s’associer. Un rendez-vous n’existe que si l’autre personne l’accepte. Un lieu, une heure, pas de durée imposée.' },
   { t: 'T+03', h: '16 h', quoi: 'Les conversations debout', texte: 'Trois prises de parole de quinze minutes, par des fondateurs qui ont couru le matin. Zéro slide. Puis on repart marcher, on repart parler.' },
   { t: 'T+04', h: '18 h', quoi: 'La soirée', texte: 'Le dîner des fondateurs pour les formules Premium et Cercle, la soirée pour tout le monde. Jusqu’au soir, et un peu après.' },
 ]
@@ -299,7 +300,7 @@ export const ACCES = [
 export const LIEU = [
   ['Départ', 'Village et sas de départ au pied de la Grande Arche.'],
   ['Parcours', 'Un tracé fermé entre les tours : esplanade, parvis et dalles. Une ou plusieurs boucles selon la distance.'],
-  ['Arrivée', 'En salle, dans Paris La Défense Arena. La ligne est à l’intérieur.'],
+  ['Arrivée', 'En salle, dans la Plénitude Arena. La ligne est à l’intérieur.'],
   ['Après la ligne', 'Déjeuner, rencontres et soirée dans l’Arena, jusqu’au soir.'],
   ['Venir', 'Métro ligne 1, RER A, Transilien L, station La Défense Grande Arche.'],
 ]
@@ -314,4 +315,4 @@ export const CONTACTS = {
 
 /* Celles et ceux qui courent cette année (aperçu de l'annuaire). */
 export const QUI_COURT = ['Sarah Khalil', 'Marc Dubois', 'Nadia Cherif', 'Léa Fontaine', 'Yanis Benali', 'Claire Moreau']
-export const INSCRITS = 2412
+export const INSCRITS = null

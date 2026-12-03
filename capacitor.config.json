@@ -2,11 +2,11 @@
   "appId": "fr.runoninvest.app",
   "appName": "R.O.I",
   "webDir": "dist",
-  "backgroundColor": "#EFEBE2",
+  "backgroundColor": "#EFEDE8",
   "android": { "allowMixedContent": false },
-  "ios": { "contentInset": "never", "backgroundColor": "#EFEBE2" },
+  "ios": { "contentInset": "never", "backgroundColor": "#EFEDE8" },
   "plugins": {
-    "SplashScreen": { "launchShowDuration": 800, "backgroundColor": "#070707", "showSpinner": false },
-    "StatusBar": { "style": "DARK", "backgroundColor": "#EFEBE2" }
+    "SplashScreen": { "launchShowDuration": 800, "backgroundColor": "#111111", "showSpinner": false },
+    "StatusBar": { "style": "DARK", "backgroundColor": "#EFEDE8" }
   }
 }

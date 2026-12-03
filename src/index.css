@@ -1,12 +1,11 @@
 /* ==========================================================================
-   R.O.I — RUN ON INVESTMENT · L'app · Refonte « simple, claire, fluide »
-   Papier craie · Encre · Orange impact — Archivo variable, et rien d'autre.
+   R.O.I — RUN ON INVESTMENT · L'app · à la charte du site (charte V3)
+   Craie · Encre · Terracotta — Archivo variable, et rien d'autre.
 
-   Deux signaux d'identité seulement : le logotype R■O■I et l'orange #FF4400.
-   Le reste est neutre et calme — fond craie partout, un seul bloc encre par
-   écran, coins souples, aucune ombre, aucun grain, aucune capitale espacée
-   en dehors des titres de section. Les jetons de couleur vivent dans
-   tailwind.config.js ; cette feuille tient les composants partagés.
+   Même identité que runoninvest.fr : titres en Archivo 900 étendu, capitales ;
+   mentions en 600, capitales espacées ; angles droits ; filets d'encre ;
+   boutons en pilule ; le logotype ROI au O en piste. Les jetons de couleur
+   vivent dans tailwind.config.js ; cette feuille tient les composants partagés.
    ========================================================================== */
 
 @font-face {
@@ -33,19 +32,21 @@
 @tailwind utilities;
 
 :root {
-  --craie: #EFEBE2;
-  --craie-2: #E7E1D4;
-  --surface: #F7F5F0;
-  --encre: #131211;
-  --encre-2: #2A2723;
-  --impact: #FF4400;
-  --beton: #6B6558;
-  --muted: #57534A;
-  --texte: #131211;
-  --ligne: rgba(19, 18, 17, 0.1);
-  --separateur: rgba(19, 18, 17, 0.08);
-  --ligne-forte: rgba(19, 18, 17, 0.16);
-  --voile: rgba(19, 18, 17, 0.45);
+  --craie: #EFEDE8;
+  --craie-2: #E3E0D9;
+  --surface: #EFEDE8;
+  --encre: #111111;
+  --encre-2: #111111;
+  --impact: #B5412B;       /* terracotta : accent sur fond clair, aplats */
+  --impact-clair: #D9573C; /* le même accent, lisible sur l'encre */
+  --gris: #8C877E;
+  --beton: #66625A;
+  --muted: #4A4742;
+  --texte: #111111;
+  --ligne: #111111;
+  --separateur: #8C877E;
+  --ligne-forte: #111111;
+  --voile: rgba(17, 17, 17, 0.55);
 }
 
 html,
@@ -75,16 +76,19 @@ body {
   }
 
   /* ---- Titres ----
-     Archivo en graisse normale, casse normale, chasse à 100 %. Plus de
-     capitales étirées : un titre se lit, il ne s'affiche pas. */
-  h1 {
-    font-stretch: 100%;
-    font-weight: 500;
-    line-height: 1.12;
-    letter-spacing: -0.01em;
+     Comme sur le site : Archivo 900 étendu, en capitales, interlettrage
+     serré. Les noms de personnes et les titres de carte (h3) restent en
+     casse normale : on lit un nom, on affiche un titre. */
+  h1,
+  h2 {
+    font-stretch: 125%;
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -0.035em;
+    text-transform: uppercase;
     overflow-wrap: break-word;
+    text-wrap: balance;
   }
-  h2,
   h3 {
     font-stretch: 100%;
     font-weight: 600;
@@ -94,9 +98,9 @@ body {
 
   /* Les capitales qui restent (les titres de section) : Archivo 600,
      légèrement espacé, jamais en mono. */
-  .uppercase:not(h1) {
+  .uppercase:not(h1):not(h2) {
     font-weight: 600;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.14em;
   }
 
   /* ---- Focus clavier ----
@@ -110,9 +114,8 @@ body {
   select:focus-visible,
   [role='button']:focus-visible,
   [tabindex]:focus-visible {
-    outline: 2.5px solid var(--texte);
+    outline: 3px solid var(--impact);
     outline-offset: 2px;
-    border-radius: 6px;
   }
   .surface-hero a:focus-visible,
   .surface-hero button:focus-visible,
@@ -123,10 +126,7 @@ body {
   input,
   textarea,
   select {
-    border-radius: 999px;
-  }
-  textarea {
-    border-radius: 16px;
+    border-radius: 0;
   }
   input::placeholder,
   textarea::placeholder {
@@ -150,11 +150,45 @@ body {
   .surface-hero {
     background: var(--encre);
     color: var(--craie);
-    --texte: #EFEBE2;
-    --muted: rgba(239, 235, 226, 0.7);
-    --beton: rgba(239, 235, 226, 0.6);
-    --ligne: rgba(239, 235, 226, 0.14);
-    --separateur: rgba(239, 235, 226, 0.12);
+    --impact: #D9573C;
+    --texte: #EFEDE8;
+    --muted: rgba(239, 237, 232, 0.7);
+    --beton: rgba(239, 237, 232, 0.6);
+    --ligne: rgba(239, 237, 232, 0.3);
+    --separateur: #8C877E;
+  }
+  /* Sur l'encre, l'accent passe au terracotta clair, comme sur le site. */
+  .surface-hero .text-brand-500,
+  .surface-hero .text-brand {
+    color: #D9573C;
+  }
+  /* Le bloc terracotta : l'aplat du site, texte craie, accent encre. */
+  .surface-terre {
+    background: var(--impact);
+    color: var(--craie);
+    --texte: #EFEDE8;
+    --muted: #EFEDE8;
+    --beton: #EFEDE8;
+    --ligne: #EFEDE8;
+    --separateur: rgba(239, 237, 232, 0.5);
+  }
+  .surface-terre a:focus-visible,
+  .surface-terre button:focus-visible {
+    outline-color: var(--craie);
+  }
+
+  /* ---- Le logotype ROI : R, O en piste à trois couloirs, I. Il prend la
+     couleur du texte ; sa hauteur se règle par `height`. ---- */
+  .logo-roi {
+    display: block;
+    flex: none;
+    height: 20px;
+    width: auto;
+    fill: currentColor;
+  }
+  .logo-roi .piste {
+    fill: none;
+    stroke: currentColor;
   }
   /* Plus de flou ni de barre translucide : la nav et l'en-tête sont craie. */
   .glass,
@@ -166,10 +200,11 @@ body {
   /* ---- Types ---- */
   .display {
     font-family: 'Archivo VF', Archivo, system-ui, sans-serif;
-    font-stretch: 100%;
-    font-weight: 500;
-    line-height: 1.05;
-    letter-spacing: -0.02em;
+    font-stretch: 125%;
+    font-weight: 900;
+    line-height: 0.95;
+    letter-spacing: -0.035em;
+    text-transform: uppercase;
     font-variant-numeric: tabular-nums;
   }
   .titre {
@@ -184,7 +219,7 @@ body {
     font-family: 'Archivo VF', Archivo, system-ui, sans-serif;
     font-weight: 600;
     text-transform: uppercase;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.14em;
   }
   /* La typo évidée disparaît avec le style affiche : un titre est plein. */
   .creuse {
@@ -192,17 +227,17 @@ body {
     -webkit-text-stroke: 0;
   }
 
-  /* ---- Titre de section : 13px/600, capitales, béton ---- */
+  /* ---- Titre de section : la mention du site, 12px/600, capitales espacées, terracotta ---- */
   .tmark,
   .titre-section {
     display: block;
     font-family: 'Archivo VF', Archivo, system-ui, sans-serif;
     font-weight: 600;
-    font-size: 13px;
-    letter-spacing: 0.06em;
+    font-size: 12px;
+    letter-spacing: 0.16em;
     text-transform: uppercase;
-    line-height: 1.3;
-    color: var(--beton);
+    line-height: 1.4;
+    color: var(--impact);
   }
   .tmark {
     display: inline-flex;
@@ -225,9 +260,8 @@ body {
 
   /* ---- Barre d'accent et filet (le damier d'arrivée est retiré) ---- */
   .bar {
-    height: 3px;
+    height: 6px;
     width: 64px;
-    border-radius: 2px;
     background: var(--impact);
   }
   .laligne {
@@ -244,15 +278,15 @@ body {
     gap: 8px;
     font-family: inherit;
     font-weight: 600;
-    font-size: 14px;
+    font-size: 12.5px;
     line-height: 1.2;
-    letter-spacing: 0;
-    text-transform: none;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
     text-decoration: none;
     cursor: pointer;
-    padding: 12px 20px;
+    padding: 14px 22px;
     border-radius: 999px;
-    border: 1px solid transparent;
+    border: 2px solid transparent;
     transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
   }
   /* La flèche des anciens boutons n'a plus lieu d'être : on la masque
@@ -268,17 +302,17 @@ body {
   .btn-impact {
     background: var(--impact);
     border-color: var(--impact);
-    color: #EFEBE2;
+    color: #EFEDE8;
   }
   .btn-encre {
     background: var(--encre);
     border-color: var(--encre);
-    color: #EFEBE2;
+    color: #EFEDE8;
   }
   .surface-hero .btn-encre {
     background: var(--craie);
     border-color: var(--craie);
-    color: #131211;
+    color: #111111;
   }
   /* Un bouton « fait » : gris chaud, non cliquable. */
   .btn-fait,
@@ -299,15 +333,28 @@ body {
   .btn-ghost {
     background: transparent;
     border-color: var(--ligne-forte);
-    color: var(--muted);
+    color: var(--texte);
   }
   .surface-hero .btn-ghost {
-    border-color: rgba(239, 235, 226, 0.3);
+    border-color: var(--craie);
     color: var(--craie);
   }
   .btn-sm {
-    padding: 9px 16px;
-    font-size: 13.5px;
+    padding: 10px 16px;
+    font-size: 11.5px;
+  }
+
+  /* Tout ce qui est pilule et cliquable parle comme un bouton du site :
+     capitales espacées. Les écrans composent leurs boutons en classes
+     utilitaires ; cette règle les accorde sans les réécrire un à un. */
+  button.rounded-full.font-semibold,
+  a.rounded-full.font-semibold,
+  button.rounded-full.font-medium,
+  span.rounded-full.font-medium {
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-size: 12px;
+    font-weight: 600;
   }
 
   /* ---- Couleurs contextuelles : elles basculent avec le fond. ---- */
@@ -328,9 +375,11 @@ body {
     border-bottom: 1px solid var(--separateur);
   }
   .fiche dt {
-    font-size: 13px;
+    font-size: 11.5px;
     font-weight: 600;
-    color: var(--beton);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--impact);
     padding-top: 0.1em;
   }
   .fiche dd {
@@ -358,10 +407,10 @@ body {
     border: 1px solid var(--ligne);
     background: var(--craie);
     font-family: inherit;
-    font-weight: 500;
-    font-size: 13px;
-    letter-spacing: 0;
-    text-transform: none;
+    font-weight: 600;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
     line-height: 1.2;
     color: var(--texte);
     white-space: nowrap;
@@ -373,22 +422,22 @@ body {
   .tag.on {
     background: var(--encre);
     border-color: var(--encre);
-    color: #EFEBE2;
+    color: #EFEDE8;
   }
   .tag.impact {
     background: var(--impact);
     border-color: var(--impact);
-    color: #EFEBE2;
+    color: #EFEDE8;
   }
   .surface-hero .tag {
     background: transparent;
-    border-color: rgba(239, 235, 226, 0.28);
+    border-color: var(--craie);
     color: var(--craie);
   }
   .surface-hero .tag.on {
     background: var(--craie);
     border-color: var(--craie);
-    color: #131211;
+    color: #111111;
   }
 
   /* ---- Rangée de liste : un séparateur en bas, de l'air. ---- */
@@ -404,8 +453,7 @@ body {
 
   /* ---- Carte de contenu : 18 px, un filet, le fond surface. ---- */
   .carte {
-    border-radius: 18px;
-    border: 1px solid var(--ligne);
+    border: 2px solid var(--ligne);
     background: var(--surface);
     padding: 18px;
   }
@@ -413,8 +461,8 @@ body {
     margin-top: 12px;
   }
   .surface-hero .carte {
-    background: rgba(239, 235, 226, 0.06);
-    border-color: rgba(239, 235, 226, 0.14);
+    background: transparent;
+    border-color: var(--craie);
   }
 
   /* ---- Ligne d'action : une pastille, un libellé, une phrase, un chevron. ---- */
@@ -424,8 +472,7 @@ body {
     gap: 14px;
     width: 100%;
     text-align: left;
-    border-radius: 16px;
-    border: 1px solid var(--ligne);
+    border: 2px solid var(--ligne);
     background: var(--surface);
     padding: 16px 18px;
   }
@@ -450,11 +497,11 @@ body {
   .ico.impact {
     background: var(--impact);
     border-color: var(--impact);
-    color: #EFEBE2;
+    color: #EFEDE8;
   }
   .surface-hero .ico {
-    background: rgba(239, 235, 226, 0.1);
-    border-color: rgba(239, 235, 226, 0.2);
+    background: rgba(239, 237, 232, 0.1);
+    border-color: rgba(239, 237, 232, 0.2);
     color: var(--craie);
   }
 
@@ -498,7 +545,7 @@ body {
     border-color: var(--impact);
   }
   .inter.on::after {
-    background: #EFEBE2;
+    background: #EFEDE8;
     transform: translateX(18px);
   }
 
@@ -509,8 +556,7 @@ body {
     gap: 10px;
   }
   .cadre > * {
-    border-radius: 16px;
-    border: 1px solid var(--ligne);
+    border: 2px solid var(--ligne);
     background: var(--surface);
   }
 
@@ -518,9 +564,11 @@ body {
   .champ > label,
   .champ > .lbl {
     display: block;
-    font-size: 13px;
+    font-size: 11.5px;
     font-weight: 600;
-    color: var(--beton);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--texte);
     margin-bottom: 6px;
   }
   .champ input,
@@ -533,27 +581,23 @@ body {
     font-weight: 400;
     color: var(--texte);
     background: var(--surface);
-    border: 1px solid var(--ligne);
-    border-radius: 999px;
-    padding: 11px 16px;
+    border: 2px solid var(--ligne);
+    border-radius: 0;
+    padding: 11px 14px;
     width: 100%;
     min-width: 0;
     -webkit-appearance: none;
     appearance: none;
     transition: border-color 0.15s ease;
   }
-  .champ textarea,
-  textarea.input-ligne {
-    border-radius: 16px;
-  }
   .surface-hero .champ input,
   .surface-hero .input-ligne {
-    background: rgba(239, 235, 226, 0.08);
-    border-color: rgba(239, 235, 226, 0.22);
+    background: rgba(239, 237, 232, 0.08);
+    border-color: rgba(239, 237, 232, 0.22);
   }
   .champ select,
   select.input-ligne {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0h10L5 6z' fill='%23FF4400'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0h10L5 6z' fill='%23B5412B'/%3E%3C/svg%3E");
     background-repeat: no-repeat;
     background-position: right 14px center;
     padding-right: 32px;
@@ -561,8 +605,8 @@ body {
   }
   .champ select option,
   select.input-ligne option {
-    color: #131211;
-    background: #EFEBE2;
+    color: #111111;
+    background: #EFEDE8;
   }
   .champ input:focus,
   .champ select:focus,
@@ -578,10 +622,9 @@ body {
   .form-msg {
     font-size: 13.5px;
     line-height: 1.5;
-    padding: 11px 16px;
-    border-radius: 16px;
+    padding: 11px 14px;
     background: var(--surface);
-    border: 1px solid var(--ligne);
+    border: 2px solid var(--ligne);
     color: var(--texte);
   }
   .form-msg.ok {
@@ -616,10 +659,10 @@ body {
   }
   .etape-suivi.cours {
     background: var(--encre);
-    color: #EFEBE2;
-    --muted: rgba(239, 235, 226, 0.7);
-    --texte: #EFEBE2;
-    --beton: rgba(239, 235, 226, 0.6);
+    color: #EFEDE8;
+    --muted: rgba(239, 237, 232, 0.7);
+    --texte: #EFEDE8;
+    --beton: rgba(239, 237, 232, 0.6);
   }
   .etape-suivi.cours .e-n {
     color: var(--impact);
@@ -642,7 +685,7 @@ body {
     position: absolute;
     inset: 0;
     transform: translateX(-100%);
-    background: linear-gradient(90deg, transparent, rgba(239, 235, 226, 0.7), transparent);
+    background: linear-gradient(90deg, transparent, rgba(239, 237, 232, 0.7), transparent);
     animation: shimmer 1.6s infinite;
   }
 }

@@ -17,7 +17,7 @@ export async function initNatif({ surRetour } = {}) {
       import('@capacitor/app'),
     ])
     if (plateforme === 'android') {
-      await StatusBar.setBackgroundColor({ color: '#EFEBE2' })
+      await StatusBar.setBackgroundColor({ color: '#EFEDE8' })
     }
     await StatusBar.setStyle({ style: Style.Light })
     await SplashScreen.hide()

@@ -1,12 +1,53 @@
 # R.O.I — Run On Investment · L'app
 
-L'app de **R.O.I — Run On Investment** : une course par an au cœur de Paris La Défense, **fin novembre** (5 / 10 / 21,1 km, puis un après-midi entier dans l'Arena), et **un réseau toute l'année** entre deux lignes. Le site ([runoninvest.fr](https://runoninvest.fr), repo `Site-roi`) porte l'événement et l'inscription ; l'app est ce qui se passe avant et après : les nouvelles de la course, ton dossard et ta route vers le départ, des rencontres de huit minutes, un suivi des relations branché sur les kilomètres.
+L'app de **R.O.I — Run On Investment** : une course le matin à Paris La Défense, **en septembre 2027** (5 / 10 / 21,1 km, puis un après-midi entier dans l'Arena), et **un réseau toute l'année** entre deux lignes. Le site ([runoninvest.fr](https://runoninvest.fr), repo `Site-roi`) porte l'événement et l'inscription ; l'app est ce qui se passe avant et après : les nouvelles de la course, ton dossard et ta route vers le départ, des rencontres de huit minutes, un suivi des relations branché sur les kilomètres.
 
-**On n'entre pas dans l'app en s'abonnant : on y entre en ayant couru.** Elle est réservée à celles et ceux qui ont déjà franchi une ligne R.O.I, et un abonnement annuel garde l'accès ouvert ensuite. Voir « Le modèle d'accès » ci-dessous.
+**On entre dans l'app par sa préinscription sur le site, ou sur l'invitation d'un membre.** L'app et le site partagent la même base. Voir « État au 03/12/2026 » ci-dessous.
 
 > **R.O.I — L'impact après la ligne d'arrivée.**
 
-Application mobile-first (PWA), vrai layout web sur grand écran. Données fictives, aucun back-end propre : le seul appel réseau est la lecture du dossier sur le site (voir « Le pont avec le site »). Le texte de l'app suit la bible de contenu `CONTENU.md`.
+Application mobile-first (PWA), vrai layout web sur grand écran. Le membre vient de la base du site ; le réseau qui l'entoure est encore fictif (voir « État au 03/12/2026 »). Le texte de l'app suit la bible de contenu `CONTENU.md`.
+
+## État au 03/12/2026 : même charte que le site, même base que le site
+
+Cette section décrit l'app telle qu'elle est. **Elle prime sur les sections plus bas**, qui datent de la refonte précédente (orange `#FF4400`, logotype `R■O■I`, accès réservé aux finishers) et restent à réécrire.
+
+### L'entrée : par le site, ou sur invitation
+
+On n'entre plus « en ayant couru ». On entre de trois façons, qui mènent toutes à la même ligne de la base du site :
+
+1. **Par sa préinscription sur le site.** La page de confirmation du site donne un lien `…/?dossier=…&email=…&jeton=…` : l'app s'ouvre sur le profil, déjà rempli.
+2. **Sur l'invitation d'un membre.** Chaque membre a un code ; son lien `…/?invitation=CODE` ouvre un formulaire d'une minute, au nom de qui invite. L'app crée alors la préinscription (la même que celle du site) : l'invitation vaut justificatif.
+3. **Par son compte du site** : e-mail et mot de passe.
+
+Sans rien de tout ça, l'écran d'entrée (`src/screens/Entree.jsx`) renvoie vers la préinscription du site, et propose une démo sans compte.
+
+### La base partagée
+
+L'app n'a pas de base à elle : elle lit et écrit **la base PostgreSQL du site**, par l'API de son backend (dépôt `Site-roi`, `backend/`). Tout passe par `src/lib/membre.js`.
+
+- Le site rend un **jeton** à l'entrée ; l'app le garde sur l'appareil (`localStorage`, clé `roi1.membre`) et le présente à chaque appel.
+- **Lu dans la base** : prénom, nom, métier, entreprise, objectif, distance, sas, état du dossier, vague, code d'invitation, parrain, présentation.
+- **Écrit dans la base** : la fin de l'introduction (`POST /api/onboarding`), le profil modifié (`PATCH /api/app/profil` : présentation, métier, entreprise), la préinscription sur invitation (`POST /api/preinscription`).
+- **Les invitations** (`InviteSheet`) : le lien porte le vrai code du membre, et la liste est celle des personnes entrées avec ce code (`GET /api/app/invitations`). L'app n'envoie pas d'e-mail : « par e-mail » ouvre l'application de mail avec le lien déjà écrit.
+
+`VITE_SITE_URL` (au build) donne l'adresse du backend ; par défaut `https://runoninvest.fr`. `VITE_APP_URL` fixe l'adresse écrite dans les liens d'invitation ; par défaut, celle où tourne l'app. Voir `.env.example`.
+
+> ⚠️ **Ce qui reste de la démo.** Seul le membre est réel. L'annuaire, le fil, les messages, les rendez-vous, les sorties et l'abonnement sont encore des données fictives, gardées sur l'appareil. Un vrai membre voit donc son profil au milieu d'un réseau d'exemple : à remplacer par de vraies tables côté backend avant une ouverture publique.
+
+### La charte : celle du site
+
+- **Couleurs** : craie `#EFEDE8`, encre `#111111`, terracotta `#B5412B` (accent), terracotta clair `#D9573C` (le même accent sur l'encre), gris `#8C877E`. Deux gris assombris (`#4A4742`, `#66625A`) servent au texte secondaire sur la craie, où le gris de la charte ne tient pas 4,5:1.
+- **Typographie** : Archivo. Titres (`h1`, `h2`, `.display`) en 900 étendu, capitales ; mentions (`.titre-section`, `.mono`, libellés de champ) en 600, capitales espacées, terracotta ; boutons en capitales espacées.
+- **Formes** : angles droits partout (l'échelle `borderRadius` vaut 0, sauf `full`), cartes et champs cernés d'un filet d'encre de 2 px, boutons et puces en pilule.
+- **Logotype** : `ROI`, O en piste à trois couloirs, le même tracé que `assets/logo-s.svg` du site (composant `Logo`). L'icône est le O en piste, encre sur terracotta.
+- Les jetons vivent dans `tailwind.config.js` ; les noms historiques (`brand`, `surface`, `fg`…) pointent dans la palette du site.
+
+**Icônes natives.** `resources/*.svg` porte le même signe ; `npm run assets` régénère les icônes et écrans de lancement Android et iOS (fond terracotta, logotype encre).
+
+### Le contenu : aligné sur le site
+
+`src/data/race.js` suit le site : **septembre 2027** (le site n'annonce pas le jour : le compte à rebours vise le 1er septembre et se lit « avant septembre 2027 »), **Plénitude Arena**, les trois vagues aux dates du site, « pas de durée imposée » pour les rendez-vous. Les nouvelles (`src/data/news.js`) reprennent ce que le site annonce ; les chiffres d'inscrits et l'édition « Pilote » en ont été retirés. Le texte des conversations d'exemple n'a pas été repris.
 
 ## La règle de lisibilité — ce qui prime sur tout le reste
 

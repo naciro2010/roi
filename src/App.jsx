@@ -7,7 +7,8 @@ import {
 import { PROFILES } from './data/profiling'
 import { PEOPLE, MEMBERS } from './data/network'
 
-import { CURRENT_USER } from './data/user'
+import { CURRENT_USER, MEMBRE, EST_DEMO } from './data/user'
+import { introductionTerminee, ecrireProfil, quitter } from './lib/membre'
 import { CONVERSATIONS, THREADS, GROUPS, GROUP_THREADS } from './data/messages'
 import { NOTIFICATIONS } from './data/notifications'
 import { POSTS } from './data/feed'
@@ -52,14 +53,14 @@ const RaceSheet = lazy(() => import('./screens/RaceSheet'))
 const NewsSheet = lazy(() => import('./screens/NewsSheet'))
 const LegalSheet = lazy(() => import('./screens/LegalSheet'))
 const DeleteAccountSheet = lazy(() => import('./screens/DeleteAccountSheet'))
-const AccesReserve = lazy(() => import('./screens/AccesReserve'))
+const Entree = lazy(() => import('./screens/Entree'))
 import { INITIAL_PIPELINE, shiftStage, stageMeta } from './data/pipeline'
 import { suggestRun } from './lib/runmatch'
 import { SERVICES } from './data/integrations'
 import { planById, hasFeature, etatAbonnement, PALIER_BASE } from './data/plans'
 import { avancementEdition, EDITION, CONTACTS } from './data/race'
 import { INITIAL_INVITES, INITIAL_TEAMMATES } from './data/invites'
-import { dossierDepuisUrl, lierDossier } from './lib/dossier'
+import { dossierDepuisUrl, lierDossier, dossierDepuisMembre } from './lib/dossier'
 
 /* Contexte de matching (constant) : sorties & connexions en commun */
 const MATCH_NAMES = Object.keys(PROFILES)
@@ -221,10 +222,11 @@ export default function App() {
   const [raceOpen, setRaceOpen] = useState(false)
   // Les nouvelles de R.O.I : la liste, ou une nouvelle en entier.
   const [news, setNews] = useState({ open: false, id: null })
-  const [dossier, setDossier] = usePersistentState('dossier', null)
+  // Un membre entré par le site ou par invitation a déjà son dossier : c'est sa ligne.
+  const [dossier, setDossier] = usePersistentState('dossier', dossierDepuisMembre(MEMBRE))
   useEffect(() => {
     const q = dossierDepuisUrl()
-    if (!q) return
+    if (!q || !MEMBRE) return
     let vivant = true
     lierDossier(q).then((r) => {
       if (!vivant) return
@@ -493,13 +495,28 @@ export default function App() {
     }
   }
 
+  /* Le profil s'écrit aussi dans la ligne du site : la présentation, et le
+     métier (« Métier · Entreprise » redevient deux champs). */
   function updateProfile(patch) {
     setProfile((p) => ({ ...p, ...patch }))
+    if (EST_DEMO) return
+    const champs = {}
+    if (patch.bio != null) champs.bio = patch.bio
+    if (patch.title) {
+      const [fonction, ...reste] = patch.title.split(' · ')
+      champs.fonction = fonction.trim()
+      if (reste.length) champs.entreprise = reste.join(' · ').trim()
+    }
+    ecrireProfil(MEMBRE, champs).then((r) => {
+      if (!r.ok) showToast('Enregistré sur cet appareil — le site ne répond pas')
+    })
   }
 
   function finishOnboarding() {
     try { localStorage.setItem('roi2_onboarded', '1') } catch { /* stockage indisponible */ }
     setOnboarding(false)
+    // Le site note que l'introduction est terminée (une seule fois).
+    if (!EST_DEMO) introductionTerminee(MEMBRE)
   }
 
   function lierDossierApp(d) {
@@ -719,6 +736,7 @@ export default function App() {
     openPlans: () => setPlansOpen(true),
     // L'accès — réservé à celles et ceux qui ont déjà couru
     finisher, simulerExpiration, simulerFinisher,
+    membre: MEMBRE, estDemo: EST_DEMO, quitter,
     // Cooptation
     invites, sendInvite: verrou(sendInvite, 'inviter'), referralJoined,
     teammates, inviteTeammate: verrou(inviteTeammate, 'inviter'),
@@ -834,12 +852,12 @@ export default function App() {
     )
   }
 
-  /* L'app ne s'ouvre pas sans une édition courue : on montre la prochaine
-     course et comment y prendre sa place, pas un mur. */
-  if (!finisher) {
+  /* On entre par sa préinscription sur le site ou par l'invitation d'un
+     membre. Sans l'un ni l'autre, l'app montre comment faire. */
+  if (!MEMBRE) {
     return (
       <Suspense fallback={null}>
-        <AccesReserve onRelier={() => { setFinisher(true); setRaceOpen(true) }} onFinisher={() => setFinisher(true)} />
+        <Entree />
       </Suspense>
     )
   }

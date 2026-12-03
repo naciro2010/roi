@@ -9,7 +9,10 @@
    `dossard` est ta place sur la prochaine édition : le numéro qu'on voit en
    ouvrant l'app, et l'état de ton dossier. */
 
-export const CURRENT_USER = {
+import { membreStocke, OBJECTIFS } from '../lib/membre'
+
+/* Le membre de la démo : ce que l'on voit sans compte. */
+const DEMO = {
   name: 'Thomas Lefèvre',
   title: 'Fondateur · SaaS B2B',
   role: 'Fondateur',
@@ -37,8 +40,8 @@ export const CURRENT_USER = {
     palier: 'membre',
     statut: 'actif',
     periodicite: 'annuel',
-    depuis: '2025-12-02',
-    echeance: '2026-12-02',
+    depuis: '2026-06-01',
+    echeance: '2027-12-31',
   },
   bio: "Je construis un SaaS B2B : un tableau de bord, et l’onboarding qui va avec. Je prépare une levée d’amorçage. Je cours le matin, le long de la Seine, à une allure où l’on peut encore parler.",
   needs: ['Lève · une levée d’amorçage', 'Recrute · un développeur React', 'Des conseils de dirigeants qui ont déjà structuré une équipe'],
@@ -61,3 +64,47 @@ export const CURRENT_USER = {
     trend: [58, 61, 60, 66, 69, 72, 74, 78],
   },
 }
+
+/* Dans un an : l'accès offert la première année court depuis l'entrée. */
+function dansUnAn(depuis) {
+  const d = new Date(depuis || Date.now())
+  d.setFullYear(d.getFullYear() + 1)
+  return d.toISOString().slice(0, 10)
+}
+
+/* Le vrai membre : la ligne que l'app partage avec le site (voir lib/membre.js).
+   Tout ce qui est à lui vient de la base ; ses compteurs partent de zéro, parce
+   qu'il n'a encore rien couru ni rencontré ici. Le réseau qui l'entoure dans
+   l'app reste, pour l'instant, celui de la démo. */
+function depuisMembre(m) {
+  const numero = Number(String(m.reference || '').replace(/\D/g, '').slice(2)) || null
+  const entre = (m.entre || new Date().toISOString()).slice(0, 10)
+  return {
+    name: `${m.prenom || ''} ${m.nom || ''}`.trim() || 'Membre',
+    title: [m.fonction, m.entreprise].filter(Boolean).join(' · '),
+    role: m.fonction || '',
+    company: m.entreprise || '',
+    location: 'Paris La Défense',
+    community: 'Édition 01',
+    joined: m.parrain ? `Invité par ${m.parrain.prenom} ${m.parrain.nom}` : 'Préinscrit sur le site',
+    dossard: { numero, edition: '01', distance: m.distance || '10', statut: m.etat || 'preinscrit', sas: m.sas || null },
+    editions: [],
+    abonnement: { palier: 'membre', statut: 'actif', periodicite: 'annuel', depuis: entre, echeance: dansUnAn(entre) },
+    bio: m.bio || '',
+    needs: [OBJECTIFS[m.objectif] || OBJECTIFS.pairs],
+    offering: [],
+    interests: [],
+    stats: { km: 0, sorties: 0, defis: 0 },
+    week: { days: ['L', 'M', 'M', 'J', 'V', 'S', 'D'], km: [0, 0, 0, 0, 0, 0, 0], runs: 0, time: '0:00:00', kmAvec: 0 },
+    roi: {
+      score: 0, weekDelta: 0, connections: 0, meetings: 0, opportunities: 0,
+      connectionsDelta: 0, meetingsDelta: 0, opportunitiesDelta: 0, trend: [0, 0, 0, 0, 0, 0, 0, 0],
+    },
+  }
+}
+
+/* Le membre gardé sur l'appareil, lu une fois au démarrage : `entrer()` et
+   `quitter()` redémarrent l'app, donc cette valeur est toujours la bonne. */
+export const MEMBRE = membreStocke()
+export const EST_DEMO = !MEMBRE || !!MEMBRE.demo
+export const CURRENT_USER = EST_DEMO ? DEMO : depuisMembre(MEMBRE)
