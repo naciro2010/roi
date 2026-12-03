@@ -2,8 +2,8 @@
 <resources>
     <string name="app_name">R.O.I</string>
     <string name="title_activity_main">R.O.I</string>
-    <string name="package_name">fr.runoninvest.app</string>
-    <string name="custom_url_scheme">fr.runoninvest.app</string>
+    <string name="package_name">com.runoninvestment.app</string>
+    <string name="custom_url_scheme">com.runoninvestment.app</string>
     <!-- Le domaine de l'app web : ses liens https ouvrent l'app installée (voir AndroidManifest.xml). -->
     <string name="hote_app" translatable="false">www.runoninvestment.com</string>
 </resources>

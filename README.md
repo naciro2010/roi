@@ -24,7 +24,7 @@ Sans rien de tout ça, l'écran d'entrée (`src/screens/Entree.jsx`) renvoie ver
 
 ### iOS et Android
 
-La même app, emballée par Capacitor (`ios/`, `android/`, identifiant `fr.runoninvest.app`). Chaque push compile les deux : un APK de test (Actions → le run → *Artifacts* → `roi-debug-apk`) et le projet Xcode pour le simulateur. Deux workflows manuels produisent les versions de store : **Android — bundle signé** (`.aab`) et **iOS — archive signée (TestFlight)**, sans Mac. Les comptes, clés et secrets à créer sont dans `STORES.md`.
+La même app, emballée par Capacitor (`ios/`, `android/`, identifiant `com.runoninvestment.app`). Chaque push compile les deux : un APK de test (Actions → le run → *Artifacts* → `roi-debug-apk`) et le projet Xcode pour le simulateur. Deux workflows manuels produisent les versions de store : **Android — bundle signé** (`.aab`) et **iOS — archive signée (TestFlight)**, sans Mac. Les comptes, clés et secrets à créer sont dans `STORES.md`.
 
 L'app installée parle à la même base que le web : `VITE_SITE_URL` (variable du dépôt GitHub) lui donne l'adresse du backend. Elle s'ouvre aussi par lien : `roi://entrer?jeton=…` ou `roi://entrer?invitation=CODE`.
 

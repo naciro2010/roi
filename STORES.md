@@ -1,6 +1,6 @@
 # Publier R.O.I sur Google Play et l'App Store
 
-L'app est une PWA React emballée par **Capacitor 8** (`fr.runoninvest.app`). Le code natif est dans `android/` et `ios/`.
+L'app est une PWA React emballée par **Capacitor 8** (`com.runoninvestment.app`). Le code natif est dans `android/` et `ios/`.
 Ce document sépare ce qui est **fait dans le repo** de ce qui **reste à faire par une personne** (comptes, clés, consoles).
 
 ## 1. Fait dans le repo
@@ -37,7 +37,7 @@ Ce document sépare ce qui est **fait dans le repo** de ce qui **reste à faire 
 ### Google Play
 1. Console : <https://play.google.com/console> — 25 $ une fois, vérification d'identité.
 2. Compte **personnel** créé après nov. 2023 : test fermé de **12 testeurs pendant 14 jours** avant la production. Un compte **organisation** (D-U-N-S) en est dispensé.
-3. Créer l'app `fr.runoninvest.app`, **Play App Signing activé**.
+3. Créer l'app `com.runoninvestment.app`, **Play App Signing activé**.
 4. Générer la clé d'upload : `keytool -genkey -v -keystore upload.jks -keyalg RSA -keysize 2048 -validity 10000 -alias upload` — **sauvegarder le .jks et les mots de passe hors du repo** (coffre-fort).
 5. Secrets GitHub : `ANDROID_KEYSTORE_BASE64` (`base64 -w0 upload.jks`), `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`, `VITE_REVENUECAT_ANDROID_KEY`.
 6. Actions → **Android — bundle signé** → Run workflow (version code 1, 2, 3…) → télécharger `app-release.aab` → Play Console → Test fermé → créer une version → importer.
@@ -47,10 +47,10 @@ Ce document sépare ce qui est **fait dans le repo** de ce qui **reste à faire 
 ### App Store (sans Mac : GitHub Actions compile et envoie)
 1. <https://developer.apple.com/programs/> — 99 $/an. Organisation = numéro D-U-N-S (jusqu'à 2 semaines).
 2. Sur developer.apple.com → *Certificates, IDs & Profiles* :
-   - *Identifiers* → App ID `fr.runoninvest.app` (capability *In-App Purchase* ; *Push Notifications* seulement quand elles seront prêtes) ;
+   - *Identifiers* → App ID `com.runoninvestment.app` (capability *In-App Purchase* ; *Push Notifications* seulement quand elles seront prêtes) ;
    - *Certificates* → **Apple Distribution**. Sans Mac, la demande (CSR) se fait avec openssl : `openssl genrsa -out dist.key 2048`, `openssl req -new -key dist.key -out dist.csr -subj "/CN=ROI/C=FR"`, envoyer `dist.csr`, télécharger `distribution.cer`, puis `openssl x509 -inform DER -in distribution.cer -out dist.pem` et `openssl pkcs12 -export -legacy -inkey dist.key -in dist.pem -out dist.p12` (choisir un mot de passe) ;
-   - *Profiles* → **App Store Connect** pour `fr.runoninvest.app`, avec ce certificat → télécharger le `.mobileprovision`.
-3. App Store Connect → *Apps* → **+** → nouvelle app, bundle id `fr.runoninvest.app`, langue principale français. Puis *Utilisateurs et accès → Intégrations → Clés API* : créer une clé (rôle *App Manager*), noter *Key ID* et *Issuer ID*, télécharger le `.p8` (une seule fois).
+   - *Profiles* → **App Store Connect** pour `com.runoninvestment.app`, avec ce certificat → télécharger le `.mobileprovision`.
+3. App Store Connect → *Apps* → **+** → nouvelle app, bundle id `com.runoninvestment.app`, langue principale français. Puis *Utilisateurs et accès → Intégrations → Clés API* : créer une clé (rôle *App Manager*), noter *Key ID* et *Issuer ID*, télécharger le `.p8` (une seule fois).
 4. Secrets GitHub (Settings → Secrets and variables → Actions) : `IOS_CERTIFICATE_P12_BASE64` (`base64 -w0 dist.p12`), `IOS_CERTIFICATE_PASSWORD`, `IOS_PROVISIONING_PROFILE_BASE64` (`base64 -w0 profil.mobileprovision`), `APPLE_TEAM_ID`, `APP_STORE_CONNECT_KEY_ID`, `APP_STORE_CONNECT_ISSUER_ID`, `APP_STORE_CONNECT_KEY_P8_BASE64` (`base64 -w0 AuthKey_XXXX.p8`), `VITE_REVENUECAT_IOS_KEY`. **Garder `dist.key`, le `.p12` et le `.p8` dans un coffre, hors du repo.**
 5. Actions → **iOS — archive signée (TestFlight)** → Run workflow (numéro de build 1, 2, 3…). Le build apparaît dans TestFlight après une dizaine de minutes de traitement par Apple ; l'`.ipa` est aussi dans les *Artifacts* du run.
    Avec un Mac : `npm ci && npm run cap:ios` ouvre Xcode ; *Signing & Capabilities* → équipe ; *Product → Archive*.

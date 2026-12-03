@@ -1,10 +1,10 @@
 apply plugin: 'com.android.application'
 
 android {
-    namespace = "fr.runoninvest.app"
+    namespace = "com.runoninvestment.app"
     compileSdk = rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId "fr.runoninvest.app"
+        applicationId "com.runoninvestment.app"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         // Incrémenter à chaque envoi sur la Play Console (CI : ROI_VERSION_CODE)

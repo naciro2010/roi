@@ -1,4 +1,4 @@
-package fr.runoninvest.app;
+package com.runoninvestment.app;
 
 import com.getcapacitor.BridgeActivity;
 
