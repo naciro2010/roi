@@ -12,5 +12,5 @@ ReactDOM.createRoot(document.getElementById('root')).render(
 
 // Hors ligne : seulement sur le web. Dans l'app native, les fichiers sont déjà embarqués.
 if (!estNatif && 'serviceWorker' in navigator && import.meta.env.PROD) {
-  window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}))
+  window.addEventListener('load', () => navigator.serviceWorker.register(new URL('sw.js', document.baseURI)).catch(() => {}))
 }

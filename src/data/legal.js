@@ -16,7 +16,7 @@ export const ENTITE = {
   immat: '[SIREN / RCS]',
   directeur: '[Nom du directeur de la publication]',
   hebergeur: 'Railway Corp. (San Francisco, États-Unis)',
-  contact: 'contact@runoninvest.fr',
+  contact: 'contact@runoninvestment.com',
   maj: '13 octobre 2026',
 }
 
@@ -33,9 +33,9 @@ export const LEGAL = {
         ],
       },
       {
-        t: 'Ce que l’app échange avec runoninvest.fr',
+        t: 'Ce que l’app échange avec runoninvestment.com',
         p: [
-          'Si tu relies ton inscription (référence + e-mail), l’app lit ton dossier sur runoninvest.fr : nom, fonction, distance choisie, état du dossier. Cette lecture est la seule donnée personnelle qui entre dans l’app depuis nos serveurs.',
+          'Si tu relies ton inscription (référence + e-mail), l’app lit ton dossier sur runoninvestment.com : nom, fonction, distance choisie, état du dossier. Cette lecture est la seule donnée personnelle qui entre dans l’app depuis nos serveurs.',
           'Quand tu signales un membre, le signalement (nom du membre, motif, ta référence de dossier) est envoyé à l’équipe pour examen. Quand tu demandes la suppression de ton compte, la demande (référence + e-mail) est envoyée au site.',
         ],
       },
@@ -59,7 +59,7 @@ export const LEGAL = {
       },
       {
         t: 'Durée de conservation',
-        p: ['Les données locales restent jusqu’à ce que tu les effaces ou désinstalles l’app. Les données du dossier sur runoninvest.fr sont conservées pendant la durée de la relation, puis trois ans, sauf obligation légale contraire. Après une demande de suppression, elles sont effacées sous 30 jours.'],
+        p: ['Les données locales restent jusqu’à ce que tu les effaces ou désinstalles l’app. Les données du dossier sur runoninvestment.com sont conservées pendant la durée de la relation, puis trois ans, sauf obligation légale contraire. Après une demande de suppression, elles sont effacées sous 30 jours.'],
       },
       {
         t: 'Tes droits (RGPD)',

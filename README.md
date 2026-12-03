@@ -1,6 +1,6 @@
 # R.O.I — Run On Investment · L'app
 
-L'app de **R.O.I — Run On Investment** : une course le matin à Paris La Défense, **en septembre 2027** (5 / 10 / 21,1 km, puis un après-midi entier dans l'Arena), et **un réseau toute l'année** entre deux lignes. Le site ([runoninvest.fr](https://runoninvest.fr), repo `Site-roi`) porte l'événement et l'inscription ; l'app est ce qui se passe avant et après : les nouvelles de la course, ton dossard et ta route vers le départ, des rencontres de huit minutes, un suivi des relations branché sur les kilomètres.
+L'app de **R.O.I — Run On Investment** : une course le matin à Paris La Défense, **en septembre 2027** (5 / 10 / 21,1 km, puis un après-midi entier dans l'Arena), et **un réseau toute l'année** entre deux lignes. Le site ([runoninvestment.com](https://www.runoninvestment.com), repo `Site-roi`) porte l'événement et l'inscription ; l'app est ce qui se passe avant et après : les nouvelles de la course, ton dossard et ta route vers le départ, des rencontres de huit minutes, un suivi des relations branché sur les kilomètres.
 
 **On entre dans l'app par sa préinscription sur le site, ou sur l'invitation d'un membre.** L'app et le site partagent la même base. Voir « État au 03/12/2026 » ci-dessous.
 
@@ -28,6 +28,10 @@ La même app, emballée par Capacitor (`ios/`, `android/`, identifiant `fr.runon
 
 L'app installée parle à la même base que le web : `VITE_SITE_URL` (variable du dépôt GitHub) lui donne l'adresse du backend. Elle s'ouvre aussi par lien : `roi://entrer?jeton=…` ou `roi://entrer?invitation=CODE`.
 
+### Sur le web : `www.runoninvestment.com/app`
+
+L'app web est servie **sous `/app`, sur le domaine du site**. Ce dépôt reste déployé comme un service à part (les fichiers de `dist/`) ; le backend du site lui relaie tout ce qui arrive sous `/app/` (variable `ROI_APP_ORIGINE` côté site). La construction est en chemins relatifs (`base: './'`) : la même tourne sous `/app/`, à la racine et dans l'app installée. Sous `/app/`, l'API est à la même origine : aucune variable à poser.
+
 ### La base partagée
 
 L'app n'a pas de base à elle : elle lit et écrit **la base PostgreSQL du site**, par l'API de son backend (dépôt `Site-roi`, `backend/`). Tout passe par `src/lib/membre.js`.
@@ -37,7 +41,7 @@ L'app n'a pas de base à elle : elle lit et écrit **la base PostgreSQL du site*
 - **Écrit dans la base** : la fin de l'introduction (`POST /api/onboarding`), le profil modifié (`PATCH /api/app/profil` : présentation, métier, entreprise), la préinscription sur invitation (`POST /api/preinscription`).
 - **Les invitations** (`InviteSheet`) : le lien porte le vrai code du membre, et la liste est celle des personnes entrées avec ce code (`GET /api/app/invitations`). L'app n'envoie pas d'e-mail : « par e-mail » ouvre l'application de mail avec le lien déjà écrit.
 
-`VITE_SITE_URL` (au build) donne l'adresse du backend ; par défaut `https://runoninvest.fr`. `VITE_APP_URL` fixe l'adresse écrite dans les liens d'invitation ; par défaut, celle où tourne l'app. Voir `.env.example`.
+`VITE_SITE_URL` (au build) donne l'adresse du backend ; par défaut `https://www.runoninvestment.com`. `VITE_APP_URL` fixe l'adresse écrite dans les liens d'invitation ; par défaut, celle où tourne l'app. Voir `.env.example`.
 
 > ⚠️ **Ce qui reste de la démo.** Seul le membre est réel. L'annuaire, le fil, les messages, les rendez-vous, les sorties et l'abonnement sont encore des données fictives, gardées sur l'appareil. Un vrai membre voit donc son profil au milieu d'un réseau d'exemple : à remplacer par de vraies tables côté backend avant une ouverture publique.
 
@@ -130,7 +134,7 @@ La première vocation de l'app : entre deux éditions, on ne laisse pas les gens
 
 L'inscription (compte, distance, formule, vague gardée, justificatif, validation, paiement) vit **sur le site**. L'app ne la refait pas : elle y envoie, puis elle **lit** le dossier.
 
-- **Site → app** : depuis l'espace personnel du site, « Ouvrir mon dossard dans l'app » ouvre `https://roi-mvp.up.railway.app/?dossier=E01-000123&email=…`. Au chargement, l'app appelle `GET https://runoninvest.fr/api/dossier?reference&email` (lecture publique, CORS ouvert, limitée à dix essais par minute), enregistre le dossier (`localStorage`, clé `roi1.dossier`), ouvre la fiche de l'édition et nettoie l'URL. Depuis l'app, on peut aussi relier un dossier à la main (référence + e-mail) dans la fiche de l'édition.
+- **Site → app** : depuis l'espace personnel du site, « Ouvrir mon dossard dans l'app » ouvre `https://www.runoninvestment.com/app/?dossier=E01-000123&email=…`. Au chargement, l'app appelle `GET https://www.runoninvestment.com/api/dossier?reference&email` (lecture publique, CORS ouvert, limitée à dix essais par minute), enregistre le dossier (`localStorage`, clé `roi1.dossier`), ouvre la fiche de l'édition et nettoie l'URL. Depuis l'app, on peut aussi relier un dossier à la main (référence + e-mail) dans la fiche de l'édition.
 - **App → site** : « Prendre un dossard » envoie sur `/inscription/?distance=10&formule=premium` avec la distance et la formule choisies dans l'app ; « Ouvrir mon espace » et « Changer de formule » renvoient sur `/espace/`. Le site garde la vérité du dossier ; l'app affiche la référence, la vague et son tarif, la distance, la formule, et les quatre étapes (`demande → justificatif → valide → paye`).
 - **Sans site joignable** (aperçu, hors ligne) : `src/lib/dossier.js` bascule en mode local, comme le site le fait sans serveur — la référence est acceptée telle quelle et le dossier est reconstruit depuis le profil, avec un bandeau « aperçu hors ligne ».
 - Les faits de l'édition (`src/data/race.js`) sont ceux du site : Édition 01, Paris La Défense, **samedi 27 novembre 2027** (puis chaque année, fin novembre), *10 000 décideurs attendus*, trois distances (Le Sprint · Boucle Esplanade, La Référence · Entre les tours · le format central, Le Grand Format · 21,0975 km · distance officielle, « accès réseau ■ total » pour les trois), trois vagues (Early Bird 350 € jusqu'au 28 février 2027 → Régulier 400 € → Last Call 500 €, **à réaligner sur `server.js` du site**), les quatre étapes du dossier, le programme de l'après-midi `T+00…T+04`, les quatre principes, les quatre publics, les trois voies d'accès, la fiche du lieu. Les trois formules de course ont laissé la place aux trois paliers d'abonnement (voir « Le modèle d'accès »). Le site n'annonce ni dénivelé, ni temps de course, ni tracé précis : l'app n'en invente pas (la carte est un tracé indicatif, et le dit). `SITE_URL`, `APP_URL` et les adresses de contact y sont définis.
@@ -206,4 +210,4 @@ npm run dev      # serveur de développement
 npm run build    # build de production
 ```
 
-> Déployée sur Railway : https://roi-mvp.up.railway.app — c'est l'adresse que le site utilise pour « Ouvrir mon dossard dans l'app » (surchargeable côté site avec `data-app` sur `<body>`).
+> Déployée sur Railway : https://www.runoninvestment.com/app — c'est l'adresse que le site utilise pour « Ouvrir mon dossard dans l'app » (surchargeable côté site avec `data-app` sur `<body>`).

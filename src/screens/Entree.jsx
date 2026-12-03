@@ -223,7 +223,7 @@ export default function Entree() {
               <input type="checkbox" checked={accord} onChange={(e) => { setAccord(e.target.checked); setChamps((c) => ({ ...c, consent: undefined })) }} className="mt-0.5 h-5 w-5 shrink-0 accent-[#B5412B]" />
               <span className="text-[.8438rem] leading-[1.45]">
                 J’accepte que R.O.I. utilise ces informations pour traiter ma préinscription et créer mon profil dans l’app.
-                Suppression sur simple demande à contact@runoninvest.fr.
+                Suppression sur simple demande à contact@runoninvestment.com.
               </span>
             </label>
             {champs.consent && <p className="champ-err -mt-2">{champs.consent}</p>}

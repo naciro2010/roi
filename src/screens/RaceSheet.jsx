@@ -143,7 +143,7 @@ export default function RaceSheet({ onClose }) {
       ) : (
         <>
           <p className="text-[.9062rem] leading-[1.6] text-fg-soft">
-            L’inscription se fait sur runoninvest.fr, en cinq minutes : un compte, une distance, une vague.
+            L’inscription se fait sur runoninvestment.com, en cinq minutes : un compte, une distance, une vague.
             L’app lit ensuite ton dossier et ton dossard s’affiche ici.
           </p>
           <div className="mt-4 flex flex-wrap gap-2.5">

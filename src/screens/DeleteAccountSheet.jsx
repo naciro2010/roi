@@ -20,7 +20,7 @@ export default function DeleteAccountSheet({ onClose }) {
   return (
     <Sheet title="Supprimer mon compte" onClose={onClose}>
       <p className="text-[.9062rem] leading-[1.65] text-fg-soft">
-        Ton dossier est supprimé de runoninvest.fr tout de suite : ton profil, ta préinscription et tes
+        Ton dossier est supprimé de runoninvestment.com tout de suite : ton profil, ta préinscription et tes
         invitations. Tes conversations et ton suivi sont effacés de cet appareil. C’est définitif.
       </p>
       <p className="mt-3 text-[.9062rem] leading-[1.65] text-fg-soft">

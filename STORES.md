@@ -27,8 +27,8 @@ Ce document sépare ce qui est **fait dans le repo** de ce qui **reste à faire 
 ## 2. À faire avant la soumission (bloquant)
 
 1. **Compléter `ENTITE` dans `src/data/legal.js`** : raison sociale, adresse, SIREN, directeur de publication. Faire relire par un juriste. Puis `npm run build`.
-2. **Variables du dépôt GitHub** (Settings → Secrets and variables → Actions → *Variables*) : `VITE_SITE_URL` = l'adresse publique du backend du site (ex. `https://runoninvest.fr`), `VITE_APP_URL` = l'adresse publique de l'app web (ex. `https://roi-mvp.up.railway.app`). L'app installée n'a pas d'origine web : c'est par ces deux variables qu'elle trouve la base et qu'elle écrit ses liens d'invitation. Sans elles, les valeurs par défaut du code s'appliquent.
-3. **Héberger les pages légales** sur une URL publique stable (`https://roi-mvp.up.railway.app/confidentialite.html` marche dès le déploiement ; idéalement la copier sur `runoninvest.fr/confidentialite`).
+2. **Variables du dépôt GitHub** (Settings → Secrets and variables → Actions → *Variables*) : `VITE_SITE_URL` = l'adresse publique du backend du site (ex. `https://www.runoninvestment.com`), `VITE_APP_URL` = l'adresse publique de l'app web (ex. `https://www.runoninvestment.com/app`). L'app installée n'a pas d'origine web : c'est par ces deux variables qu'elle trouve la base et qu'elle écrit ses liens d'invitation. Sans elles, les valeurs par défaut du code s'appliquent.
+3. **Héberger les pages légales** sur une URL publique stable (`https://www.runoninvestment.com/app/confidentialite.html` marche dès le déploiement ; idéalement la copier sur `runoninvestment.com/confidentialite`).
 4. **Remplacer les données fictives par de vraies données.** L'app affiche des profils, messages et rencontres inventés (`src/data/*`). Apple refuse une app qui n'est qu'une démo (4.2) et les « membres » fictifs sont trompeurs pour les utilisateurs. Il faut un back-end pour l'annuaire, les messages et le fil — le site (`Site-roi`) ne porte aujourd'hui que les comptes.
 5. **Modération réelle** : quelqu'un doit lire les signalements (`GET /api/admin/signalements` sur le site, avec le jeton d'administration) et agir sous 24 h, comme le promettent les CGU.
 
@@ -87,7 +87,7 @@ Android : projet Firebase → `google-services.json` dans `android/app/`. iOS : 
 - Pas de publicité, pas de SDK de pistage, pas de localisation en arrière-plan. Données chiffrées en transit (HTTPS) ; suppression possible dans l'app.
 
 ## 7. Notes pour les relecteurs (App Store Connect → *Notes*)
-> R.O.I est réservée aux participants d'une édition de la course. Aucun compte n'est nécessaire pour la revue : sur l'écran d'entrée, toucher « Voir la démo, sans compte » ouvre un profil de démonstration. Pour un vrai compte : l'e-mail et le mot de passe d'un dossier de test créé sur runoninvest.fr (à renseigner ici). L'inscription à la course se fait sur runoninvest.fr (hors app). Les abonnements numériques (Membre, Premium) s'achètent via achats intégrés ; le palier Cercle est accordé sur cooptation. Signaler/bloquer : fiche d'un membre ; supprimer le compte : Profil → Supprimer mon compte.
+> R.O.I est réservée aux participants d'une édition de la course. Aucun compte n'est nécessaire pour la revue : sur l'écran d'entrée, toucher « Voir la démo, sans compte » ouvre un profil de démonstration. Pour un vrai compte : l'e-mail et le mot de passe d'un dossier de test créé sur runoninvestment.com (à renseigner ici). L'inscription à la course se fait sur runoninvestment.com (hors app). Les abonnements numériques (Membre, Premium) s'achètent via achats intégrés ; le palier Cercle est accordé sur cooptation. Signaler/bloquer : fiche d'un membre ; supprimer le compte : Profil → Supprimer mon compte.
 
 ## 8. Risques de refus connus
 - **Apple 4.2 / 2.1** : app à données fictives → voir §2.4.

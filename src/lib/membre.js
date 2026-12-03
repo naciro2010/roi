@@ -1,7 +1,7 @@
 /* ==========================================================================
    Le membre : l'app et le site partagent la même base.
 
-   Le site (runoninvest.fr) porte le backend et la base PostgreSQL. L'app n'a
+   Le site (runoninvestment.com) porte le backend et la base PostgreSQL. L'app n'a
    pas la sienne : elle lit et écrit la même ligne que le site, par son API.
 
    On entre dans l'app de trois façons, et toutes mènent à la même ligne :
@@ -23,8 +23,13 @@
    ========================================================================== */
 
 /* L'adresse du site : VITE_SITE_URL au build pour une recette ou un domaine
-   provisoire, runoninvest.fr sinon. */
-export const SITE_URL = (import.meta.env.VITE_SITE_URL || 'https://runoninvest.fr').replace(/\/+$/, '')
+   provisoire, runoninvestment.com sinon. */
+const SOUS_LE_SITE = typeof window !== 'undefined' && window.location.pathname.startsWith('/app/')
+export const SITE_URL = (
+  import.meta.env.VITE_SITE_URL
+  // Servie sous /app/, l'app est sur le domaine du site : l'API est à la même origine.
+  || (SOUS_LE_SITE ? window.location.origin : 'https://www.runoninvestment.com')
+).replace(/\/+$/, '')
 
 const CLE = 'roi1.membre'
 
@@ -98,7 +103,7 @@ export function depuisUrl(search = window.location.search) {
 const ORIGINE_LOCALE = /^(capacitor|ionic|file):|\/\/localhost(:\d+)?$/
 export const APP_URL = (
   import.meta.env.VITE_APP_URL
-  || (ORIGINE_LOCALE.test(window.location.origin) ? 'https://roi-mvp.up.railway.app' : window.location.origin)
+  || (ORIGINE_LOCALE.test(window.location.origin) ? 'https://www.runoninvestment.com/app' : new URL('.', window.location.href).href)
 ).replace(/\/+$/, '')
 
 /* Le schéma de l'app installée : roi://entrer?jeton=… ou roi://entrer?invitation=… */

@@ -4,7 +4,7 @@ import { estNatif, plateforme } from './native'
 
    Apple (règle 3.1.1) et Google exigent leur propre système de paiement pour
    vendre un abonnement numérique dans l'app. Sur le web, rien ne change : le
-   règlement reste sur runoninvest.fr. Sur mobile natif, c'est ce module.
+   règlement reste sur runoninvestment.com. Sur mobile natif, c'est ce module.
 
    Mise en place côté RevenueCat / consoles : voir STORES.md. Les clés publiques
    SDK arrivent par l'environnement de build (VITE_REVENUECAT_IOS_KEY /

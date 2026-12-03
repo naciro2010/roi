@@ -131,7 +131,7 @@ export default function PlansSheet({ onClose }) {
             Gérer le règlement depuis mon espace
           </a>
           <p className="mt-3 text-[.8125rem] leading-snug text-fg-faint">
-            Sur le web, le règlement et la résiliation se font sur runoninvest.fr. Résilier ne retire pas
+            Sur le web, le règlement et la résiliation se font sur runoninvestment.com. Résilier ne retire pas
             ton dossard — il ferme le réseau, pas la course.
           </p>
         </>

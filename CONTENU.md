@@ -1,7 +1,7 @@
 # R.O.I — Run On Investment · Bible de contenu de l'app
 
 Ce document fixe **le fond et le ton** de tout le texte de l'app. Il est la référence
-pour chaque libellé, chaque donnée fictive, chaque écran. Le site (runoninvest.fr)
+pour chaque libellé, chaque donnée fictive, chaque écran. Le site (runoninvestment.com)
 est la source du positionnement ; l'app en est la suite, toute l'année.
 
 ## 1. Le positionnement en une phrase

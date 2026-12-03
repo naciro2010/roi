@@ -16,7 +16,7 @@ export const CATEGORIES = {
   pratique: { label: 'Pratique', icon: 'shield' },
 }
 
-/* Les nouvelles reprennent ce que le site annonce (runoninvest.fr), aux mêmes
+/* Les nouvelles reprennent ce que le site annonce (runoninvestment.com), aux mêmes
    dates et dans les mêmes termes. Aucun chiffre d'inscrits, aucune édition
    passée : l'Édition 01 est la première. */
 export const NEWS = [
@@ -28,7 +28,7 @@ export const NEWS = [
     titre: 'Les préinscriptions sont ouvertes',
     chapo: 'Une minute sur le site, sans paiement. Tu réserves ton dossard et tu bloques le tarif de la vague en cours.',
     texte:
-      'La préinscription se fait sur runoninvest.fr : ton prénom, ton métier, ton entreprise, ta distance, ce que tu viens chercher. Rien à régler aujourd’hui : le paiement te sera demandé une fois ton dossier validé.\n\nCe qui change pour toi : ta préinscription ouvre l’app sur ton profil, déjà rempli. Tu peux aussi parrainer quelqu’un depuis ton profil : avec ton invitation, il n’a pas d’autre justificatif à fournir.',
+      'La préinscription se fait sur runoninvestment.com : ton prénom, ton métier, ton entreprise, ta distance, ce que tu viens chercher. Rien à régler aujourd’hui : le paiement te sera demandé une fois ton dossier validé.\n\nCe qui change pour toi : ta préinscription ouvre l’app sur ton profil, déjà rempli. Tu peux aussi parrainer quelqu’un depuis ton profil : avec ton invitation, il n’a pas d’autre justificatif à fournir.',
   },
   {
     id: 'a2',

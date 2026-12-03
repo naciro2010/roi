@@ -5,5 +5,5 @@
     <string name="package_name">fr.runoninvest.app</string>
     <string name="custom_url_scheme">fr.runoninvest.app</string>
     <!-- Le domaine de l'app web : ses liens https ouvrent l'app installée (voir AndroidManifest.xml). -->
-    <string name="hote_app" translatable="false">roi-mvp.up.railway.app</string>
+    <string name="hote_app" translatable="false">www.runoninvestment.com</string>
 </resources>

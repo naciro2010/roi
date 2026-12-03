@@ -1,6 +1,6 @@
 /* ==========================================================================
    Le pont vers le site : lier son dossier R.O.I à l'app.
-   Le site (runoninvest.fr) porte l'inscription : compte, distance, formule,
+   Le site (runoninvestment.com) porte l'inscription : compte, distance, formule,
    vague, état du dossier. L'app le LIT, via GET /api/dossier?reference&email
    (lecture publique, CORS ouvert, jamais d'écriture). Si le site ne répond
    pas (aperçu hors ligne, démo), on bascule en mode local : la référence est

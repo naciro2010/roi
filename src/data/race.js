@@ -3,7 +3,7 @@
    Édition 01, Paris La Défense, septembre 2027. Une course le matin (5, 10 ou
    21,1 km), un après-midi entier dans l'Arena.
 
-   Ces données sont celles du site (runoninvest.fr) : date, lieu, distances,
+   Ces données sont celles du site (runoninvestment.com) : date, lieu, distances,
    vagues, programme. Le site est la référence : ce fichier le suit, mot pour
    mot quand c'est possible. Le jour exact n'est pas encore annoncé : l'app dit
    « septembre 2027 », comme le site, et n'invente pas de date.
@@ -12,7 +12,7 @@ import { SITE_URL as SITE } from '../lib/membre'
 
 /* Le site : le backend et la base que l'app partage. */
 export const SITE_URL = SITE
-export const APP_URL = 'https://roi-mvp.up.railway.app'
+export const APP_URL = 'https://www.runoninvestment.com/app'
 
 export function siteUrl(path = '', params) {
   const u = new URL(path.replace(/^\//, ''), SITE_URL + '/')
@@ -286,7 +286,7 @@ export const PUBLICS = [
   { n: '01', qui: 'Indépendants & entrepreneurs', quoi: 'Rompre l’isolement, élargir son cercle, et retrouver l’énergie de ceux qui entreprennent au même moment que toi.' },
   { n: '02', qui: 'Intrapreneurs & cadres', quoi: 'Se challenger, rencontrer des profils qu’on ne croise jamais en interne, et nourrir sa capacité d’initiative.' },
   { n: '03', qui: 'Dirigeants & décideurs', quoi: 'Rencontrer ses homologues sans salon ni intermédiaire, incarner une culture de l’effort, tisser des relations de confiance.' },
-  { n: '04', qui: 'Entreprises & équipes', quoi: 'Mobiliser ses équipes autour d’une expérience qui a du sens, et courir aux couleurs de l’entreprise. Dossards groupés et packs : entreprises@runoninvest.fr.' },
+  { n: '04', qui: 'Entreprises & équipes', quoi: 'Mobiliser ses équipes autour d’une expérience qui a du sens, et courir aux couleurs de l’entreprise. Dossards groupés et packs : entreprises@runoninvestment.com.' },
 ]
 
 /* Les trois voies d'accès au dossard (T+03.1 / L'ACCÈS). */
@@ -307,10 +307,10 @@ export const LIEU = [
 
 /* Les adresses du site. */
 export const CONTACTS = {
-  contact: 'contact@runoninvest.fr',
-  dossiers: 'dossiers@runoninvest.fr',
-  entreprises: 'entreprises@runoninvest.fr',
-  partenariats: 'partenariats@runoninvest.fr',
+  contact: 'contact@runoninvestment.com',
+  dossiers: 'dossiers@runoninvestment.com',
+  entreprises: 'entreprises@runoninvestment.com',
+  partenariats: 'partenariats@runoninvestment.com',
 }
 
 /* Celles et ceux qui courent cette année (aperçu de l'annuaire). */

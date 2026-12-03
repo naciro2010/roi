@@ -216,7 +216,7 @@ export default function App() {
   const [runMatchOpen, setRunMatchOpen] = useState(false)
   const [proposedRuns, setProposedRuns] = usePersistentState('proposedRuns', {})
 
-  // L'édition — la course annuelle. Le dossier vit sur le site (runoninvest.fr),
+  // L'édition — la course annuelle. Le dossier vit sur le site (runoninvestment.com),
   // l'app le relie : par lien profond depuis l'espace (?dossier=&email=) ou à
   // la main (référence + e-mail). `dossier` = ce que le site a répondu.
   const [raceOpen, setRaceOpen] = useState(false)
