@@ -10,18 +10,18 @@ function etapes(membre, estDemo) {
   const parrain = !estDemo && membre?.parrain ? `${membre.parrain.prenom} ${membre.parrain.nom}` : null
   return [
     {
-      titre: prenom ? `Bienvenue, ${prenom}.` : 'Une course le matin.',
+      titre: prenom ? `Bienvenue, ${prenom}.` : 'On court le matin.',
       texte: prenom
-        ? `${parrain ? `${parrain} t’a invité. ` : ''}Ta préinscription ${membre.reference} est là : ton métier, ton entreprise, ce que tu viens chercher. Tu n’as rien à ressaisir. La course, c’est en ${EDITION.mois.toLowerCase()}, à ${EDITION.lieu} : 5 km, 10 km ou semi-marathon.`
+        ? `${parrain ? `${parrain} t’a invité. ` : ''}Ton profil est prêt, sans rien ressaisir : ton métier, ton entreprise, ton objectif. Rendez-vous en ${EDITION.mois.toLowerCase()} à ${EDITION.lieu}, pour 5 km, 10 km ou un semi-marathon.`
         : `En ${EDITION.mois.toLowerCase()}, à ${EDITION.lieu} : 5 km, 10 km ou semi-marathon au départ de la Grande Arche, arrivée dans l’Arena.`,
     },
     {
-      titre: 'Des affaires l’après-midi.',
-      texte: 'La journée continue sur place : déjeuner, rendez-vous, prises de parole, soirée. L’app sert ce jour-là et le reste de l’année : ton profil, les personnes à rencontrer, tes rendez-vous, tes échanges.',
+      titre: 'On parle business l’après-midi.',
+      texte: 'Une fois la ligne franchie, tout se passe dans l’Arena : déjeuner, rendez-vous, prises de parole et soirée. L’app t’accompagne ce jour-là et après : ton profil, tes rendez-vous, tes contacts.',
     },
     {
-      titre: 'Rien sans l’accord des deux.',
-      texte: 'Tu proposes une rencontre. Elle n’existe que si l’autre personne l’accepte ; un refus ne se voit pas. Tes coordonnées restent privées tant que tu ne les partages pas.',
+      titre: 'Des rendez-vous choisis.',
+      texte: 'Tu demandes un créneau, et la rencontre est confirmée dès que l’autre personne valide aussi. Une demande sans réponse expire sans alerte. Tes coordonnées restent masquées tant que tu ne décides pas de les partager.',
     },
   ]
 }

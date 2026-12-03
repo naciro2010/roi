@@ -120,7 +120,7 @@ export default function RaceSheet({ onClose }) {
       {dossier ? (
         <>
           <p className="text-[14.5px] leading-[1.6] text-fg-soft">
-            Ta place est gardée : {distanceById(dossier.distance).label}, dossier {dossier.reference}.
+            Ton dossard est réservé : {distanceById(dossier.distance).label}, dossier {dossier.reference}.
             Le site garde la vérité du dossier.
           </p>
           <div className="mt-4 flex flex-wrap gap-2.5">

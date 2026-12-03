@@ -26,36 +26,36 @@ export const NEWS = [
     categorie: 'pratique',
     epingle: true,
     titre: 'Les préinscriptions sont ouvertes',
-    chapo: 'Une minute sur le site, sans paiement ni engagement. Elle garde ta place et le tarif de la vague en cours.',
+    chapo: 'Une minute sur le site, sans paiement. Tu réserves ton dossard et tu bloques le tarif de la vague en cours.',
     texte:
-      'La préinscription se fait sur runoninvest.fr : ton prénom, ton métier, ton entreprise, ta distance, ce que tu viens chercher. Rien à payer : le paiement n’intervient qu’après la validation de ton dossier.\n\nCe qui change pour toi : ta préinscription ouvre l’app sur ton profil, déjà rempli. Tu peux aussi inviter quelqu’un depuis ton profil : ton invitation lui tient lieu de justificatif.',
+      'La préinscription se fait sur runoninvest.fr : ton prénom, ton métier, ton entreprise, ta distance, ce que tu viens chercher. Rien à régler aujourd’hui : le paiement te sera demandé une fois ton dossier validé.\n\nCe qui change pour toi : ta préinscription ouvre l’app sur ton profil, déjà rempli. Tu peux aussi parrainer quelqu’un depuis ton profil : avec ton invitation, il n’a pas d’autre justificatif à fournir.',
   },
   {
     id: 'a2',
     date: '2026-12-01',
     categorie: 'pratique',
-    titre: 'La vague Régulier court jusqu’au 31 janvier 2027',
-    chapo: '400 € jusqu’au 31 janvier 2027, 500 € ensuite. Le tarif est le même pour les trois distances.',
+    titre: 'Vague Régulier : 400 € jusqu’au 31 janvier 2027',
+    chapo: '500 € à partir de février 2027. Que tu coures le 5 km, le 10 km ou le semi-marathon, le tarif est identique.',
     texte:
-      'Trois vagues, un tarif qui augmente : Early Bird à 350 € (close depuis le 30 novembre 2026), Régulier à 400 € jusqu’au 31 janvier 2027, Last Call à 500 € de février 2027 au jour de la course.\n\nCe qui change pour toi : te préinscrire garde le tarif de la vague en cours. Le dossard couvre la journée entière : la course, l’arrivée dans l’Arena, le déjeuner et tout l’après-midi.',
+      'Trois vagues tarifaires : Early Bird à 350 € (clôturée le 30 novembre 2026), Régulier à 400 € jusqu’au 31 janvier 2027, puis la dernière vague à 500 € à partir de février 2027.\n\nCe qui change pour toi : te préinscrire bloque le prix de la vague en cours. Ton dossard comprend la course, l’accès à l’Arena, le déjeuner, les rendez-vous de l’après-midi, le cocktail du soir et l’application.',
   },
   {
     id: 'a3',
     date: '2026-11-19',
     categorie: 'course',
-    titre: 'Départs échelonnés, arrivée commune',
-    chapo: 'Les distances longues et les allures lentes partent en premier : toutes les arrivées tombent entre 11 h et 11 h 30.',
+    titre: 'Des départs échelonnés pour arriver ensemble',
+    chapo: 'Les longues distances s’élancent en premier : tout le monde franchit la ligne entre 11 h et 11 h 30.',
     texte:
-      'Départ au pied de la Grande Arche, arrivée à l’intérieur de la Plénitude Arena. 5 km, 10 km ou semi-marathon : chaque sas part à l’heure qui le fait arriver dans la même demi-heure que les autres.\n\nCe qui change pour toi : ton sas dépend du temps visé que tu indiques en complétant ton dossier sur le site. Les horaires sont indicatifs ; le programme définitif est envoyé aux participants admis avant la course.',
+      'Départ au pied de la Grande Arche, arrivée à l’intérieur de l’Arena. 5 km, 10 km ou semi-marathon : chaque sas part à l’heure qui le fait arriver dans la même demi-heure que les autres.\n\nCe qui change pour toi : ton sas dépend du temps visé que tu indiques en complétant ton dossier sur le site. Les horaires sont indicatifs ; le programme définitif est envoyé aux participants admis avant la course.',
   },
   {
     id: 'a4',
     date: '2026-11-19',
     categorie: 'reseau',
-    titre: 'Rien ne s’ouvre sans l’accord des deux',
-    chapo: 'Un rendez-vous n’existe que si l’autre personne l’accepte. Un refus ne se voit pas.',
+    titre: 'Des rendez-vous choisis, jamais subis',
+    chapo: 'Un rendez-vous est confirmé quand l’autre personne valide aussi. Une demande sans réponse expire sans alerte.',
     texte:
-      'L’après-midi, tu proposes un rendez-vous depuis l’app, avec son objet : recruter, lever, vendre, t’associer, échanger entre pairs. Une demande non acceptée expire sans notification : personne n’a à se justifier.\n\nCe qui change pour toi : tes coordonnées restent privées tant que tu ne les partages pas. Un rendez-vous, c’est un lieu et une heure ; l’échange dure le temps qu’il faut.',
+      'L’après-midi, tu demandes un créneau depuis l’app en précisant ton objectif : recruter, lever des fonds, trouver des clients, t’associer, échanger entre pairs. Une demande restée sans réponse expire sans alerte : personne n’a à se justifier.\n\nCe qui change pour toi : tes coordonnées restent masquées tant que tu ne décides pas de les partager. Un rendez-vous fixe une heure et une borne ; sa durée est libre.',
   },
 ]
 

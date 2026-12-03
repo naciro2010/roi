@@ -135,7 +135,7 @@ export default function AgendaSheet({ onClose }) {
             <span className="titre-section">Tes rendez-vous</span>
             <h2 className="mt-2 text-[22px] leading-tight">Ce qui est prévu</h2>
             <p className="mt-2 max-w-[38ch] text-[14px] leading-relaxed text-fg-muted">
-              Une rencontre avec quelqu’un : en courant, autour d’un café, en visio, ou à l’Arena le jour de la course. Elle n’existe que si l’autre l’accepte.
+              Une rencontre avec quelqu’un : en courant, autour d’un café, en visio, ou à l’Arena le jour de la course. Elle est confirmée dès que l’autre personne valide aussi.
             </p>
             <p className="mt-3 text-[13px] text-fg-faint">
               {meetings.length} à venir, dont {confirmedCount} confirmée{confirmedCount > 1 ? 's' : ''}.

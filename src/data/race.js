@@ -25,7 +25,7 @@ export const EDITION = {
   label: 'Édition 01',
   nom: 'R.O.I — Run On Investment',
   lieu: 'Paris La Défense',
-  arrivee: 'Plénitude Arena',
+  arrivee: 'l’Arena',
   depart: 'Grande Arche',
   // Le site annonce le mois, pas encore le jour. Le compte à rebours vise le
   // 1er septembre et se lit « avant septembre 2027 ».
@@ -34,9 +34,9 @@ export const EDITION = {
   jour: 'En septembre 2027',
   date: '2027-09-01',
   cadence: 'Chaque année.',
-  jauge: 'Jauge visée : 10 000 participants',
+  jauge: 'Objectif : 10 000 participants vérifiés',
   accroche: "L'impact après la ligne d'arrivée.",
-  manifeste: 'Une course le matin. Des affaires l’après-midi.',
+  manifeste: 'On court le matin. On parle business l’après-midi.',
 }
 
 /* ------------------------------------------------------------- la pilote
@@ -68,7 +68,7 @@ export function daysToRace(now = new Date()) {
 }
 
 /* ---------------------------------------------------------------- parcours
-   Boucles indicatives entre la Grande Arche et la Plénitude Arena. */
+   Boucles indicatives entre la Grande Arche et l'Arena. */
 export const LOOP_10K = [
   [48.8957, 2.2286], [48.8946, 2.2320], [48.8932, 2.2352], [48.8922, 2.2388],
   [48.8908, 2.2425], [48.8896, 2.2458], [48.8924, 2.2486], [48.8958, 2.2492],
@@ -112,7 +112,7 @@ export const distanceById = (id) => DISTANCES.find((d) => d.id === String(id)) |
 export const VAGUES = [
   { code: 'early', nom: 'Early Bird', prix: 350, fin: '2026-11-30T23:59:59+01:00', periode: 'Jusqu’au 30 novembre 2026' },
   { code: 'regulier', nom: 'Régulier', prix: 400, fin: '2027-01-31T23:59:59+01:00', periode: 'Jusqu’au 31 janvier 2027' },
-  { code: 'last', nom: 'Last Call', prix: 500, fin: null, periode: 'Février 2027 → jour de la course' },
+  { code: 'last', nom: 'Dernière vague', prix: 500, fin: null, periode: 'À partir de février 2027' },
 ]
 export function vagueCourante(now = Date.now()) {
   return VAGUES.find((v) => !v.fin || now <= Date.parse(v.fin)) || VAGUES[VAGUES.length - 1]
@@ -126,20 +126,20 @@ export function vagueCourante(now = Date.now()) {
 export const FORMULES = [
   {
     id: 'dossard', n: '01', nom: 'Dossard', pour: 'La journée entière', prix: 'Tarif de la vague', etat: 'Inclus',
-    base: 'Early Bird, Régulier ou Last Call : les trois vagues. Même prix quelle que soit la distance.',
-    points: ['Course chronométrée, t-shirt R.O.I, médaille finisher', 'L’arrivée dans l’Arena et le déjeuner des finishers', 'Tout l’après-midi : rendez-vous acceptés des deux côtés, prises de parole, soirée', 'Ton profil dans l’annuaire des participants, le jour J'],
+    base: 'Le tarif de ta vague, identique pour les trois distances.',
+    points: ['La course chronométrée, le t-shirt technique R.O.I. et la médaille', 'L’accès à l’Arena et le déjeuner', 'Les rendez-vous de l’après-midi et le cocktail du soir', 'L’application, avec l’annuaire des participants le jour J'],
   },
   {
-    id: 'premium', n: '02', nom: 'Premium', pour: 'Le réseau commence avant la ligne', prix: 'Sur demande', etat: 'Sur demande', mise: true,
-    base: 'Se demande depuis ton espace, à tout moment jusqu’au jour J. Les conditions te sont précisées à la validation.',
+    id: 'premium', n: '02', nom: 'Premium', pour: 'L’annuaire et les rendez-vous avant le jour J', prix: 'Sur demande', etat: 'Sur demande', mise: true,
+    base: 'À demander depuis ton espace, jusqu’au jour J. Les conditions te sont précisées à la validation de ton dossier.',
     herite: 'Tout le Dossard, et',
-    points: ['L’annuaire ouvert dès validation : tu sais qui court, des mois avant le départ', 'Six rencontres réservées à l’avance', 'Le Salon de l’Arena, vestiaire et douches sans attente, sas de départ dédié', 'Le dîner des fondateurs, le soir'],
+    points: ['L’annuaire ouvert dès la validation de ton dossier', 'La prise de rendez-vous avant le jour J', 'Le dîner assis du soir'],
   },
   {
-    id: 'cercle', n: '03', nom: 'Cercle', pour: 'Quarante places', prix: 'Sur cooptation', etat: 'Sur cooptation',
-    base: 'Sur demande depuis ton espace, ou sur cooptation de deux membres. Les conditions te sont précisées à la validation.',
+    id: 'cercle', n: '03', nom: 'Cercle', pour: '40 places', prix: 'Sur cooptation', etat: 'Sur cooptation',
+    base: 'Sur cooptation, à demander depuis ton espace. Les conditions te sont précisées à la validation de ton dossier.',
     herite: 'Tout le Premium, et',
-    points: ['La table des investisseurs au déjeuner, un rendez-vous garanti avec les fonds présents', 'Trois dossards invités pour ton équipe ou tes associés', 'Ta place au Cercle, reconduite les éditions suivantes'],
+    points: ['La table des investisseurs au déjeuner', 'Des dossards invités'],
   },
 ]
 export const formuleById = (id) => FORMULES.find((f) => f.id === id) || FORMULES[0]
@@ -152,10 +152,10 @@ export function dossardActif(formule) {
 /* -------------------------------------------------- les étapes du dossier
    demande → justificatif → valide → paye — l'état vit sur le site. */
 export const ETAPES = [
-  { id: 'demande', n: '01', titre: 'Demande reçue', texte: 'Ton compte est créé, ta vague et ta distance sont notées. Le tarif est gardé.' },
-  { id: 'justificatif', n: '02', titre: 'Justificatif', texte: 'Kbis, avis SIRENE ou cooptation : envoie ta pièce en un mail, depuis ton espace.' },
+  { id: 'demande', n: '01', titre: 'Demande reçue', texte: 'Ton compte est créé, ta distance est enregistrée. Ton tarif est bloqué.' },
+  { id: 'justificatif', n: '02', titre: 'Justificatif', texte: 'Kbis, avis SIRENE ou attestation de ton employeur : envoie ta pièce par e-mail, depuis ton espace.' },
   { id: 'valide', n: '03', titre: 'Validation', texte: 'Réponse sous 48 h ouvrées. S’il manque quelque chose, on te dit précisément quoi.' },
-  { id: 'paye', n: '04', titre: 'Paiement', texte: 'Après validation seulement. Le lien de paiement arrive par mail, ton dossard devient définitif.' },
+  { id: 'paye', n: '04', titre: 'Paiement', texte: 'Une fois ton dossier validé, tu reçois le lien de paiement par e-mail. Ton dossard est alors définitif.' },
 ]
 export const ETAT_INDEX = { preinscrit: 0, demande: 1, justificatif: 2, valide: 3, paye: 4 }
 
@@ -190,9 +190,9 @@ export function avancementEdition({ dossard, rdv = 0, now = new Date() } = {}) {
       fait: !!d?.numero,
       texte: d?.numero
         ? (d.statut === 'preinscrit'
-          ? `Préinscription n° ${numeroDossard(d.numero)} — ta place est gardée, au tarif de ta vague.`
-          : `Dossard n° ${numeroDossard(d.numero)} — ta place est prise.`)
-        : 'Garde ta place : la préinscription se fait sur le site, en une minute.',
+          ? `Préinscription n° ${numeroDossard(d.numero)} : ton dossard est réservé, ton tarif bloqué.`
+          : `Dossard n° ${numeroDossard(d.numero)} : ton dossard est réservé.`)
+        : 'Réserve ton dossard : la préinscription se fait sur le site, en une minute.',
     },
     dossier: {
       fait: d?.statut === 'valide' || d?.statut === 'paye',
@@ -200,7 +200,7 @@ export function avancementEdition({ dossard, rdv = 0, now = new Date() } = {}) {
         ? 'Justificatif reçu, dossier validé.'
         : d?.statut === 'preinscrit'
           ? 'Complète ton dossier sur le site : un mot de passe, un justificatif, ton temps visé.'
-          : 'Envoie ton Kbis, ton avis SIRENE ou ta cooptation depuis ton espace.',
+          : 'Envoie ton Kbis, ton avis SIRENE ou l’attestation de ton employeur depuis ton espace.',
     },
     distance: {
       fait: !!dist,
@@ -218,7 +218,7 @@ export function avancementEdition({ dossard, rdv = 0, now = new Date() } = {}) {
       fait: rdv > 0,
       texte: rdv > 0
         ? `${rdv} rencontre${rdv > 1 ? 's' : ''} réservée${rdv > 1 ? 's' : ''} pour l’après-midi.`
-        : 'Les rendez-vous de l’après-midi se proposent depuis l’app ; chacun n’existe que si l’autre l’accepte.',
+        : 'Tu demandes tes créneaux depuis l’app ; chaque rendez-vous est confirmé dès que l’autre personne valide aussi.',
     },
     jourj: {
       fait: jours === 0,
@@ -259,24 +259,24 @@ export const AVANT = {
 }
 export const APRES = {
   titre: 'Le réseau',
-  lead: 'La ligne est dans la Plénitude Arena. On reprend son souffle, et la journée continue, jusqu’au soir.',
+  lead: 'Une fois la ligne franchie, tout se passe dans l’Arena : déjeuner, rendez-vous, prises de parole et soirée.',
   points: ['Arrivée scénarisée dans l’Arena, café des finishers', 'Ton dossard porte ton nom, ta fonction, ton entreprise', 'Déjeuner par tables, rencontres courtes, conversations debout', 'Dîner des fondateurs et soirée, jusqu’au soir'],
 }
 
 /* Le programme de l'après-midi : T+ en tête de ligne. Indicatif. */
 export const PROGRAMME = [
-  { t: 'T+00', h: 'Dès 11 h', quoi: 'L’arrivée', texte: 'La ligne est dans l’Arena. On reprend son souffle, on prend un café, et les premières conversations commencent là : en sueur, sans carte de visite.' },
-  { t: 'T+01', h: '12 h 30', quoi: 'Le déjeuner des finishers', texte: 'Tables par distance d’abord : on s’assoit avec ceux qui ont couru la même chose. Puis par secteur, si tu préfères. Personne ne déjeune seul.' },
-  { t: 'T+02', h: '14 h', quoi: 'Les rencontres', texte: 'Des rendez-vous proposés depuis ton profil : recruter, lever, vendre, s’associer. Un rendez-vous n’existe que si l’autre personne l’accepte. Un lieu, une heure, pas de durée imposée.' },
-  { t: 'T+03', h: '16 h', quoi: 'Les conversations debout', texte: 'Trois prises de parole de quinze minutes, par des fondateurs qui ont couru le matin. Zéro slide. Puis on repart marcher, on repart parler.' },
-  { t: 'T+04', h: '18 h', quoi: 'La soirée', texte: 'Le dîner des fondateurs pour les formules Premium et Cercle, la soirée pour tout le monde. Jusqu’au soir, et un peu après.' },
+  { t: 'T+00', h: 'Dès 11 h', quoi: 'L’arrivée', texte: 'Arrivées groupées dans l’Arena, entre 11 h et 11 h 30. Café et récupération : les premières conversations commencent là.' },
+  { t: 'T+01', h: '12 h 30', quoi: 'Le déjeuner des finishers', texte: 'Déjeuner sur place, avec ceux qui viennent de courir à ton rythme.' },
+  { t: 'T+02', h: '14 h', quoi: 'Les rencontres', texte: 'Tu demandes un créneau depuis l’app, et la rencontre est confirmée dès que l’autre personne valide aussi. Un rendez-vous fixe une heure et une borne ; sa durée est libre.' },
+  { t: 'T+03', h: '17 h 15', quoi: 'Les prises de parole', texte: 'Prises de parole sur scène, par des participants qui ont couru le matin.' },
+  { t: 'T+04', h: '18 h 30', quoi: 'Le cocktail et la soirée', texte: 'Cocktail et soirée ouverts à tous les participants. Avec la formule Premium, un dîner assis prend le relais.' },
 ]
 
 /* Les quatre principes du site (T+03 / LE RÉSEAU), gardés de ceux qui
    courent déjà ensemble. Mêmes titres, mêmes mots. */
 export const PRINCIPES = [
   { n: '01', titre: 'Zéro pitch en course', texte: 'On court, on parle si on veut, on ne vend rien. Ça vient après — et ça vient mieux.' },
-  { n: '02', titre: 'Zéro slide l’après-midi', texte: 'Des tables, des rendez-vous courts, des conversations debout. Pas de stand, pas d’écran.' },
+  { n: '02', titre: 'Zéro stand commercial', texte: 'Aucun mètre carré n’est vendu à des exposants : l’Arena est dédiée aux rencontres, avec des bornes de rendez-vous et des espaces d’échange.' },
   { n: '03', titre: 'Toutes les allures', texte: 'Aucun temps à tenir. Le 5 km existe pour ça, et personne ne regarde les classements en salle.' },
   { n: '04', titre: 'L’après compte autant', texte: 'Le café d’arrivée, le déjeuner, la soirée : c’est là que se fait l’essentiel du retour sur investissement.' },
 ]
@@ -291,16 +291,16 @@ export const PUBLICS = [
 
 /* Les trois voies d'accès au dossard (T+03.1 / L'ACCÈS). */
 export const ACCES = [
-  { voie: 'Extrait Kbis', texte: 'Tu diriges ou tu détiens une société. Un extrait de moins de trois mois.' },
-  { voie: 'Avis SIRENE', texte: 'Tu es indépendant·e. L’avis de situation s’obtient en ligne, gratuitement.' },
-  { voie: 'Cooptation', texte: 'Tu es salarié·e. Une attestation de ton employeur, ou la cooptation d’un participant déjà inscrit.' },
+  { voie: 'Dirigeant ou associé', texte: 'Un extrait Kbis de moins de trois mois.' },
+  { voie: 'Indépendant', texte: 'Ton avis de situation SIRENE, gratuit en ligne.' },
+  { voie: 'Salarié', texte: 'Une attestation de ton employeur, ou le parrainage d’un participant déjà admis.' },
 ]
 
 /* Le lieu, en fiche clé / valeur (T+05). */
 export const LIEU = [
   ['Départ', 'Village et sas de départ au pied de la Grande Arche.'],
   ['Parcours', 'Un tracé fermé entre les tours : esplanade, parvis et dalles. Une ou plusieurs boucles selon la distance.'],
-  ['Arrivée', 'En salle, dans la Plénitude Arena. La ligne est à l’intérieur.'],
+  ['Arrivée', 'À l’intérieur de l’Arena, entre 11 h et 11 h 30 pour toutes les distances.'],
   ['Après la ligne', 'Déjeuner, rencontres et soirée dans l’Arena, jusqu’au soir.'],
   ['Venir', 'Métro ligne 1, RER A, Transilien L, station La Défense Grande Arche.'],
 ]

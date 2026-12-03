@@ -53,7 +53,7 @@ export default function InviteSheet({ onClose }) {
   }
   function shareLink() {
     if (navigator.share) {
-      navigator.share({ title: 'Je t’invite à R.O.I.', text: 'Une course le matin, des affaires l’après-midi. Mon invitation vaut justificatif.', url: lien }).catch(() => {})
+      navigator.share({ title: 'Je t’invite à R.O.I.', text: 'On court le matin, on parle business l’après-midi. Avec mon invitation, tu n’as pas d’autre justificatif à fournir.', url: lien }).catch(() => {})
     } else {
       copyLink()
     }
@@ -64,7 +64,7 @@ export default function InviteSheet({ onClose }) {
     if (estDemo) { sendInvite(email.trim()); setEmail(''); return }
     // L'app n'envoie pas d'e-mail : elle ouvre le tien, avec le lien déjà écrit.
     const objet = encodeURIComponent('Je t’invite à R.O.I.')
-    const corps = encodeURIComponent(`Une course le matin, des affaires l’après-midi : Édition 01, Paris La Défense.\n\nMon invitation vaut justificatif. Ouvre ce lien pour entrer :\n${lien}`)
+    const corps = encodeURIComponent(`On court le matin, on parle business l’après-midi : Édition 01, Paris La Défense, septembre 2027.\n\nAvec mon invitation, tu n’as pas d’autre justificatif à fournir. Ouvre ce lien pour entrer :\n${lien}`)
     window.location.href = `mailto:${email.trim()}?subject=${objet}&body=${corps}`
     setEmail('')
   }
@@ -123,15 +123,15 @@ export default function InviteSheet({ onClose }) {
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
               <span className="titre-section">Inviter quelqu’un</span>
-              <h2 className="mt-2 text-[22px] text-fg">Inviter quelqu’un<br /><span className="creuse">que tu connais.</span></h2>
+              <h2 className="mt-2 text-[22px] text-fg">Parraine quelqu’un que tu connais.</h2>
             </div>
             <button onClick={onClose} className="ico shrink-0 tap" aria-label="Fermer">
               <Icon name="x" className="h-4 w-4" />
             </button>
           </div>
           <p className="aide mt-2">
-            Un seul critère : la personne doit exercer une activité professionnelle. Ton invitation lui tient lieu de
-            justificatif, et la fait entrer dans l’app avec son profil.
+            Parraine quelqu’un qui a une activité professionnelle. Avec ton invitation, il n’a pas d’autre justificatif
+            à fournir, et il entre dans l’app avec son profil.
           </p>
           <div className="mt-3 flex divide-x divide-line border border-line">
             {tabs.map((t) => (
@@ -205,7 +205,7 @@ export default function InviteSheet({ onClose }) {
                   <span className="titre-section">Le palier Cercle</span>
                   <h3 className="mt-3 text-[20px]">Les dossards<br /><span className="creuse">de ton équipe.</span></h3>
                   <p className="mt-2 max-w-[36ch] text-[13px] leading-relaxed t-muted">
-                    Le Cercle comprend trois dossards invités pour ton équipe ou tes associés. Quarante places, sur cooptation de deux membres.
+                    Le Cercle comprend des dossards invités pour ton équipe ou tes associés. 40 places, sur cooptation.
                   </p>
                   <button onClick={() => { onClose(); openPlans() }} className="btn btn-impact mt-4 w-full justify-between">
                     <span>Demander une place</span><span className="arr">→</span>
@@ -218,7 +218,7 @@ export default function InviteSheet({ onClose }) {
                       <label htmlFor="equipe-mail">L’e-mail de ton collègue</label>
                       <input id="equipe-mail" type="email" value={teamEmail} onChange={(e) => setTeamEmail(e.target.value)} placeholder="collegue@entreprise.com" autoComplete="email" inputMode="email" />
                     </div>
-                    <p className="mt-2 text-[12px] text-fg-muted">Trois dossards invités pour ton équipe, avec tout le Premium.</p>
+                    <p className="mt-2 text-[12px] text-fg-muted">Des dossards invités pour ton équipe, avec tout le Premium.</p>
                     <button type="submit" className="btn btn-impact btn-sm mt-3 w-full justify-between"><span>Envoyer l’invitation</span><span className="arr">→</span></button>
                   </form>
 

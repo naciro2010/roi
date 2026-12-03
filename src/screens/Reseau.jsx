@@ -133,7 +133,7 @@ export default function Reseau() {
     <div className="animate-screenIn no-scrollbar h-full overflow-y-auto px-5 pb-7 pt-2">
       <h1 className="text-[27px]">Rencontres</h1>
       <p className="mt-1.5 text-[14px] leading-[1.5] text-fg-muted">
-        Propose une rencontre : elle s’ouvre quand vous avez dit oui tous les deux.
+        Demande une rencontre : elle est confirmée dès que l’autre personne valide aussi.
       </p>
 
       {/* Sélecteur segmenté */}

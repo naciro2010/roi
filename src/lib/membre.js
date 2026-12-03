@@ -32,7 +32,7 @@ const CLE = 'roi1.membre'
 export const OBJECTIFS = {
   recruter: 'Recruter',
   financer: 'Lever des fonds',
-  vendre: 'Vendre',
+  vendre: 'Trouver des clients',
   associer: 'S’associer',
   pairs: 'Échanger entre pairs',
 }
@@ -147,7 +147,7 @@ export async function entrerParInvitation(saisie) {
     return {
       erreur: r.compte
         ? 'Un compte existe déjà avec cette adresse : entre avec ton mot de passe.'
-        : 'Cette adresse est déjà préinscrite : ouvre le lien reçu à ta préinscription.',
+        : 'Cette adresse est déjà préinscrite : utilise le lien de ta page de confirmation.',
       champs: r.champs,
       compte: !!r.compte,
     }

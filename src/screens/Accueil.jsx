@@ -42,7 +42,7 @@ function aFaire(ctx) {
         : requests.length === 1
           ? `${requests[0].name} veut te rencontrer`
           : 'Aucune demande en attente',
-    detail: 'Dis oui ou décline. Une rencontre ne s’ouvre que si vous êtes deux à dire oui.',
+    detail: 'Accepte ou décline. Une rencontre est confirmée quand vous avez validé tous les deux.',
     onClick: () => openReseau('contacts'),
   })
 

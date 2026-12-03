@@ -116,10 +116,10 @@ export default function Entree() {
           <span className="mono text-[11px]">{EDITION.label} · {EDITION.moisCourt}</span>
         </div>
         <div className="mx-auto mt-8 w-full max-w-[560px]">
-          <h1 className="text-[32px]">Une course le matin. Des affaires l’après-midi.</h1>
+          <h1 className="text-[32px]">On court le matin. On parle business l’après-midi.</h1>
           <p className="mt-4 max-w-[40ch] text-[15.5px] leading-[1.55]">
-            L’app est ton dossard dans la poche : ton profil, tes rencontres, tes rendez-vous.
-            On y entre par sa préinscription, ou sur l’invitation d’un membre.
+            Ton profil, tes rendez-vous et tes contacts au même endroit. Tu entres avec ta préinscription,
+            ou sur l’invitation d’un membre.
           </p>
         </div>
       </header>
@@ -149,11 +149,11 @@ export default function Entree() {
               <span aria-hidden="true">→</span>
             </button>
             <a href={siteUrl('', { utm_source: 'app' }) + '#preinscription'} target="_blank" rel="noopener" className="btn btn-impact mt-3 justify-between">
-              <span>Me préinscrire sur le site</span><span aria-hidden="true">→</span>
+              <span>Réserver mon dossard sur le site</span><span aria-hidden="true">→</span>
             </a>
             <p className="text-[13.5px] leading-[1.5] text-fg-muted">
-              Une minute, sans paiement. À la fin, le site te donne le lien qui ouvre l’app sur ton profil.
-              Déjà préinscrit ? Rouvre ce lien : il est sur la page de confirmation.
+              Une minute, sans paiement. Tu bloques ton tarif, et le site te donne le lien qui ouvre l’app sur ton profil.
+              Déjà préinscrit ? Ce lien est sur ta page de confirmation.
             </p>
             <button onClick={() => entrer(MEMBRE_DEMO)} className="mt-4 self-start text-[13px] text-fg-faint underline underline-offset-4 tap">
               Voir la démo, sans compte
@@ -185,26 +185,26 @@ export default function Entree() {
               </h2>
               <p className="aide mt-2">
                 {parrain && `${parrain.fonction}, ${parrain.entreprise}. `}
-                Son invitation vaut justificatif. Ces informations créent ta préinscription, la même que sur le site : rien à payer maintenant.
+                Avec son invitation, tu n’as pas d’autre justificatif à fournir. Ces informations créent ta préinscription : rien à régler aujourd’hui.
               </p>
             </div>
             <div className="grid grid-cols-2 gap-3">
               <Champ id="prenom" label="Prénom" value={saisie.prenom} onChange={maj('prenom')} erreur={champs.prenom} autoComplete="given-name" />
               <Champ id="nom" label="Nom" value={saisie.nom} onChange={maj('nom')} erreur={champs.nom} autoComplete="family-name" />
             </div>
-            <Champ id="email" label="E-mail" type="email" inputMode="email" value={saisie.email} onChange={maj('email')} erreur={champs.email} autoComplete="email" />
+            <Champ id="email" label="E-mail professionnel" type="email" inputMode="email" value={saisie.email} onChange={maj('email')} erreur={champs.email} autoComplete="email" />
             <div className="grid grid-cols-2 gap-3">
-              <Champ id="fonction" label="Ton métier" value={saisie.fonction} onChange={maj('fonction')} erreur={champs.fonction && 'Ton métier.'} placeholder="Fondatrice, DG…" autoComplete="organization-title" />
+              <Champ id="fonction" label="Poste ou activité" value={saisie.fonction} onChange={maj('fonction')} erreur={champs.fonction && 'Ton poste ou ton activité.'} placeholder="Fondatrice, DG…" autoComplete="organization-title" />
               <Champ id="entreprise" label="Entreprise" value={saisie.entreprise} onChange={maj('entreprise')} erreur={champs.entreprise && 'Ton entreprise.'} autoComplete="organization" />
             </div>
             <div className="champ">
-              <label htmlFor="objectif">Tu viens pour</label>
+              <label htmlFor="objectif">Ton objectif principal</label>
               <select id="objectif" value={saisie.objectif} onChange={maj('objectif')}>
                 {Object.entries(OBJECTIFS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
               </select>
             </div>
             <fieldset className="champ">
-              <legend className="lbl">Distance</legend>
+              <legend className="lbl">Distance envisagée</legend>
               <div className="grid grid-cols-3 border-2 border-line">
                 {DISTANCES.map(([v, l], i) => (
                   <label
@@ -221,8 +221,8 @@ export default function Entree() {
             <label className={`flex cursor-pointer items-start gap-3 border-2 p-3 ${champs.consent ? 'border-brand-500' : 'border-line'}`}>
               <input type="checkbox" checked={accord} onChange={(e) => { setAccord(e.target.checked); setChamps((c) => ({ ...c, consent: undefined })) }} className="mt-0.5 h-5 w-5 shrink-0 accent-[#B5412B]" />
               <span className="text-[13.5px] leading-[1.45]">
-                J’accepte que R.O.I. conserve ces informations pour gérer ma préinscription et mon profil dans l’app.
-                Suppression sur demande à contact@runoninvest.fr.
+                J’accepte que R.O.I. utilise ces informations pour traiter ma préinscription et créer mon profil dans l’app.
+                Suppression sur simple demande à contact@runoninvest.fr.
               </span>
             </label>
             {champs.consent && <p className="champ-err -mt-2">{champs.consent}</p>}
@@ -242,7 +242,7 @@ export default function Entree() {
               <span>Entrer</span><span aria-hidden="true">→</span>
             </button>
             <p className="text-[13.5px] leading-[1.5] text-fg-muted">
-              Préinscrit sans mot de passe ? Ouvre le lien donné à ta préinscription, ou crée ton mot de passe sur le site en complétant ton dossier.
+              Préinscrit sans mot de passe ? Utilise le lien de ta page de confirmation, ou finalise ton dossier sur le site pour créer ton mot de passe.
             </p>
           </form>
         )}

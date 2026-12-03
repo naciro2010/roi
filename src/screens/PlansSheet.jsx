@@ -40,8 +40,8 @@ export default function PlansSheet({ onClose }) {
       </SheetBloc>
 
       <p className="mt-5 text-[14.5px] leading-[1.6] text-fg-soft">
-        Le dossard se prend sur le site, par édition. L’abonnement, lui, est ce qui tient le réseau ouvert
-        entre deux courses — et il est réservé à celles et ceux qui en ont déjà couru une.
+        Le dossard se réserve sur le site, pour chaque édition. L’abonnement donne accès au réseau
+        entre deux courses, tout au long de l’année.
       </p>
 
       {/* ---- Les trois paliers ---- */}

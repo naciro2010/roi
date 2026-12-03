@@ -9,21 +9,21 @@ import { siteUrl } from './race'
 export const REFERRAL = {
   code: 'THOMAS-ROI',
   url: siteUrl('inscription/', { coopte: 'THOMAS-ROI' }),
-  reward: 'Invite quelqu’un qui exerce une activité professionnelle : ton invitation lui tient lieu de justificatif.',
+  reward: 'Parraine quelqu’un qui a une activité professionnelle : avec ton invitation, il n’a pas d’autre justificatif à fournir.',
   goal: 2,
 }
 
 /* Cooptations déjà envoyées (statut : pending | joined). */
 export const INITIAL_INVITES = [
   { id: 'inv-1', name: 'Julie Marchand', email: 'julie.marchand@gmail.com', status: 'joined', context: 'A pris son dossard', date: 'il y a 3 j' },
-  { id: 'inv-2', name: 'Paul Girard', email: 'paul.girard@outlook.com', status: 'pending', context: 'Cooptation envoyée', date: 'il y a 1 j' },
+  { id: 'inv-2', name: 'Paul Girard', email: 'paul.girard@outlook.com', status: 'pending', context: 'Invitation envoyée', date: 'il y a 1 j' },
 ]
 
 /* Ce que la cooptation ouvre, mis en avant dans la rubrique « Coopter ». */
 export const INVITE_PERKS = [
-  { icon: 'gift', tone: 'amber', title: 'L’accès au dossard', text: 'Ta cooptation vaut justificatif : ni Kbis ni avis SIRENE à fournir pour la personne que tu proposes.' },
-  { icon: 'sparkles', tone: 'brand', title: 'Le Cercle à deux cooptations', text: 'Quarante places, sur cooptation. Deux membres qui te cooptent suffisent.' },
-  { icon: 'users', tone: 'emerald', title: 'Courir accompagné·e', text: 'Celles et ceux que tu cooptes courent l’édition à tes côtés, et tes sorties avec.' },
+  { icon: 'gift', tone: 'amber', title: 'Un dossier plus simple', text: 'La personne que tu parraines n’a ni Kbis ni avis SIRENE à fournir.' },
+  { icon: 'sparkles', tone: 'brand', title: 'Son profil déjà prêt', text: 'Elle entre dans l’app en une minute, avec son métier et son objectif.' },
+  { icon: 'users', tone: 'emerald', title: 'Courir à plusieurs', text: 'Tu la retrouves sur la ligne de départ, et dans tes sorties d’ici là.' },
 ]
 
 /* Les dossards invités d'un Cercle (ton équipe, tes associés). */

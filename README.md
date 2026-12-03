@@ -47,7 +47,7 @@ L'app n'a pas de base à elle : elle lit et écrit **la base PostgreSQL du site*
 
 ### Le contenu : aligné sur le site
 
-`src/data/race.js` suit le site : **septembre 2027** (le site n'annonce pas le jour : le compte à rebours vise le 1er septembre et se lit « avant septembre 2027 »), **Plénitude Arena**, les trois vagues aux dates du site, « pas de durée imposée » pour les rendez-vous. Les nouvelles (`src/data/news.js`) reprennent ce que le site annonce ; les chiffres d'inscrits et l'édition « Pilote » en ont été retirés. Le texte des conversations d'exemple n'a pas été repris.
+`src/data/race.js` suit le site : **septembre 2027** (le site n'annonce pas le jour : le compte à rebours vise le 1er septembre et se lit « avant septembre 2027 »), **l'Arena** (sans nom de marque tant que le nom officiel n'est pas confirmé), les trois vagues aux dates du site, « pas de durée imposée » pour les rendez-vous. Les nouvelles (`src/data/news.js`) reprennent ce que le site annonce ; les chiffres d'inscrits et l'édition « Pilote » en ont été retirés. Le wording suit les règles du site (section « Le registre » de son README) : un rendez-vous se *confirme*, un tarif se *bloque*, un dossard se *réserve* ; zéro stand, cocktail pour tous et dîner assis en Premium ; les trois justificatifs nommés par statut. Le texte des conversations d'exemple (messages, fil, fiches de membres) n'a pas été repris.
 
 ## La règle de lisibilité — ce qui prime sur tout le reste
 
