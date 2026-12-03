@@ -1,26 +1,34 @@
 import { useState } from 'react'
 import { Logo } from '../components/primitives'
+import { useApp } from '../AppContext'
 import { EDITION } from '../data/race'
 
-/* Trois écrans, et on peut s'en servir. Chacun répond à une question qu'on
-   se pose vraiment en ouvrant l'app pour la première fois : c'est quoi ? à
-   quoi ça sert le reste de l'année ? comment on s'en sert ? */
-const STEPS = [
-  {
-    titre: 'Une course par an.',
-    texte: `${EDITION.jour}, à ${EDITION.lieu} : 5, 10 ou 21,1 km entre les tours. Puis tout un après-midi à l’Arena, avec celles et ceux qui viennent de courir à côté de toi. Et ainsi chaque année, fin novembre.`,
-  },
-  {
-    titre: 'Un réseau toute l’année.',
-    texte: 'Entre deux éditions, l’app te donne les nouvelles de la course et te propose des personnes à rencontrer : des gens qui recrutent, lèvent, vendent ou cherchent un associé — comme toi. Elle est réservée à celles et ceux qui en ont déjà couru une, et tenue par un abonnement.',
-  },
-  {
-    titre: 'Comment ça marche.',
-    texte: 'Tu proposes une rencontre. Si la personne dit oui, la conversation s’ouvre. Vous vous voyez huit minutes : en courant, autour d’un café ou en visio. C’est tout.',
-  },
-]
+/* Trois écrans, et on peut s'en servir. Le premier accueille par le prénom :
+   l'app connaît déjà le membre, par sa préinscription ou par son invitation. */
+function etapes(membre, estDemo) {
+  const prenom = !estDemo && membre?.prenom ? membre.prenom : null
+  const parrain = !estDemo && membre?.parrain ? `${membre.parrain.prenom} ${membre.parrain.nom}` : null
+  return [
+    {
+      titre: prenom ? `Bienvenue, ${prenom}.` : 'Une course le matin.',
+      texte: prenom
+        ? `${parrain ? `${parrain} t’a invité. ` : ''}Ta préinscription ${membre.reference} est là : ton métier, ton entreprise, ce que tu viens chercher. Tu n’as rien à ressaisir. La course, c’est en ${EDITION.mois.toLowerCase()}, à ${EDITION.lieu} : 5 km, 10 km ou semi-marathon.`
+        : `En ${EDITION.mois.toLowerCase()}, à ${EDITION.lieu} : 5 km, 10 km ou semi-marathon au départ de la Grande Arche, arrivée dans l’Arena.`,
+    },
+    {
+      titre: 'Des affaires l’après-midi.',
+      texte: 'La journée continue sur place : déjeuner, rendez-vous, prises de parole, soirée. L’app sert ce jour-là et le reste de l’année : ton profil, les personnes à rencontrer, tes rendez-vous, tes échanges.',
+    },
+    {
+      titre: 'Rien sans l’accord des deux.',
+      texte: 'Tu proposes une rencontre. Elle n’existe que si l’autre personne l’accepte ; un refus ne se voit pas. Tes coordonnées restent privées tant que tu ne les partages pas.',
+    },
+  ]
+}
 
 export default function Onboarding({ onClose }) {
+  const { membre, estDemo } = useApp()
+  const STEPS = etapes(membre, estDemo)
   const [step, setStep] = useState(0)
   const dernier = step === STEPS.length - 1
   const s = STEPS[step]

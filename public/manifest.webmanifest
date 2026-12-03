@@ -1,14 +1,14 @@
 {
   "name": "R.O.I — Run On Investment · L'app",
   "short_name": "R.O.I",
-  "description": "Une course par an à Paris La Défense, un réseau toute l'année : l'annuaire de qui court, trois rencontres proposées par semaine, des sorties à allure de conversation.",
+  "description": "Une course le matin, des affaires l'après-midi : Édition 01, Paris La Défense, septembre 2027. Ton profil, tes rencontres, tes rendez-vous.",
   "lang": "fr",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#070707",
-  "theme_color": "#EFEBE2",
+  "background_color": "#EFEDE8",
+  "theme_color": "#EFEDE8",
   "categories": [
     "business",
     "social",

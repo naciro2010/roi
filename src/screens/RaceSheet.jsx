@@ -28,7 +28,7 @@ export default function RaceSheet({ onClose }) {
       <SheetBloc>
         <div className="flex items-end gap-2.5">
           <span className="text-[52px] font-medium leading-[.9] tracking-[-.02em] tabular-nums">{jours}</span>
-          <span className="pb-2 text-[14px] text-craie/70">jours avant la course</span>
+          <span className="pb-2 text-[14px] text-craie/70">jours avant septembre 2027</span>
         </div>
         <p className="mt-3.5 text-[14.5px] leading-[1.55] text-craie/80">
           {EDITION.label} · {EDITION.lieu} · {EDITION.jour.toLowerCase()}. 5, 10 ou 21,1 km le matin, puis tout un

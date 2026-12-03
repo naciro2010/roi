@@ -11,6 +11,13 @@ import { CURRENT_USER } from '../data/user'
 
 export const REF_RE = /^E01-[A-Z0-9]{5,8}$/i
 
+/* Le dossier d'un membre entré par le site ou par invitation : la même ligne, déjà lue. */
+export function dossierDepuisMembre(m) {
+  if (!m || m.demo) return null
+  const { jeton, demo, entre, ...dossier } = m
+  return { ...dossier, local: false, lie: entre }
+}
+
 export function normaliseReference(ref) {
   return String(ref || '').trim().toUpperCase().replace(/\s+/g, '')
 }

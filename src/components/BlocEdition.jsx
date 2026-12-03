@@ -22,7 +22,7 @@ export default function BlocEdition({ dossard, avancement, onOpen }) {
 
         <div className="mt-2.5 flex items-end gap-2">
           <span className="text-[60px] font-medium leading-[.9] tracking-[-.02em] tabular-nums">{jours}</span>
-          <span className="pb-[9px] text-[17px] text-craie/70">jours avant la course</span>
+          <span className="pb-[9px] text-[17px] text-craie/70">jours avant septembre 2027</span>
         </div>
 
         {/* ---- Ton dossard ---- */}

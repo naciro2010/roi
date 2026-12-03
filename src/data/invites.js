@@ -9,7 +9,7 @@ import { siteUrl } from './race'
 export const REFERRAL = {
   code: 'THOMAS-ROI',
   url: siteUrl('inscription/', { coopte: 'THOMAS-ROI' }),
-  reward: 'Propose un dossard à quelqu’un qui exerce : ta cooptation vaut justificatif. À deux cooptations, le Cercle s’ouvre.',
+  reward: 'Invite quelqu’un qui exerce une activité professionnelle : ton invitation lui tient lieu de justificatif.',
   goal: 2,
 }
 

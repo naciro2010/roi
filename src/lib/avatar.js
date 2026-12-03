@@ -2,11 +2,11 @@
 // déterministe — le nom donne toujours la même couleur. Palette resserrée
 // de huit paires [fond, texte], toujours en rond.
 export const AVATAR_TINTS = [
-  'bg-craie-2 text-encre', // #E7E1D4 / #131211
-  'bg-encre text-craie', // #131211 / #EFEBE2
-  'bg-craie-3 text-encre', // #D9D2C2 / #131211
-  'bg-encre-2 text-craie', // #2A2723 / #EFEBE2
-  'bg-brand-500 text-craie', // #FF4400 / #EFEBE2
+  'bg-craie-2 text-encre', // #E3E0D9 / #111111
+  'bg-encre text-craie', // #111111 / #EFEDE8
+  'bg-craie-3 text-encre', // #D5D1C8 / #111111
+  'bg-encre-2 text-craie', // #111111 / #EFEDE8
+  'bg-brand-500 text-craie', // #B5412B / #EFEDE8
   'bg-craie-2 text-encre',
   'bg-craie-3 text-encre',
   'bg-encre text-craie',

@@ -1,0 +1,191 @@
+/* ==========================================================================
+   Le membre : l'app et le site partagent la même base.
+
+   Le site (runoninvest.fr) porte le backend et la base PostgreSQL. L'app n'a
+   pas la sienne : elle lit et écrit la même ligne que le site, par son API.
+
+   On entre dans l'app de trois façons, et toutes mènent à la même ligne :
+     1. par sa préinscription sur le site — le lien porte un jeton (?jeton=…) ;
+     2. par l'invitation d'un membre (?invitation=CODE) — l'app préinscrit ;
+     3. par l'e-mail et le mot de passe de son compte sur le site.
+
+   Dans les trois cas le site rend un JETON : c'est la clé de l'app. Elle le
+   garde sur l'appareil et le présente pour tout ce qu'elle lit ou écrit.
+
+   Contrat (backend du site, AppController.kt) :
+     GET   /api/onboarding?jeton=          → { onboarding }
+     POST  /api/onboarding { jeton }       → { onboarding }   (introduction terminée)
+     GET   /api/invitation?code=           → { invitation: { code, parrain } }
+     POST  /api/preinscription { …, invitation } → { preinscription, jeton }
+     POST  /api/app/connexion { email, mdp }     → { onboarding, jeton }
+     GET   /api/app/invitations?jeton=     → { code, invites }
+     PATCH /api/app/profil { jeton, … }    → { onboarding }
+   ========================================================================== */
+
+/* L'adresse du site : VITE_SITE_URL au build pour une recette ou un domaine
+   provisoire, runoninvest.fr sinon. */
+export const SITE_URL = (import.meta.env.VITE_SITE_URL || 'https://runoninvest.fr').replace(/\/+$/, '')
+
+const CLE = 'roi1.membre'
+
+/* Ce que le membre vient chercher, tel que le site le nomme. */
+export const OBJECTIFS = {
+  recruter: 'Recruter',
+  financer: 'Lever des fonds',
+  vendre: 'Vendre',
+  associer: 'S’associer',
+  pairs: 'Échanger entre pairs',
+}
+
+/* ---- L'appareil ---- */
+export function membreStocke() {
+  try {
+    const m = JSON.parse(localStorage.getItem(CLE))
+    return m && m.reference ? m : null
+  } catch {
+    return null
+  }
+}
+
+/* Entrer : on efface ce que l'appareil gardait (une démo, un autre membre),
+   on pose le membre, et l'app redémarre sur lui. */
+export function entrer(membre) {
+  try {
+    Object.keys(localStorage)
+      .filter((k) => k.startsWith('roi1.') || k === 'roi2_onboarded')
+      .forEach((k) => localStorage.removeItem(k))
+    localStorage.setItem(CLE, JSON.stringify(membre))
+    // L'introduction ne se rejoue pas pour qui l'a déjà terminée.
+    if (membre.onboarde) localStorage.setItem('roi2_onboarded', '1')
+  } catch { /* stockage indisponible */ }
+  window.location.replace(window.location.pathname)
+}
+
+/* Mettre à jour le membre gardé, sans redémarrer. */
+export function garder(membre) {
+  try { localStorage.setItem(CLE, JSON.stringify(membre)) } catch { /* stockage indisponible */ }
+}
+
+/* Quitter : l'appareil oublie le membre. Rien n'est supprimé sur le site. */
+export function quitter() {
+  try {
+    Object.keys(localStorage)
+      .filter((k) => k.startsWith('roi1.') || k === 'roi2_onboarded')
+      .forEach((k) => localStorage.removeItem(k))
+  } catch { /* stockage indisponible */ }
+  window.location.replace(window.location.pathname)
+}
+
+/* La démo : un membre fictif, sans site derrière. Rien n'est enregistré. */
+export const MEMBRE_DEMO = { demo: true, reference: 'DÉMO', prenom: 'Thomas', nom: 'Lefèvre', onboarde: false }
+
+/* ---- Ce que porte l'adresse à l'ouverture ---- */
+export function depuisUrl(search = window.location.search) {
+  try {
+    const q = new URLSearchParams(search)
+    return {
+      jeton: (q.get('jeton') || '').trim(),
+      invitation: (q.get('invitation') || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 20),
+    }
+  } catch {
+    return { jeton: '', invitation: '' }
+  }
+}
+
+/* Le lien qu'un membre envoie pour inviter : il ouvre l'app sur son code. */
+export function lienInvitation(code) {
+  const base = (import.meta.env.VITE_APP_URL || window.location.origin).replace(/\/+$/, '')
+  return `${base}/?invitation=${encodeURIComponent(code || '')}`
+}
+
+/* ---- Le site ---- */
+async function appel(methode, chemin, corps) {
+  const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null
+  const timer = ctrl && setTimeout(() => ctrl.abort(), 8000)
+  try {
+    const r = await fetch(`${SITE_URL}${chemin}`, {
+      method: methode,
+      signal: ctrl?.signal,
+      headers: corps ? { 'Content-Type': 'application/json', Accept: 'application/json' } : { Accept: 'application/json' },
+      body: corps ? JSON.stringify(corps) : undefined,
+    })
+    if (!(r.headers.get('content-type') || '').includes('application/json')) return { injoignable: true }
+    return { statut: r.status, ok: r.ok, ...(await r.json()) }
+  } catch {
+    return { injoignable: true }
+  } finally {
+    if (timer) clearTimeout(timer)
+  }
+}
+
+const INJOIGNABLE = 'Le site ne répond pas. Vérifie ta connexion et réessaie.'
+
+function membreDepuis(onboarding, jeton) {
+  return { ...onboarding, jeton, demo: false, entre: new Date().toISOString() }
+}
+
+/* 1. Par le lien de sa préinscription. */
+export async function entrerParJeton(jeton) {
+  const r = await appel('GET', `/api/onboarding?jeton=${encodeURIComponent(jeton)}`)
+  if (r.injoignable) return { erreur: INJOIGNABLE }
+  if (!r.ok || !r.onboarding) return { erreur: 'Ce lien n’est plus valable. Entre avec ton compte, ou demande un nouveau lien.' }
+  return { membre: membreDepuis(r.onboarding, jeton) }
+}
+
+/* 2. Par l'invitation d'un membre : qui invite, puis la préinscription. */
+export async function quiInvite(code) {
+  const r = await appel('GET', `/api/invitation?code=${encodeURIComponent(code)}`)
+  if (r.injoignable) return { erreur: INJOIGNABLE }
+  if (!r.ok || !r.invitation) return { erreur: 'Ce code d’invitation n’existe pas.' }
+  return { invitation: r.invitation }
+}
+
+export async function entrerParInvitation(saisie) {
+  const r = await appel('POST', '/api/preinscription', { ...saisie, consent: true, source: 'invitation' })
+  if (r.injoignable) return { erreur: INJOIGNABLE }
+  if (r.statut === 409) {
+    return {
+      erreur: r.compte
+        ? 'Un compte existe déjà avec cette adresse : entre avec ton mot de passe.'
+        : 'Cette adresse est déjà préinscrite : ouvre le lien reçu à ta préinscription.',
+      champs: r.champs,
+      compte: !!r.compte,
+    }
+  }
+  if (!r.ok || !r.preinscription) return { erreur: r.champs?.invitation || r.erreur || INJOIGNABLE, champs: r.champs }
+  return { membre: membreDepuis(r.preinscription, r.jeton) }
+}
+
+/* 3. Par son compte sur le site. */
+export async function entrerParCompte(email, mdp) {
+  const r = await appel('POST', '/api/app/connexion', { email, mdp })
+  if (r.injoignable) return { erreur: INJOIGNABLE }
+  if (!r.ok || !r.onboarding) return { erreur: r.erreur || 'Adresse ou mot de passe inconnu.' }
+  return { membre: membreDepuis(r.onboarding, r.jeton) }
+}
+
+/* ---- Une fois dedans ---- */
+
+/* L'introduction est terminée : le site note la date, une seule fois. */
+export function introductionTerminee(membre) {
+  if (!membre?.jeton) return
+  appel('POST', '/api/onboarding', { jeton: membre.jeton }).then((r) => {
+    if (r.onboarding) garder(membreDepuis(r.onboarding, membre.jeton))
+  })
+}
+
+/* Celles et ceux que le membre a invités. */
+export async function mesInvitations(membre) {
+  if (!membre?.jeton) return { invites: null }
+  const r = await appel('GET', `/api/app/invitations?jeton=${encodeURIComponent(membre.jeton)}`)
+  return r.ok ? { code: r.code, invites: r.invites || [] } : { invites: null }
+}
+
+/* Le profil modifié dans l'app s'écrit dans la ligne du site. */
+export async function ecrireProfil(membre, champs) {
+  if (!membre?.jeton) return { ok: true, local: true }
+  const r = await appel('PATCH', '/api/app/profil', { jeton: membre.jeton, ...champs })
+  if (!r.ok || !r.onboarding) return { ok: false }
+  garder(membreDepuis(r.onboarding, membre.jeton))
+  return { ok: true }
+}

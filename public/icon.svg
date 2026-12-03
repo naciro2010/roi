@@ -1,6 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="R.O.I">
-  <!-- La Ligne : encre, un filet craie, le point carré orange. Le même signe que le favicon du site. -->
-  <rect width="512" height="512" fill="#070707"/>
-  <rect y="240" width="512" height="32" fill="#EFEBE2" opacity=".45"/>
-  <rect x="160" y="160" width="192" height="192" fill="#FF4400"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 64 64" role="img" aria-label="ROI">
+  <!-- ROI : le O en piste du logotype, encre sur terracotta. Le même signe que le favicon du site. -->
+  <rect width="64" height="64" fill="#B5412B"/>
+  <g fill="none" stroke="#111111" stroke-width="5">
+    <rect x="8.5" y="16.5" width="47" height="31" rx="15.5"/>
+    <rect x="16.5" y="24.5" width="31" height="15" rx="7.5"/>
+  </g>
 </svg>

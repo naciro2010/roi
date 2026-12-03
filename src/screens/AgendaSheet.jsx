@@ -36,7 +36,7 @@ function ProposeForm({ onSubmit, onCancel }) {
   function submit(e) {
     e.preventDefault()
     if (!who) return
-    onSubmit({ with: who, type, date, time, place: LIEU_PAR_TYPE[type], note: sujet.trim() || 'Huit minutes, un sujet' })
+    onSubmit({ with: who, type, date, time, place: LIEU_PAR_TYPE[type], note: sujet.trim() || 'Une rencontre, un sujet' })
   }
 
   return (
@@ -135,7 +135,7 @@ export default function AgendaSheet({ onClose }) {
             <span className="titre-section">Tes rendez-vous</span>
             <h2 className="mt-2 text-[22px] leading-tight">Ce qui est prévu</h2>
             <p className="mt-2 max-w-[38ch] text-[14px] leading-relaxed text-fg-muted">
-              Huit minutes avec quelqu’un : en courant, autour d’un café, en visio, ou à l’Arena le jour de la course.
+              Une rencontre avec quelqu’un : en courant, autour d’un café, en visio, ou à l’Arena le jour de la course. Elle n’existe que si l’autre l’accepte.
             </p>
             <p className="mt-3 text-[13px] text-fg-faint">
               {meetings.length} à venir, dont {confirmedCount} confirmée{confirmedCount > 1 ? 's' : ''}.

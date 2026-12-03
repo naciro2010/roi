@@ -16,61 +16,46 @@ export const CATEGORIES = {
   pratique: { label: 'Pratique', icon: 'shield' },
 }
 
+/* Les nouvelles reprennent ce que le site annonce (runoninvest.fr), aux mêmes
+   dates et dans les mêmes termes. Aucun chiffre d'inscrits, aucune édition
+   passée : l'Édition 01 est la première. */
 export const NEWS = [
   {
     id: 'a1',
-    date: '2026-09-18',
-    categorie: 'course',
+    date: '2026-12-01',
+    categorie: 'pratique',
     epingle: true,
-    titre: 'Le parcours de l’Édition 01 est bouclé',
-    chapo: 'Départ au pied de la Grande Arche, tracé fermé entre les tours, arrivée à l’intérieur de l’Arena. Les trois distances partagent la même boucle.',
+    titre: 'Les préinscriptions sont ouvertes',
+    chapo: 'Une minute sur le site, sans paiement ni engagement. Elle garde ta place et le tarif de la vague en cours.',
     texte:
-      'Le tracé est validé avec la préfecture et Paris La Défense : une boucle de 5 km sur l’esplanade, les parvis et les dalles, entièrement fermée à la circulation. Le 10 km en fait deux, le 21,1 km quatre, plus la portion mesurée qui amène à la distance officielle.\n\nCe qui change pour toi : le départ se fera par sas d’allure au pied de la Grande Arche, et la ligne d’arrivée est à l’intérieur de Paris La Défense Arena. Tu franchis la ligne en salle, tu reprends ton souffle, et la journée continue sans que personne n’ait à se déplacer.',
+      'La préinscription se fait sur runoninvest.fr : ton prénom, ton métier, ton entreprise, ta distance, ce que tu viens chercher. Rien à payer : le paiement n’intervient qu’après la validation de ton dossier.\n\nCe qui change pour toi : ta préinscription ouvre l’app sur ton profil, déjà rempli. Tu peux aussi inviter quelqu’un depuis ton profil : ton invitation lui tient lieu de justificatif.',
   },
   {
     id: 'a2',
-    date: '2026-09-10',
-    categorie: 'reseau',
-    titre: 'Les rencontres de l’après-midi passent à huit minutes pile',
-    chapo: 'Sur la Pilote, elles duraient « le temps qu’il faut ». Ça ne marchait que pour ceux qui savent partir.',
+    date: '2026-12-01',
+    categorie: 'pratique',
+    titre: 'La vague Régulier court jusqu’au 31 janvier 2027',
+    chapo: '400 € jusqu’au 31 janvier 2027, 500 € ensuite. Le tarif est le même pour les trois distances.',
     texte:
-      'Huit minutes, une sonnerie, on change de table. C’est court, et c’est exprès : en huit minutes on sait si on a envie de se revoir, et personne n’est coincé une heure avec quelqu’un qu’il ne cherchait pas.\n\nCe qui change pour toi : tu choisis qui tu veux voir depuis l’app, dans les six semaines qui précèdent la course. On s’occupe de l’ordre et des tables. En Premium, six rencontres sont réservées à l’avance.',
+      'Trois vagues, un tarif qui augmente : Early Bird à 350 € (close depuis le 30 novembre 2026), Régulier à 400 € jusqu’au 31 janvier 2027, Last Call à 500 € de février 2027 au jour de la course.\n\nCe qui change pour toi : te préinscrire garde le tarif de la vague en cours. Le dossard couvre la journée entière : la course, l’arrivée dans l’Arena, le déjeuner et tout l’après-midi.',
   },
   {
     id: 'a3',
-    date: '2026-09-02',
-    categorie: 'pratique',
-    titre: 'La vague Early Bird court jusqu’au 28 février',
-    chapo: '350 €, quelle que soit la distance. Ensuite 400 €, puis 500 € en Last Call.',
+    date: '2026-11-19',
+    categorie: 'course',
+    titre: 'Départs échelonnés, arrivée commune',
+    chapo: 'Les distances longues et les allures lentes partent en premier : toutes les arrivées tombent entre 11 h et 11 h 30.',
     texte:
-      'Le tarif ne dépend pas de la distance : 5, 10 ou 21,1 km, c’est le même dossard et le même accès à l’après-midi. Ce qui fait monter le prix, c’est le moment où tu prends ta place.\n\nCe qui change pour toi : si ta place n’est pas prise, elle l’est à 350 € jusqu’au 28 février 2027. Le justificatif (Kbis, avis SIRENE ou cooptation) peut suivre — c’est la demande qui garde le tarif.',
+      'Départ au pied de la Grande Arche, arrivée à l’intérieur de la Plénitude Arena. 5 km, 10 km ou semi-marathon : chaque sas part à l’heure qui le fait arriver dans la même demi-heure que les autres.\n\nCe qui change pour toi : ton sas dépend du temps visé que tu indiques en complétant ton dossier sur le site. Les horaires sont indicatifs ; le programme définitif est envoyé aux participants admis avant la course.',
   },
   {
     id: 'a4',
-    date: '2026-08-21',
+    date: '2026-11-19',
     categorie: 'reseau',
-    titre: '2 412 dossards pris — six fois la Pilote',
-    chapo: 'À quinze mois du départ, l’Édition 01 a déjà dépassé six fois le peloton de la Pilote.',
+    titre: 'Rien ne s’ouvre sans l’accord des deux',
+    chapo: 'Un rendez-vous n’existe que si l’autre personne l’accepte. Un refus ne se voit pas.',
     texte:
-      'Sur les 2 412 places prises, 41 % viennent d’une recommandation d’un finisher de la Pilote. C’est la cooptation qui fait le peloton, pas la publicité — et c’est très bien comme ça.\n\nCe qui change pour toi : l’annuaire s’étoffe chaque semaine. Les propositions du lundi matin sont tirées de ce peloton, pas d’une base achetée.',
-  },
-  {
-    id: 'a5',
-    date: '2026-07-15',
-    categorie: 'course',
-    titre: 'Paris La Défense Arena signe pour trois éditions',
-    chapo: 'L’Arena accueille l’arrivée et l’après-midi jusqu’en 2029. La date ne bougera plus : fin novembre, chaque année.',
-    texte:
-      'Trois éditions engagées, avec la même salle et la même date : le dernier samedi de novembre. C’est ce qu’il fallait pour que le rendez-vous devienne une habitude plutôt qu’un événement.\n\nCe qui change pour toi : tu peux caler ton année dessus. La prochaine est le samedi 27 novembre 2027.',
-  },
-  {
-    id: 'a6',
-    date: '2026-06-30',
-    categorie: 'reseau',
-    titre: 'Ce que la Pilote a produit, huit mois après',
-    chapo: '380 finishers, 1 240 rencontres de huit minutes, et de quoi savoir que le format tient.',
-    texte:
-      'On a rappelé les 380 finishers de novembre 2025. Huit mois après : 1 240 rencontres tenues le jour J, 310 conversations qui ont continué, 47 recrutements, 12 levées avancées, 9 associations. Et 61 % qui disent avoir revu au moins une personne rencontrée ce jour-là.\n\nCe qui change pour toi : c’est le chiffre qui nous sert de cahier des charges pour l’Édition 01. Si l’après-midi ne produit pas ça, il est raté.',
+      'L’après-midi, tu proposes un rendez-vous depuis l’app, avec son objet : recruter, lever, vendre, t’associer, échanger entre pairs. Une demande non acceptée expire sans notification : personne n’a à se justifier.\n\nCe qui change pour toi : tes coordonnées restent privées tant que tu ne les partages pas. Un rendez-vous, c’est un lieu et une heure ; l’échange dure le temps qu’il faut.',
   },
 ]
 

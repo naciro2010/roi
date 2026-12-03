@@ -1,0 +1,252 @@
+import { useEffect, useState } from 'react'
+import { Logo } from '../components/primitives'
+import { EDITION, siteUrl } from '../data/race'
+import {
+  OBJECTIFS, MEMBRE_DEMO, depuisUrl, entrer, entrerParJeton, entrerParInvitation, entrerParCompte, quiInvite,
+} from '../lib/membre'
+
+/* ==========================================================================
+   L'ENTRÉE — on entre dans l'app par sa préinscription sur le site, ou par
+   l'invitation d'un membre. Dans les deux cas c'est la même ligne, dans la
+   même base que le site : rien n'est saisi deux fois.
+
+   Le lien de préinscription (?jeton=…) entre tout seul. Le lien d'invitation
+   (?invitation=CODE) ouvre le formulaire, déjà au nom de qui invite.
+   ========================================================================== */
+
+const DISTANCES = [['5', '5 km'], ['10', '10 km'], ['21', 'Semi']]
+const VIDE = { prenom: '', nom: '', email: '', fonction: '', entreprise: '', objectif: 'pairs', distance: '10' }
+
+function Champ({ id, label, erreur, ...props }) {
+  return (
+    <div className="champ">
+      <label htmlFor={id}>{label}</label>
+      <input id={id} aria-invalid={erreur ? 'true' : undefined} {...props} />
+      {erreur && <p className="champ-err mt-1">{erreur}</p>}
+    </div>
+  )
+}
+
+export default function Entree() {
+  const url = depuisUrl()
+  // 'accueil' | 'lien' | 'code' | 'invitation' | 'compte'
+  const [vue, setVue] = useState(url.jeton ? 'lien' : url.invitation ? 'invitation' : 'accueil')
+  const [code, setCode] = useState(url.invitation)
+  const [parrain, setParrain] = useState(null)
+  const [saisie, setSaisie] = useState(VIDE)
+  const [compte, setCompte] = useState({ email: '', mdp: '' })
+  const [accord, setAccord] = useState(false)
+  const [champs, setChamps] = useState({})
+  const [erreur, setErreur] = useState('')
+  const [cours, setCours] = useState(false)
+
+  // Le lien de préinscription entre tout seul.
+  useEffect(() => {
+    if (!url.jeton) return
+    let vivant = true
+    entrerParJeton(url.jeton).then((r) => {
+      if (!vivant) return
+      if (r.membre) entrer(r.membre)
+      else { setErreur(r.erreur); setVue('accueil') }
+    })
+    return () => { vivant = false }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+
+  // Le lien d'invitation dit d'abord qui invite.
+  useEffect(() => {
+    if (!url.invitation) return
+    let vivant = true
+    quiInvite(url.invitation).then((r) => {
+      if (!vivant) return
+      if (r.invitation) setParrain(r.invitation.parrain)
+      else { setErreur(r.erreur); setVue('code') }
+    })
+    return () => { vivant = false }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+
+  function aller(v) { setErreur(''); setChamps({}); setVue(v) }
+  const maj = (k) => (e) => { setSaisie((s) => ({ ...s, [k]: e.target.value })); setChamps((c) => ({ ...c, [k]: undefined })) }
+
+  async function validerCode(e) {
+    e.preventDefault()
+    const c = code.toUpperCase().replace(/[^A-Z0-9]/g, '')
+    if (!c) { setErreur('Le code qu’on t’a donné : huit caractères.'); return }
+    setCours(true)
+    const r = await quiInvite(c)
+    setCours(false)
+    if (!r.invitation) { setErreur(r.erreur); return }
+    setCode(r.invitation.code)
+    setParrain(r.invitation.parrain)
+    aller('invitation')
+  }
+
+  async function envoyerInvitation(e) {
+    e.preventDefault()
+    if (!accord) { setChamps({ consent: 'Il faut accepter pour continuer.' }); return }
+    setCours(true)
+    const r = await entrerParInvitation({ ...saisie, invitation: code })
+    setCours(false)
+    if (r.membre) { entrer(r.membre); return }
+    setErreur(r.erreur)
+    setChamps(r.champs || {})
+    if (r.compte) { setCompte((c) => ({ ...c, email: saisie.email })); setVue('compte') }
+  }
+
+  async function envoyerCompte(e) {
+    e.preventDefault()
+    setCours(true)
+    const r = await entrerParCompte(compte.email, compte.mdp)
+    setCours(false)
+    if (r.membre) entrer(r.membre)
+    else setErreur(r.erreur)
+  }
+
+  const retour = (
+    <button type="button" onClick={() => aller('accueil')} className="mono text-[11.5px] text-fg tap">← Retour</button>
+  )
+
+  return (
+    <div className="no-scrollbar absolute inset-0 z-50 flex flex-col overflow-y-auto bg-canvas">
+      {/* L'aplat terracotta du site : le logotype, ce qu'est R.O.I, en une phrase. */}
+      <header className="surface-terre px-6 pb-8 pt-5">
+        <div className="mx-auto flex w-full max-w-[560px] items-center justify-between">
+          <Logo size={22} />
+          <span className="mono text-[11px]">{EDITION.label} · {EDITION.moisCourt}</span>
+        </div>
+        <div className="mx-auto mt-8 w-full max-w-[560px]">
+          <h1 className="text-[32px]">Une course le matin. Des affaires l’après-midi.</h1>
+          <p className="mt-4 max-w-[40ch] text-[15.5px] leading-[1.55]">
+            L’app est ton dossard dans la poche : ton profil, tes rencontres, tes rendez-vous.
+            On y entre par sa préinscription, ou sur l’invitation d’un membre.
+          </p>
+        </div>
+      </header>
+
+      <main className="mx-auto w-full max-w-[560px] flex-1 px-6 pb-10 pt-7">
+        {erreur && <p role="alert" className="form-msg ok mb-5 font-semibold text-brand-500">{erreur}</p>}
+
+        {vue === 'lien' && (
+          <p className="text-[15px]" aria-busy="true">On retrouve ta préinscription…</p>
+        )}
+
+        {vue === 'accueil' && (
+          <div className="flex flex-col gap-3">
+            <span className="titre-section">Entrer</span>
+            <button onClick={() => aller('code')} className="lien-bloc tap">
+              <span className="min-w-0 flex-1">
+                <span className="block text-[15.5px] font-semibold">J’ai une invitation</span>
+                <span className="mt-0.5 block text-[13.5px] text-fg-muted">Un membre t’a donné son code ou son lien.</span>
+              </span>
+              <span aria-hidden="true">→</span>
+            </button>
+            <button onClick={() => aller('compte')} className="lien-bloc tap">
+              <span className="min-w-0 flex-1">
+                <span className="block text-[15.5px] font-semibold">J’ai un compte sur le site</span>
+                <span className="mt-0.5 block text-[13.5px] text-fg-muted">L’e-mail et le mot de passe de ton espace.</span>
+              </span>
+              <span aria-hidden="true">→</span>
+            </button>
+            <a href={siteUrl('', { utm_source: 'app' }) + '#preinscription'} target="_blank" rel="noopener" className="btn btn-impact mt-3 justify-between">
+              <span>Me préinscrire sur le site</span><span aria-hidden="true">→</span>
+            </a>
+            <p className="text-[13.5px] leading-[1.5] text-fg-muted">
+              Une minute, sans paiement. À la fin, le site te donne le lien qui ouvre l’app sur ton profil.
+              Déjà préinscrit ? Rouvre ce lien : il est sur la page de confirmation.
+            </p>
+            <button onClick={() => entrer(MEMBRE_DEMO)} className="mt-4 self-start text-[13px] text-fg-faint underline underline-offset-4 tap">
+              Voir la démo, sans compte
+            </button>
+          </div>
+        )}
+
+        {vue === 'code' && (
+          <form onSubmit={validerCode} className="flex flex-col gap-4" noValidate>
+            {retour}
+            <h2 className="text-[22px]">Ton code d’invitation.</h2>
+            <Champ
+              id="code" label="Le code" value={code} onChange={(e) => { setCode(e.target.value.toUpperCase()); setErreur('') }}
+              autoCapitalize="characters" autoComplete="off" spellCheck="false" placeholder="8 caractères" maxLength={20}
+            />
+            <button type="submit" disabled={cours} aria-busy={cours} className="btn btn-impact justify-between">
+              <span>Continuer</span><span aria-hidden="true">→</span>
+            </button>
+          </form>
+        )}
+
+        {vue === 'invitation' && (
+          <form onSubmit={envoyerInvitation} className="flex flex-col gap-4" noValidate>
+            {retour}
+            <div>
+              <span className="titre-section">Sur invitation</span>
+              <h2 className="mt-2 text-[22px]">
+                {parrain ? `${parrain.prenom} ${parrain.nom} t’invite.` : 'Tu es invité.'}
+              </h2>
+              <p className="aide mt-2">
+                {parrain && `${parrain.fonction}, ${parrain.entreprise}. `}
+                Son invitation vaut justificatif. Ces informations créent ta préinscription, la même que sur le site : rien à payer maintenant.
+              </p>
+            </div>
+            <div className="grid grid-cols-2 gap-3">
+              <Champ id="prenom" label="Prénom" value={saisie.prenom} onChange={maj('prenom')} erreur={champs.prenom} autoComplete="given-name" />
+              <Champ id="nom" label="Nom" value={saisie.nom} onChange={maj('nom')} erreur={champs.nom} autoComplete="family-name" />
+            </div>
+            <Champ id="email" label="E-mail" type="email" inputMode="email" value={saisie.email} onChange={maj('email')} erreur={champs.email} autoComplete="email" />
+            <div className="grid grid-cols-2 gap-3">
+              <Champ id="fonction" label="Ton métier" value={saisie.fonction} onChange={maj('fonction')} erreur={champs.fonction && 'Ton métier.'} placeholder="Fondatrice, DG…" autoComplete="organization-title" />
+              <Champ id="entreprise" label="Entreprise" value={saisie.entreprise} onChange={maj('entreprise')} erreur={champs.entreprise && 'Ton entreprise.'} autoComplete="organization" />
+            </div>
+            <div className="champ">
+              <label htmlFor="objectif">Tu viens pour</label>
+              <select id="objectif" value={saisie.objectif} onChange={maj('objectif')}>
+                {Object.entries(OBJECTIFS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+              </select>
+            </div>
+            <fieldset className="champ">
+              <legend className="lbl">Distance</legend>
+              <div className="grid grid-cols-3 border-2 border-line">
+                {DISTANCES.map(([v, l], i) => (
+                  <label
+                    key={v}
+                    className={`relative flex min-h-[46px] cursor-pointer items-center justify-center text-[14px] font-black uppercase ${i ? 'border-l-2 border-line' : ''} ${saisie.distance === v ? 'bg-encre text-craie' : ''}`}
+                    style={{ fontStretch: '125%' }}
+                  >
+                    <input type="radio" name="distance" value={v} checked={saisie.distance === v} onChange={maj('distance')} className="absolute inset-0 cursor-pointer opacity-0" />
+                    {l}
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+            <label className={`flex cursor-pointer items-start gap-3 border-2 p-3 ${champs.consent ? 'border-brand-500' : 'border-line'}`}>
+              <input type="checkbox" checked={accord} onChange={(e) => { setAccord(e.target.checked); setChamps((c) => ({ ...c, consent: undefined })) }} className="mt-0.5 h-5 w-5 shrink-0 accent-[#B5412B]" />
+              <span className="text-[13.5px] leading-[1.45]">
+                J’accepte que R.O.I. conserve ces informations pour gérer ma préinscription et mon profil dans l’app.
+                Suppression sur demande à contact@runoninvest.fr.
+              </span>
+            </label>
+            {champs.consent && <p className="champ-err -mt-2">{champs.consent}</p>}
+            <button type="submit" disabled={cours} aria-busy={cours} className="btn btn-impact justify-between">
+              <span>Entrer dans l’app</span><span aria-hidden="true">→</span>
+            </button>
+          </form>
+        )}
+
+        {vue === 'compte' && (
+          <form onSubmit={envoyerCompte} className="flex flex-col gap-4" noValidate>
+            {retour}
+            <h2 className="text-[22px]">Ton compte sur le site.</h2>
+            <Champ id="c-email" label="E-mail" type="email" inputMode="email" autoComplete="email" value={compte.email} onChange={(e) => { setCompte((c) => ({ ...c, email: e.target.value })); setErreur('') }} />
+            <Champ id="c-mdp" label="Mot de passe" type="password" autoComplete="current-password" value={compte.mdp} onChange={(e) => { setCompte((c) => ({ ...c, mdp: e.target.value })); setErreur('') }} />
+            <button type="submit" disabled={cours} aria-busy={cours} className="btn btn-impact justify-between">
+              <span>Entrer</span><span aria-hidden="true">→</span>
+            </button>
+            <p className="text-[13.5px] leading-[1.5] text-fg-muted">
+              Préinscrit sans mot de passe ? Ouvre le lien donné à ta préinscription, ou crée ton mot de passe sur le site en complétant ton dossier.
+            </p>
+          </form>
+        )}
+      </main>
+    </div>
+  )
+}

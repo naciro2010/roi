@@ -8,10 +8,10 @@ import Icon from './Icon'
    Depuis la refonte, l'apparence change mais l'API ne bouge pas : les écrans
    continuent de consommer ces composants tels quels. */
 
-/* La carte de contenu : 18 px de rayon, un filet, le fond surface. */
+/* La carte de contenu : la craie cernée d'un filet d'encre, angles droits. */
 export function Card({ as: Tag = 'div', className = '', children, ...props }) {
   return (
-    <Tag className={`rounded-xl border border-line bg-surface ${className}`} {...props}>
+    <Tag className={`border-2 border-line bg-surface ${className}`} {...props}>
       {children}
     </Tag>
   )
@@ -23,13 +23,13 @@ export function Card({ as: Tag = 'div', className = '', children, ...props }) {
 const BTN_VARIANTES = {
   accent: 'bg-brand-500 text-craie border-transparent',
   encre: 'bg-encre text-craie border-transparent',
-  bordure: 'bg-transparent text-fg-muted border-line-strong',
+  bordure: 'bg-transparent text-fg border-line-strong',
   fait: 'bg-craie-2 text-fg-muted border-transparent',
 }
 export function Btn({ variante = 'accent', full = false, className = '', children, ...props }) {
   return (
     <button
-      className={`inline-flex items-center justify-center gap-2 rounded-full border px-4 py-[11px] text-[14px] font-semibold tap ${
+      className={`inline-flex items-center justify-center gap-2 rounded-full border-2 px-5 py-[12px] text-[14px] font-semibold tap ${
         BTN_VARIANTES[variante] || BTN_VARIANTES.accent
       } ${full ? 'w-full' : ''} ${className}`}
       {...props}
@@ -45,7 +45,7 @@ export function Chip({ on = false, className = '', children, ...props }) {
   return (
     <Tag
       className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3.5 py-[7px] text-[13px] font-medium ${
-        on ? 'border-encre bg-encre text-craie' : 'border-line-strong bg-transparent text-fg-muted'
+        on ? 'border-encre bg-encre text-craie' : 'border-line-strong bg-transparent text-fg'
       } ${className}`}
       {...props}
     >
@@ -75,20 +75,26 @@ export function ProgressBar({ value, total, className = 'bg-craie-2', barClassNa
   )
 }
 
-/* Le logotype R■O■I : deux carrés orange posés sur la ligne de base. C'est,
-   avec l'orange, le seul signal d'identité que la refonte conserve. */
-export function Logo({ light = false, size = 21 }) {
-  const carre = { width: 5, height: 5, margin: '0 4px 3px' }
+/* Le logotype ROI, le même que sur le site : R et I en Archivo 900 étendu,
+   O en piste d'athlétisme à trois couloirs. Il prend la couleur du texte
+   (`light` : craie, sur un fond encre ou terracotta). `size` est sa hauteur. */
+export function Logo({ light = false, size = 20 }) {
   return (
-    <span
-      className={`inline-flex items-center leading-none ${light ? 'text-craie' : 'text-fg'}`}
-      style={{ fontStretch: '112%', fontWeight: 400, fontSize: size, letterSpacing: '.03em' }}
-      aria-label="R.O.I — Run On Investment"
+    <svg
+      className={`logo-roi ${light ? 'text-craie' : 'text-encre'}`}
+      style={{ height: size }}
+      viewBox="0 0 2243 688"
+      role="img"
+      aria-label="ROI"
     >
-      R<i className="inline-block self-end bg-brand-500" style={carre} />
-      O<i className="inline-block self-end bg-brand-500" style={carre} />
-      I
-    </span>
+      <path d="M0 688V0H596Q673 0 724.5 32Q776 64 802 116Q828 168 828 228Q828 297 797.5 350.5Q767 404 708 436L844 688H565L461 473H247V688ZM247 302H509Q537 302 556 284.5Q575 267 575 236Q575 215 566 200.5Q557 186 542.5 178.5Q528 171 509 171H247Z" />
+      <g className="piste" strokeWidth="57">
+        <rect x="917.5" y="28.5" width="1005" height="631" rx="315.5" />
+        <rect x="1012.5" y="123.5" width="815" height="441" rx="220.5" />
+        <rect x="1107.5" y="218.5" width="625" height="251" rx="125.5" />
+      </g>
+      <path d="M1996 0h247v688h-247z" />
+    </svg>
   )
 }
 
