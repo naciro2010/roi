@@ -104,7 +104,7 @@ export default function Entree() {
   }
 
   const retour = (
-    <button type="button" onClick={() => aller('accueil')} className="mono text-[11.5px] text-fg tap">← Retour</button>
+    <button type="button" onClick={() => aller('accueil')} className="mono text-[.7188rem] text-fg tap">← Retour</button>
   )
 
   return (
@@ -113,11 +113,11 @@ export default function Entree() {
       <header className="surface-terre px-6 pb-8 pt-5">
         <div className="mx-auto flex w-full max-w-[560px] items-center justify-between">
           <Logo size={22} />
-          <span className="mono text-[11px]">{EDITION.label} · {EDITION.moisCourt}</span>
+          <span className="mono text-[.6875rem]">{EDITION.label} · {EDITION.moisCourt}</span>
         </div>
         <div className="mx-auto mt-8 w-full max-w-[560px]">
-          <h1 className="text-[32px]">On court le matin. On parle business l’après-midi.</h1>
-          <p className="mt-4 max-w-[40ch] text-[15.5px] leading-[1.55]">
+          <h1 className="text-[2rem]">On court le matin. On parle business l’après-midi.</h1>
+          <p className="mt-4 max-w-[40ch] text-[.9688rem] leading-[1.55]">
             Ton profil, tes rendez-vous et tes contacts au même endroit. Tu entres avec ta préinscription,
             ou sur l’invitation d’un membre.
           </p>
@@ -128,7 +128,7 @@ export default function Entree() {
         {erreur && <p role="alert" className="form-msg ok mb-5 font-semibold text-brand-500">{erreur}</p>}
 
         {vue === 'lien' && (
-          <p className="text-[15px]" aria-busy="true">On retrouve ta préinscription…</p>
+          <p className="text-[.9375rem]" aria-busy="true">On retrouve ta préinscription…</p>
         )}
 
         {vue === 'accueil' && (
@@ -136,26 +136,26 @@ export default function Entree() {
             <span className="titre-section">Entrer</span>
             <button onClick={() => aller('code')} className="lien-bloc tap">
               <span className="min-w-0 flex-1">
-                <span className="block text-[15.5px] font-semibold">J’ai une invitation</span>
-                <span className="mt-0.5 block text-[13.5px] text-fg-muted">Un membre t’a donné son code ou son lien.</span>
+                <span className="block text-[.9688rem] font-semibold">J’ai une invitation</span>
+                <span className="mt-0.5 block text-[.8438rem] text-fg-muted">Un membre t’a donné son code ou son lien.</span>
               </span>
               <span aria-hidden="true">→</span>
             </button>
             <button onClick={() => aller('compte')} className="lien-bloc tap">
               <span className="min-w-0 flex-1">
-                <span className="block text-[15.5px] font-semibold">J’ai un compte sur le site</span>
-                <span className="mt-0.5 block text-[13.5px] text-fg-muted">L’e-mail et le mot de passe de ton espace.</span>
+                <span className="block text-[.9688rem] font-semibold">J’ai un compte sur le site</span>
+                <span className="mt-0.5 block text-[.8438rem] text-fg-muted">L’e-mail et le mot de passe de ton espace.</span>
               </span>
               <span aria-hidden="true">→</span>
             </button>
             <a href={siteUrl('', { utm_source: 'app' }) + '#preinscription'} target="_blank" rel="noopener" className="btn btn-impact mt-3 justify-between">
               <span>Réserver mon dossard sur le site</span><span aria-hidden="true">→</span>
             </a>
-            <p className="text-[13.5px] leading-[1.5] text-fg-muted">
+            <p className="text-[.8438rem] leading-[1.5] text-fg-muted">
               Une minute, sans paiement. Tu bloques ton tarif, et le site te donne le lien qui ouvre l’app sur ton profil.
               Déjà préinscrit ? Ce lien est sur ta page de confirmation.
             </p>
-            <button onClick={() => entrer(MEMBRE_DEMO)} className="mt-4 self-start text-[13px] text-fg-faint underline underline-offset-4 tap">
+            <button onClick={() => entrer(MEMBRE_DEMO)} className="mt-4 self-start text-[.8125rem] text-fg-faint underline underline-offset-4 tap">
               Voir la démo, sans compte
             </button>
           </div>
@@ -164,7 +164,7 @@ export default function Entree() {
         {vue === 'code' && (
           <form onSubmit={validerCode} className="flex flex-col gap-4" noValidate>
             {retour}
-            <h2 className="text-[22px]">Ton code d’invitation.</h2>
+            <h2 className="text-[1.375rem]">Ton code d’invitation.</h2>
             <Champ
               id="code" label="Le code" value={code} onChange={(e) => { setCode(e.target.value.toUpperCase()); setErreur('') }}
               autoCapitalize="characters" autoComplete="off" spellCheck="false" placeholder="8 caractères" maxLength={20}
@@ -180,7 +180,7 @@ export default function Entree() {
             {retour}
             <div>
               <span className="titre-section">Sur invitation</span>
-              <h2 className="mt-2 text-[22px]">
+              <h2 className="mt-2 text-[1.375rem]">
                 {parrain ? `${parrain.prenom} ${parrain.nom} t’invite.` : 'Tu es invité.'}
               </h2>
               <p className="aide mt-2">
@@ -209,7 +209,7 @@ export default function Entree() {
                 {DISTANCES.map(([v, l], i) => (
                   <label
                     key={v}
-                    className={`relative flex min-h-[46px] cursor-pointer items-center justify-center text-[14px] font-black uppercase ${i ? 'border-l-2 border-line' : ''} ${saisie.distance === v ? 'bg-encre text-craie' : ''}`}
+                    className={`relative flex min-h-[46px] cursor-pointer items-center justify-center text-[.875rem] font-black uppercase ${i ? 'border-l-2 border-line' : ''} ${saisie.distance === v ? 'bg-encre text-craie' : ''}`}
                     style={{ fontStretch: '125%' }}
                   >
                     <input type="radio" name="distance" value={v} checked={saisie.distance === v} onChange={maj('distance')} className="absolute inset-0 cursor-pointer opacity-0" />
@@ -220,7 +220,7 @@ export default function Entree() {
             </fieldset>
             <label className={`flex cursor-pointer items-start gap-3 border-2 p-3 ${champs.consent ? 'border-brand-500' : 'border-line'}`}>
               <input type="checkbox" checked={accord} onChange={(e) => { setAccord(e.target.checked); setChamps((c) => ({ ...c, consent: undefined })) }} className="mt-0.5 h-5 w-5 shrink-0 accent-[#B5412B]" />
-              <span className="text-[13.5px] leading-[1.45]">
+              <span className="text-[.8438rem] leading-[1.45]">
                 J’accepte que R.O.I. utilise ces informations pour traiter ma préinscription et créer mon profil dans l’app.
                 Suppression sur simple demande à contact@runoninvest.fr.
               </span>
@@ -235,13 +235,13 @@ export default function Entree() {
         {vue === 'compte' && (
           <form onSubmit={envoyerCompte} className="flex flex-col gap-4" noValidate>
             {retour}
-            <h2 className="text-[22px]">Ton compte sur le site.</h2>
+            <h2 className="text-[1.375rem]">Ton compte sur le site.</h2>
             <Champ id="c-email" label="E-mail" type="email" inputMode="email" autoComplete="email" value={compte.email} onChange={(e) => { setCompte((c) => ({ ...c, email: e.target.value })); setErreur('') }} />
             <Champ id="c-mdp" label="Mot de passe" type="password" autoComplete="current-password" value={compte.mdp} onChange={(e) => { setCompte((c) => ({ ...c, mdp: e.target.value })); setErreur('') }} />
             <button type="submit" disabled={cours} aria-busy={cours} className="btn btn-impact justify-between">
               <span>Entrer</span><span aria-hidden="true">→</span>
             </button>
-            <p className="text-[13.5px] leading-[1.5] text-fg-muted">
+            <p className="text-[.8438rem] leading-[1.5] text-fg-muted">
               Préinscrit sans mot de passe ? Utilise le lien de ta page de confirmation, ou finalise ton dossier sur le site pour créer ton mot de passe.
             </p>
           </form>

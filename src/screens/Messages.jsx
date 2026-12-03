@@ -14,8 +14,8 @@ function Composer({ draft, setDraft, onSend, verrouille, onReprendre }) {
         className="flex shrink-0 items-center gap-2.5 rounded-full border border-line bg-surface py-3 pl-4 pr-5 text-left tap"
       >
         <Icon name="lock" className="h-[17px] w-[17px] shrink-0 text-fg-faint" />
-        <span className="min-w-0 flex-1 text-[14px] text-fg-muted">Abonnement expiré — tu peux lire, pas répondre.</span>
-        <span className="shrink-0 text-[13.5px] font-semibold text-brand-500">Reprendre</span>
+        <span className="min-w-0 flex-1 text-[.875rem] text-fg-muted">Abonnement expiré — tu peux lire, pas répondre.</span>
+        <span className="shrink-0 text-[.8438rem] font-semibold text-brand-500">Reprendre</span>
       </button>
     )
   }
@@ -26,7 +26,7 @@ function Composer({ draft, setDraft, onSend, verrouille, onReprendre }) {
         onChange={(e) => setDraft(e.target.value)}
         onKeyDown={(e) => e.key === 'Enter' && onSend()}
         placeholder="Écrire un message…"
-        className="min-w-0 flex-1 border-0 bg-transparent p-0 text-[14.5px] outline-none"
+        className="min-w-0 flex-1 border-0 bg-transparent p-0 text-[.9062rem] outline-none"
       />
       <button
         onClick={onSend}
@@ -45,7 +45,7 @@ function Composer({ draft, setDraft, onSend, verrouille, onReprendre }) {
 function Bulle({ mine, children }) {
   return (
     <span
-      className={`max-w-[78%] px-[15px] py-[11px] text-[14.5px] leading-[1.45] ${
+      className={`max-w-[78%] px-[15px] py-[11px] text-[.9062rem] leading-[1.45] ${
         mine ? 'bg-encre text-craie' : 'bg-surface text-fg-soft'
       }`}
       style={{
@@ -68,8 +68,8 @@ function EnTete({ onBack, avatar, titre, sous, onOpen }) {
       </button>
       {avatar}
       <button onClick={onOpen} className="min-w-0 text-left" disabled={!onOpen}>
-        <span className="block truncate text-[16px] font-semibold text-fg">{titre}</span>
-        <span className="block truncate text-[13px] text-fg-faint">{sous}</span>
+        <span className="block truncate text-[1rem] font-semibold text-fg">{titre}</span>
+        <span className="block truncate text-[.8125rem] text-fg-faint">{sous}</span>
       </button>
     </div>
   )
@@ -122,14 +122,14 @@ export default function Messages() {
         />
         <div className="no-scrollbar flex flex-1 flex-col gap-2.5 overflow-y-auto py-4">
           {msgs.length === 0 && (
-            <p className="py-10 text-center text-[14px] text-fg-faint">Ouvre la conversation du groupe.</p>
+            <p className="py-10 text-center text-[.875rem] text-fg-faint">Ouvre la conversation du groupe.</p>
           )}
           {msgs.map((m, i) => {
             const mine = m.from === 'me'
             const montreNom = !mine && msgs[i - 1]?.from !== m.from
             return (
               <div key={i} className={`flex flex-col ${mine ? 'items-end' : 'items-start'}`}>
-                {montreNom && <span className="mb-1 ml-1 text-[12.5px] text-fg-faint">{m.from.split(' ')[0]}</span>}
+                {montreNom && <span className="mb-1 ml-1 text-[.7812rem] text-fg-faint">{m.from.split(' ')[0]}</span>}
                 <Bulle mine={mine}>{m.text}</Bulle>
               </div>
             )
@@ -172,8 +172,8 @@ export default function Messages() {
 
   return (
     <div className="animate-screenIn no-scrollbar h-full overflow-y-auto px-5 pb-7 pt-2">
-      <h1 className="text-[27px]">Messages</h1>
-      <p className="mt-1.5 text-[14px] leading-[1.5] text-fg-muted">Tes conversations, et les groupes de sortie.</p>
+      <h1 className="text-[1.6875rem]">Messages</h1>
+      <p className="mt-1.5 text-[.875rem] leading-[1.5] text-fg-muted">Tes conversations, et les groupes de sortie.</p>
 
       <div className="mt-[18px] flex flex-col">
         {lignes.map((l) => (
@@ -185,12 +185,12 @@ export default function Messages() {
             {l.avatar}
             <span className="min-w-0 flex-1">
               <span className="flex items-baseline gap-2">
-                <span className={`min-w-0 flex-1 truncate text-[15.5px] ${l.unread ? 'font-semibold' : 'font-medium'}`}>
+                <span className={`min-w-0 flex-1 truncate text-[.9688rem] ${l.unread ? 'font-semibold' : 'font-medium'}`}>
                   {l.name}
                 </span>
-                <span className="shrink-0 text-[12.5px] text-fg-faint">{l.time}</span>
+                <span className="shrink-0 text-[.7812rem] text-fg-faint">{l.time}</span>
               </span>
-              <span className={`mt-0.5 block truncate text-[13.5px] ${l.unread ? 'text-fg-soft' : 'text-fg-faint'}`}>
+              <span className={`mt-0.5 block truncate text-[.8438rem] ${l.unread ? 'text-fg-soft' : 'text-fg-faint'}`}>
                 {l.extrait}
               </span>
             </span>

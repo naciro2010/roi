@@ -29,7 +29,7 @@ const BTN_VARIANTES = {
 export function Btn({ variante = 'accent', full = false, className = '', children, ...props }) {
   return (
     <button
-      className={`inline-flex items-center justify-center gap-2 rounded-full border-2 px-5 py-[12px] text-[14px] font-semibold tap ${
+      className={`inline-flex items-center justify-center gap-2 rounded-full border-2 px-5 py-[12px] text-[.875rem] font-semibold tap ${
         BTN_VARIANTES[variante] || BTN_VARIANTES.accent
       } ${full ? 'w-full' : ''} ${className}`}
       {...props}
@@ -44,7 +44,7 @@ export function Chip({ on = false, className = '', children, ...props }) {
   const Tag = props.onClick ? 'button' : 'span'
   return (
     <Tag
-      className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3.5 py-[7px] text-[13px] font-medium ${
+      className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3.5 py-[7px] text-[.8125rem] font-medium ${
         on ? 'border-encre bg-encre text-craie' : 'border-line-strong bg-transparent text-fg'
       } ${className}`}
       {...props}
@@ -102,7 +102,7 @@ export function Logo({ light = false, size = 20 }) {
 export function PlanBadge({ plan, className = '' }) {
   if (!plan || plan === 'membre') return null
   return (
-    <span className={`inline-flex items-center rounded-full bg-brand-500 px-2 py-[3px] text-[11px] font-semibold text-craie ${className}`}>
+    <span className={`inline-flex items-center rounded-full bg-brand-500 px-2 py-[3px] text-[.6875rem] font-semibold text-craie ${className}`}>
       {plan === 'cercle' ? 'Cercle' : 'Premium'}
     </span>
   )
@@ -116,12 +116,12 @@ export function SectionTitle({ children, action, onAction, help }) {
       <div className="flex items-end justify-between gap-3">
         <h2 className="titre-section">{children}</h2>
         {action && (
-          <button onClick={onAction} className="shrink-0 text-[13px] font-semibold text-brand-500 tap">
+          <button onClick={onAction} className="shrink-0 text-[.8125rem] font-semibold text-brand-500 tap">
             {action}
           </button>
         )}
       </div>
-      {help && <p className="aide mt-1.5 text-[13.5px]">{help}</p>}
+      {help && <p className="aide mt-1.5 text-[.8438rem]">{help}</p>}
     </div>
   )
 }
@@ -144,8 +144,8 @@ export function Action({ icon, label, detail, onClick, plein = false, marque, cl
         </span>
       )}
       <span className="min-w-0 flex-1">
-        <span className="block text-[15.5px] font-semibold leading-snug text-fg">{label}</span>
-        {detail && <span className="mt-0.5 block text-[13.5px] leading-snug text-fg-muted">{detail}</span>}
+        <span className="block text-[.9688rem] font-semibold leading-snug text-fg">{label}</span>
+        {detail && <span className="mt-0.5 block text-[.8438rem] leading-snug text-fg-muted">{detail}</span>}
       </span>
       <Icon name="chevronRight" className="h-[18px] w-[18px] shrink-0 text-fg-faint" />
     </button>
@@ -157,10 +157,10 @@ export function Action({ icon, label, detail, onClick, plein = false, marque, cl
 export function Chiffre({ value, label, suffix, size = 30 }) {
   return (
     <div>
-      <div className="font-medium leading-none tabular-nums" style={{ fontSize: size, letterSpacing: '-.01em' }}>
-        {value}{suffix && <small className="ml-1 align-top text-[13px] font-normal text-fg-faint">{suffix}</small>}
+      <div className="font-medium leading-none tabular-nums" style={{ fontSize: `${size / 16}rem`, letterSpacing: '-.01em' }}>
+        {value}{suffix && <small className="ml-1 align-top text-[.8125rem] font-normal text-fg-faint">{suffix}</small>}
       </div>
-      <div className="mt-2 text-[12.5px] leading-[1.3] text-fg-muted">{label}</div>
+      <div className="mt-2 text-[.7812rem] leading-[1.3] text-fg-muted">{label}</div>
     </div>
   )
 }

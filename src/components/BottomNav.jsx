@@ -36,7 +36,7 @@ export default function BottomNav({ active, onChange, unread }) {
                 <span className="absolute -right-0.5 -top-px h-[7px] w-[7px] rounded-full bg-brand-500" aria-hidden />
               )}
             </span>
-            <span className={`text-[11px] ${isActive ? 'font-semibold' : 'font-medium'}`}>{tab.label}</span>
+            <span className={`text-[.6875rem] ${isActive ? 'font-semibold' : 'font-medium'}`}>{tab.label}</span>
           </button>
         )
       })}

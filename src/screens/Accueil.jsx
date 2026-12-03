@@ -66,12 +66,12 @@ function Nouvelle({ n, onOpen }) {
   const cat = CATEGORIES[n.categorie]
   return (
     <button onClick={onOpen} className="w-full rounded-xl border border-line bg-surface p-[18px] text-left tap">
-      <div className="flex items-baseline gap-2 text-[12.5px]">
+      <div className="flex items-baseline gap-2 text-[.7812rem]">
         <span className="font-semibold text-brand-500">{cat.label}</span>
         <span className="text-fg-faint">· {dateNouvelle(n.date)}</span>
       </div>
-      <div className="mt-1.5 text-[15.5px] font-semibold leading-snug">{n.titre}</div>
-      <p className="mt-1.5 text-[14px] leading-[1.5] text-fg-muted">{n.chapo}</p>
+      <div className="mt-1.5 text-[.9688rem] font-semibold leading-snug">{n.titre}</div>
+      <p className="mt-1.5 text-[.875rem] leading-[1.5] text-fg-muted">{n.chapo}</p>
     </button>
   )
 }
@@ -100,8 +100,8 @@ export default function Accueil() {
           { v: nombre(semaine.kmAvec), l: 'km à plusieurs' },
         ].map((c) => (
           <div key={c.l}>
-            <div className="text-[22px] font-medium leading-none tabular-nums">{c.v}</div>
-            <div className="mt-1.5 text-[12.5px] leading-[1.3] text-fg-muted">{c.l}</div>
+            <div className="text-[1.375rem] font-medium leading-none tabular-nums">{c.v}</div>
+            <div className="mt-1.5 text-[.7812rem] leading-[1.3] text-fg-muted">{c.l}</div>
           </div>
         ))}
       </section>

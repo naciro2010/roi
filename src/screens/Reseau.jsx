@@ -18,20 +18,20 @@ function Personne({ name, besoin, contexte, onOpen, action, secondaire }) {
       <button onClick={onOpen} className="flex w-full items-center gap-3 text-left tap">
         <Avatar name={name} size="lg" />
         <span className="min-w-0 flex-1">
-          <span className="block truncate text-[16px] font-semibold text-fg">{name}</span>
-          <span className="mt-px block truncate text-[13.5px] text-fg-faint">{personFor(name).title}</span>
+          <span className="block truncate text-[1rem] font-semibold text-fg">{name}</span>
+          <span className="mt-px block truncate text-[.8438rem] text-fg-faint">{personFor(name).title}</span>
         </span>
         <Icon name="chevronRight" className="h-[18px] w-[18px] shrink-0 text-fg-faint" />
       </button>
 
-      <p className="mt-3.5 text-[14.5px] leading-[1.5] text-fg-soft">{besoin}</p>
-      {contexte && <p className="mt-1 text-[13.5px] leading-[1.45] text-fg-faint">{contexte}</p>}
+      <p className="mt-3.5 text-[.9062rem] leading-[1.5] text-fg-soft">{besoin}</p>
+      {contexte && <p className="mt-1 text-[.8438rem] leading-[1.45] text-fg-faint">{contexte}</p>}
 
       <div className="mt-4 flex gap-2">
         <button
           onClick={action.onClick}
           disabled={action.fait}
-          className={`flex-1 rounded-full border px-4 py-[11px] text-[14px] font-semibold tap ${
+          className={`flex-1 rounded-full border px-4 py-[11px] text-[.875rem] font-semibold tap ${
             action.fait
               ? 'border-transparent bg-craie-2 text-fg-muted'
               : action.accent
@@ -44,7 +44,7 @@ function Personne({ name, besoin, contexte, onOpen, action, secondaire }) {
         {secondaire && (
           <button
             onClick={secondaire.onClick}
-            className="rounded-full border border-line-strong px-4 py-[11px] text-[14px] font-semibold text-fg-muted tap"
+            className="rounded-full border border-line-strong px-4 py-[11px] text-[.875rem] font-semibold text-fg-muted tap"
           >
             {secondaire.label}
           </button>
@@ -131,8 +131,8 @@ export default function Reseau() {
 
   return (
     <div className="animate-screenIn no-scrollbar h-full overflow-y-auto px-5 pb-7 pt-2">
-      <h1 className="text-[27px]">Rencontres</h1>
-      <p className="mt-1.5 text-[14px] leading-[1.5] text-fg-muted">
+      <h1 className="text-[1.6875rem]">Rencontres</h1>
+      <p className="mt-1.5 text-[.875rem] leading-[1.5] text-fg-muted">
         Demande une rencontre : elle est confirmée dès que l’autre personne valide aussi.
       </p>
 
@@ -149,7 +149,7 @@ export default function Reseau() {
             >
               {o.label}
               {o.badge > 0 && (
-                <span className="grid h-[18px] min-w-[18px] place-items-center rounded-full bg-brand-500 px-1.5 text-[11px] font-semibold text-craie">
+                <span className="grid h-[18px] min-w-[18px] place-items-center rounded-full bg-brand-500 px-1.5 text-[.6875rem] font-semibold text-craie">
                   {o.badge}
                 </span>
               )}
@@ -168,7 +168,7 @@ export default function Reseau() {
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Un nom, un métier, ce qu’il cherche…"
               aria-label="Chercher une personne"
-              className="min-w-0 flex-1 border-0 bg-transparent p-0 text-[14.5px] outline-none"
+              className="min-w-0 flex-1 border-0 bg-transparent p-0 text-[.9062rem] outline-none"
             />
             {query && (
               <button onClick={() => setQuery('')} className="shrink-0 text-fg-faint tap" aria-label="Effacer la recherche">
@@ -193,7 +193,7 @@ export default function Reseau() {
 
       {/* D'où viennent les propositions — on l'explique, on ne le devine pas. */}
       {reseauView === 'suggestions' && !lectureSeule && cartes.length > 0 && (
-        <p className="mt-4 text-[13.5px] leading-[1.45] text-fg-faint">
+        <p className="mt-4 text-[.8438rem] leading-[1.45] text-fg-faint">
           Trois propositions chaque lundi, tirées du peloton de l’{EDITION.label} et de ce que
           tu cherches. Chacune dit pourquoi.
         </p>
@@ -215,14 +215,14 @@ export default function Reseau() {
 
         {cartes.length === 0 && reseauView === 'suggestions' && lectureSeule && (
           <div className="rounded-xl border border-line bg-surface p-[18px]">
-            <h2 className="text-[15.5px] font-semibold">Les propositions sont en pause</h2>
-            <p className="mt-1.5 text-[14px] leading-[1.5] text-fg-muted">
+            <h2 className="text-[.9688rem] font-semibold">Les propositions sont en pause</h2>
+            <p className="mt-1.5 text-[.875rem] leading-[1.5] text-fg-muted">
               Chaque lundi, on te propose des personnes dont l’intention répond à la tienne. Ça reprend
               dès que ton abonnement est à jour.
             </p>
             <button
               onClick={openPlans}
-              className="mt-4 rounded-full bg-brand-500 px-5 py-[11px] text-[14px] font-semibold text-craie tap"
+              className="mt-4 rounded-full bg-brand-500 px-5 py-[11px] text-[.875rem] font-semibold text-craie tap"
             >
               Reprendre mon abonnement
             </button>
@@ -230,7 +230,7 @@ export default function Reseau() {
         )}
 
         {cartes.length === 0 && !(reseauView === 'suggestions' && lectureSeule) && (
-          <p className="my-6 text-center text-[14px] text-fg-faint">
+          <p className="my-6 text-center text-[.875rem] text-fg-faint">
             Personne ne correspond. Essaie un autre mot, ou enlève le filtre.
           </p>
         )}
@@ -241,10 +241,10 @@ export default function Reseau() {
               <Icon name="lock" className="h-[18px] w-[18px]" />
             </span>
             <span className="min-w-0 flex-1">
-              <span className="block text-[15.5px] font-semibold">
+              <span className="block text-[.9688rem] font-semibold">
                 {cachees} autre{cachees > 1 ? 's' : ''} proposition{cachees > 1 ? 's' : ''} cette semaine
               </span>
-              <span className="mt-0.5 block text-[13.5px] leading-snug text-fg-muted">
+              <span className="mt-0.5 block text-[.8438rem] leading-snug text-fg-muted">
                 Tu en as {matchLimit} par semaine. En Premium, il n’y a pas de limite.
               </span>
             </span>

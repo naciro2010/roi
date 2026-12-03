@@ -820,7 +820,7 @@ export default function App() {
         <div className="absolute inset-0 animate-fadeIn bg-voile" onClick={() => setNotifOpen(false)} />
         <div className="animate-drawerIn absolute inset-y-0 right-0 flex w-[86%] max-w-[340px] flex-col border-l border-line-soft bg-canvas">
           <div className="flex shrink-0 items-center justify-between border-b border-line-soft px-4 py-4">
-            <h2 className="text-[20px] font-medium tracking-[-.01em]">Notifications</h2>
+            <h2 className="text-[1.25rem] font-medium tracking-[-.01em]">Notifications</h2>
             <button onClick={() => setNotifOpen(false)} className="rond tap" aria-label="Fermer">
               <Icon name="x" className="h-[17px] w-[17px]" />
             </button>
@@ -828,7 +828,7 @@ export default function App() {
           {unreadNotif > 0 && (
             <button
               onClick={() => setNotifs((ns) => ns.map((n) => ({ ...n, unread: false })))}
-              className="shrink-0 border-b border-line-soft px-4 py-3 text-left text-[13.5px] font-semibold text-brand-500 tap"
+              className="shrink-0 border-b border-line-soft px-4 py-3 text-left text-[.8438rem] font-semibold text-brand-500 tap"
             >
               Tout marquer comme lu
             </button>
@@ -840,8 +840,8 @@ export default function App() {
                   <Icon name={n.icon} className="h-[18px] w-[18px]" filled={n.icon === 'heart' || n.icon === 'sparkles'} />
                 </span>
                 <div className="min-w-0 flex-1">
-                  <p className="text-[14px] leading-snug text-fg">{n.text}</p>
-                  <p className="mt-1 text-[12.5px] text-fg-faint">{n.time}</p>
+                  <p className="text-[.875rem] leading-snug text-fg">{n.text}</p>
+                  <p className="mt-1 text-[.7812rem] text-fg-faint">{n.time}</p>
                 </div>
                 {n.unread && <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-brand-500" />}
               </div>
@@ -908,10 +908,10 @@ export default function App() {
               className="z-10 flex shrink-0 items-center gap-2.5 border-b border-line-soft bg-craie-2 px-5 py-2.5 text-left tap"
             >
               <Icon name="lock" className="h-4 w-4 shrink-0 text-fg-muted" />
-              <span className="min-w-0 flex-1 text-[13.5px] leading-snug text-fg-muted">
+              <span className="min-w-0 flex-1 text-[.8438rem] leading-snug text-fg-muted">
                 <b className="font-semibold text-fg">Abonnement expiré</b> · tu peux tout lire, mais plus écrire.
               </span>
-              <span className="shrink-0 text-[13.5px] font-semibold text-brand-500">Reprendre</span>
+              <span className="shrink-0 text-[.8438rem] font-semibold text-brand-500">Reprendre</span>
             </button>
           )}
 
@@ -922,7 +922,7 @@ export default function App() {
           {toast && (
             <div
               key={toast.key}
-              className="animate-toastIn pointer-events-none absolute bottom-[104px] left-1/2 z-50 -translate-x-1/2 rounded-full bg-encre px-5 py-[11px] text-[13.5px] font-medium text-craie"
+              className="animate-toastIn pointer-events-none absolute bottom-[104px] left-1/2 z-50 -translate-x-1/2 rounded-full bg-encre px-5 py-[11px] text-[.8438rem] font-medium text-craie"
             >
               {toast.msg}
             </div>

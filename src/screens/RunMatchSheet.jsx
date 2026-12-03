@@ -18,7 +18,7 @@ function RunPlan({ plan, compact = false }) {
     { icon: 'activity', text: `Allure cible ${plan.pace}` },
   ]
   return (
-    <div className={`flex flex-wrap gap-x-3 gap-y-1.5 ${compact ? 'text-[12px]' : 'text-[12.5px]'}`}>
+    <div className={`flex flex-wrap gap-x-3 gap-y-1.5 ${compact ? 'text-[.75rem]' : 'text-[.7812rem]'}`}>
       {items.map((it) => (
         <span key={it.text} className="inline-flex items-center gap-1.5 font-semibold text-fg-soft">
           <Icon name={it.icon} className="h-4 w-4 text-brand-500" /> {it.text}
@@ -70,8 +70,8 @@ export default function RunMatchSheet({ onClose }) {
           </button>
           <div className="relative">
             <span className="titre-section">Courir à deux</span>
-            <h2 className="titre mt-2 text-[22px] leading-tight">Ton binôme de sortie</h2>
-            <p className="mt-2 max-w-[38ch] text-[14px] leading-relaxed text-fg-muted">
+            <h2 className="titre mt-2 text-[1.375rem] leading-tight">Ton binôme de sortie</h2>
+            <p className="mt-2 max-w-[38ch] text-[.875rem] leading-relaxed text-fg-muted">
               On te propose quelqu’un qui court à peu près à ton allure, avec un jour, une heure et un lieu.
               Vous courez ensemble : la sortie tient lieu de rendez-vous.
             </p>
@@ -106,7 +106,7 @@ export default function RunMatchSheet({ onClose }) {
                   <div className="titre-section mb-1.5">Pourquoi vous deux</div>
                   <div className="space-y-2">
                     {top.reasons.map((r) => (
-                      <div key={r.text} className="flex items-center gap-2 text-[14px] leading-snug text-fg-soft">
+                      <div key={r.text} className="flex items-center gap-2 text-[.875rem] leading-snug text-fg-soft">
                         <Icon name={r.icon} className="h-3.5 w-3.5 shrink-0 text-brand-500" /> {r.text}
                       </div>
                     ))}
@@ -139,7 +139,7 @@ export default function RunMatchSheet({ onClose }) {
                         <Avatar name={m.name} size="md" onClick={() => openMember(m.name)} />
                         <button onClick={() => openMember(m.name)} className="min-w-0 flex-1 text-left">
                           <div className="truncate font-bold text-fg">{m.name}</div>
-                          <div className="truncate text-[12px] text-fg-muted">
+                          <div className="truncate text-[.75rem] text-fg-muted">
                             {d.full} · {plan.distance} · allure cible {plan.pace}
                           </div>
                         </button>
@@ -163,14 +163,14 @@ export default function RunMatchSheet({ onClose }) {
                 </span>
                 <div className="min-w-0 flex-1">
                   <div className="text-sm font-extrabold">{lockedCount} autre{lockedCount > 1 ? 's' : ''} binôme{lockedCount > 1 ? 's' : ''} pour toi</div>
-                  <p className="text-[12px] text-craie/60">Un binôme par semaine avec ton palier {planMeta?.name ?? 'Membre'} · tous tes binômes en Premium.</p>
+                  <p className="text-[.75rem] text-craie/60">Un binôme par semaine avec ton palier {planMeta?.name ?? 'Membre'} · tous tes binômes en Premium.</p>
                 </div>
                 <span className="shrink-0 bg-craie px-3 py-1.5 text-xs font-bold text-fg">Premium</span>
               </div>
             </button>
           )}
 
-          <p className="pt-1 text-center text-[11px] text-fg-faint">
+          <p className="pt-1 text-center text-[.6875rem] text-fg-faint">
             Classé par allure compatible, puis par ce que vous avez à vous dire.
           </p>
         </div>

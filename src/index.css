@@ -65,6 +65,12 @@ body {
   text-rendering: optimizeLegibility;
   text-wrap: pretty;
 }
+/* La fonte de repli occupe la même place qu'Archivo (hauteur d'x : 0,526) : pas de saut au chargement. */
+@supports (font-size-adjust: 0.5) {
+  body {
+    font-size-adjust: 0.526;
+  }
+}
 
 /* Le grain film a disparu avec la refonte : plus de calque `feTurbulence`
    plein écran, donc moins de GPU et une lecture plus calme. */
@@ -233,7 +239,7 @@ body {
     display: block;
     font-family: 'Archivo VF', Archivo, system-ui, sans-serif;
     font-weight: 600;
-    font-size: 12px;
+    font-size: .75rem;
     letter-spacing: 0.16em;
     text-transform: uppercase;
     line-height: 1.4;
@@ -253,7 +259,7 @@ body {
 
   /* La ligne d'explication sous un titre : ce que c'est, en français. */
   .aide {
-    font-size: 14px;
+    font-size: .875rem;
     line-height: 1.5;
     color: var(--muted);
   }
@@ -278,7 +284,7 @@ body {
     gap: 8px;
     font-family: inherit;
     font-weight: 600;
-    font-size: 12.5px;
+    font-size: .7812rem;
     line-height: 1.2;
     letter-spacing: 0.14em;
     text-transform: uppercase;
@@ -341,7 +347,7 @@ body {
   }
   .btn-sm {
     padding: 10px 16px;
-    font-size: 11.5px;
+    font-size: .7188rem;
   }
 
   /* Tout ce qui est pilule et cliquable parle comme un bouton du site :
@@ -353,7 +359,7 @@ body {
   span.rounded-full.font-medium {
     text-transform: uppercase;
     letter-spacing: 0.12em;
-    font-size: 12px;
+    font-size: .75rem;
     font-weight: 600;
   }
 
@@ -375,7 +381,7 @@ body {
     border-bottom: 1px solid var(--separateur);
   }
   .fiche dt {
-    font-size: 11.5px;
+    font-size: .7188rem;
     font-weight: 600;
     letter-spacing: 0.14em;
     text-transform: uppercase;
@@ -383,7 +389,7 @@ body {
     padding-top: 0.1em;
   }
   .fiche dd {
-    font-size: 14px;
+    font-size: .875rem;
     font-weight: 400;
     line-height: 1.45;
     color: var(--texte);
@@ -391,7 +397,7 @@ body {
   }
   .fiche dd small {
     display: block;
-    font-size: 13px;
+    font-size: .8125rem;
     color: var(--muted);
     margin-top: 2px;
   }
@@ -408,7 +414,7 @@ body {
     background: var(--craie);
     font-family: inherit;
     font-weight: 600;
-    font-size: 11px;
+    font-size: .6875rem;
     letter-spacing: 0.1em;
     text-transform: uppercase;
     line-height: 1.2;
@@ -564,7 +570,7 @@ body {
   .champ > label,
   .champ > .lbl {
     display: block;
-    font-size: 11.5px;
+    font-size: .7188rem;
     font-weight: 600;
     letter-spacing: 0.14em;
     text-transform: uppercase;
@@ -577,7 +583,7 @@ body {
   .input-ligne,
   textarea.input-ligne {
     font: inherit;
-    font-size: 14.5px;
+    font-size: max(1rem, 1em); /* au moins 16 px : pas de zoom sur le champ sous iOS */
     font-weight: 400;
     color: var(--texte);
     background: var(--surface);
@@ -616,11 +622,11 @@ body {
     border-color: var(--texte);
   }
   .champ-err {
-    font-size: 13px;
+    font-size: .8125rem;
     color: var(--impact);
   }
   .form-msg {
-    font-size: 13.5px;
+    font-size: .8438rem;
     line-height: 1.5;
     padding: 11px 14px;
     background: var(--surface);
@@ -640,16 +646,16 @@ body {
     gap: 4px;
   }
   .etape-suivi .e-n {
-    font-size: 13px;
+    font-size: .8125rem;
     font-weight: 600;
     color: var(--beton);
   }
   .etape-suivi h4 {
-    font-size: 15px;
+    font-size: .9375rem;
     font-weight: 600;
   }
   .etape-suivi p {
-    font-size: 13.5px;
+    font-size: .8438rem;
     line-height: 1.5;
     color: var(--muted);
   }

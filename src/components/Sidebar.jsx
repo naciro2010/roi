@@ -23,7 +23,7 @@ export default function Sidebar({ active, onChange, unread = 0 }) {
               key={t.id}
               onClick={() => onChange(t.id)}
               aria-current={isActive ? 'page' : undefined}
-              className={`flex items-center gap-3 rounded-none px-3 py-[11px] text-left text-[15px] tap ${
+              className={`flex items-center gap-3 rounded-none px-3 py-[11px] text-left text-[.9375rem] tap ${
                 isActive ? 'bg-craie-2 font-semibold text-brand-500' : 'font-medium text-fg-faint hover:bg-craie-2/60'
               }`}
             >
@@ -37,7 +37,7 @@ export default function Sidebar({ active, onChange, unread = 0 }) {
         })}
       </nav>
 
-      <div className="mt-auto border-t border-line-soft px-3 pt-3.5 text-[13px] leading-snug text-fg-faint">
+      <div className="mt-auto border-t border-line-soft px-3 pt-3.5 text-[.8125rem] leading-snug text-fg-faint">
         <b className="font-semibold text-fg">{daysToRace()} jours</b> avant septembre 2027<br />
         {EDITION.label} · {EDITION.moisCourt}
       </div>

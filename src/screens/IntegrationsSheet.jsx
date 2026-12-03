@@ -13,7 +13,7 @@ export default function IntegrationsSheet({ onClose }) {
         <div className="flex shrink-0 items-center justify-between border-b border-line px-5 py-3.5">
           <div className="min-w-0">
             <span className="titre-section">Tes applis connectées</span>
-            <h2 className="titre mt-1 text-[20px] text-fg">Tes sorties, importées</h2>
+            <h2 className="titre mt-1 text-[1.25rem] text-fg">Tes sorties, importées</h2>
           </div>
           <button onClick={onClose} className="ico tap" aria-label="Fermer">
             <Icon name="x" className="h-5 w-5" />
@@ -21,13 +21,13 @@ export default function IntegrationsSheet({ onClose }) {
         </div>
 
         <div className="flex-1 overflow-y-auto no-scrollbar px-5 py-4">
-          <p className="text-[13px] leading-relaxed text-fg-muted">
+          <p className="text-[.8125rem] leading-relaxed text-fg-muted">
             Connecte Strava ou ta montre : tes sorties arrivent seules, tu n’as plus qu’à dire avec qui tu as couru. LinkedIn remplit le verso du dossard.
           </p>
 
           {CATEGORIES.map((cat) => (
             <section key={cat.id} className="mt-5">
-              <p className="mb-2 font-mono text-[10px] font-bold uppercase tracking-mono text-fg-faint">{cat.label}</p>
+              <p className="mb-2 font-mono text-[.625rem] font-bold uppercase tracking-mono text-fg-faint">{cat.label}</p>
               <div className="space-y-2">
                 {SERVICES.filter((s) => s.category === cat.id).map((s) => {
                   const connected = !!integrations[s.id]
@@ -43,7 +43,7 @@ export default function IntegrationsSheet({ onClose }) {
                             </span>
                           )}
                         </div>
-                        <div className="truncate text-[12px] text-fg-faint">
+                        <div className="truncate text-[.75rem] text-fg-faint">
                           {connected ? 'Connecté · tes sorties arrivent seules' : s.blurb}
                         </div>
                       </div>
@@ -62,7 +62,7 @@ export default function IntegrationsSheet({ onClose }) {
             </section>
           ))}
 
-          <p className="mt-5 flex items-center justify-center gap-1.5 text-center text-[11px] text-fg-faint">
+          <p className="mt-5 flex items-center justify-center gap-1.5 text-center text-[.6875rem] text-fg-faint">
             <Icon name="shield" className="h-3.5 w-3.5" /> Connexion sécurisée · tu déconnectes quand tu veux
           </p>
         </div>

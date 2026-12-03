@@ -22,7 +22,7 @@ function SplitChart({ splits }) {
   const heightFor = (s) => 30 + ((max - s) / span) * 58 // allure rapide (basse) → barre haute
   return (
     <div>
-      <div className="mb-1.5 flex items-center justify-between text-[11px]">
+      <div className="mb-1.5 flex items-center justify-between text-[.6875rem]">
         <span className="text-fg-muted">Barre haute = kilomètre plus vif</span>
         <span className="font-semibold text-fg tabular-nums">
           {sel != null ? `Km ${sel + 1} · ${fmtPace(splits[sel])}/km` : `moy. ${fmtPace(avg)}/km`}
@@ -49,7 +49,7 @@ function SplitChart({ splits }) {
       </div>
       <div className="mt-1 flex gap-1">
         {splits.map((s, i) => (
-          <span key={i} className="flex-1 text-center text-[9px] text-fg-faint tabular-nums">
+          <span key={i} className="flex-1 text-center text-[.5625rem] text-fg-faint tabular-nums">
             {i === 0 || (i + 1) % 5 === 0 ? i + 1 : ''}
           </span>
         ))}
@@ -62,10 +62,10 @@ function SplitChart({ splits }) {
 function Chiffre({ value, label, unit }) {
   return (
     <div className="px-3.5 py-3">
-      <div className="font-mono text-[9px] uppercase tracking-label text-fg-faint">{label}</div>
-      <div className="mt-0.5 text-[20px] font-bold leading-none tracking-tight text-fg tabular-nums">
+      <div className="font-mono text-[.5625rem] uppercase tracking-label text-fg-faint">{label}</div>
+      <div className="mt-0.5 text-[1.25rem] font-bold leading-none tracking-tight text-fg tabular-nums">
         {value}
-        {unit && <span className="ml-0.5 text-[12px] font-semibold text-fg-muted">{unit}</span>}
+        {unit && <span className="ml-0.5 text-[.75rem] font-semibold text-fg-muted">{unit}</span>}
       </div>
     </div>
   )
@@ -94,11 +94,11 @@ export default function ActivitySheet({ id, onClose }) {
             <Icon name="x" className="h-5 w-5" />
           </button>
           <div className="pointer-events-none absolute left-4 top-3 z-[500] flex items-center gap-2">
-            <span className="inline-flex items-center gap-1 bg-craie/90 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-fg-soft backdrop-blur">
+            <span className="inline-flex items-center gap-1 bg-craie/90 px-2.5 py-1 text-[.6875rem] font-bold uppercase tracking-wide text-fg-soft backdrop-blur">
               <Icon name="activity" className="h-3 w-3 text-brand-500" /> {a.type}
             </span>
             {avec && (
-              <span className="inline-flex items-center gap-1 bg-brand-500 px-2.5 py-1 text-[11px] font-bold">
+              <span className="inline-flex items-center gap-1 bg-brand-500 px-2.5 py-1 text-[.6875rem] font-bold">
                 <Icon name="users" className="h-3 w-3" /> {a.metContacts.length}
               </span>
             )}
@@ -110,7 +110,7 @@ export default function ActivitySheet({ id, onClose }) {
             <Avatar name={a.athlete} size="md" onClick={() => openMember(a.athlete)} />
             <div className="min-w-0 flex-1">
               <button onClick={() => openMember(a.athlete)} className="truncate font-semibold text-fg">{a.athlete}</button>
-              <div className="truncate text-[12px] text-fg-muted">{a.date}</div>
+              <div className="truncate text-[.75rem] text-fg-muted">{a.date}</div>
             </div>
             <button
               onClick={() => toggleActKudos(a.id)}
@@ -124,10 +124,10 @@ export default function ActivitySheet({ id, onClose }) {
             </button>
           </div>
 
-          <h2 className="mt-3 text-[19px] font-bold leading-tight tracking-tight text-fg">{a.title}</h2>
+          <h2 className="mt-3 text-[1.1875rem] font-bold leading-tight tracking-tight text-fg">{a.title}</h2>
 
           {/* D'abord : avec qui. */}
-          <div className={`mt-1.5 flex items-center gap-1.5 text-[14px] ${avec ? 'font-semibold text-brand-500' : 'text-fg-muted'}`}>
+          <div className={`mt-1.5 flex items-center gap-1.5 text-[.875rem] ${avec ? 'font-semibold text-brand-500' : 'text-fg-muted'}`}>
             <Icon name="users" className={`h-4 w-4 shrink-0 ${avec ? 'text-brand-500' : 'text-fg-faint'}`} />
             <span>{couruAvec(a.metContacts)}</span>
           </div>
@@ -146,7 +146,7 @@ export default function ActivitySheet({ id, onClose }) {
             </div>
           </div>
 
-          {a.note && <p className="mt-4 text-[14px] leading-relaxed text-fg-soft">{a.note}</p>}
+          {a.note && <p className="mt-4 text-[.875rem] leading-relaxed text-fg-soft">{a.note}</p>}
 
           {/* Ce que la sortie a ouvert : les personnes rencontrées → une rencontre à proposer. */}
           {avec && (
@@ -158,7 +158,7 @@ export default function ActivitySheet({ id, onClose }) {
                     <div className="flex items-center gap-3">
                       <Avatar name={name} size="sm" onClick={() => openMember(name)} />
                       <button onClick={() => openMember(name)} className="min-w-0 flex-1 truncate text-left text-sm font-semibold text-fg">{name}</button>
-                      <span className="shrink-0 text-[11px] font-semibold tabular-nums text-fg-muted">{a.distance.toFixed(1)} km ensemble</span>
+                      <span className="shrink-0 text-[.6875rem] font-semibold tabular-nums text-fg-muted">{a.distance.toFixed(1)} km ensemble</span>
                     </div>
                     <div className="mt-2 flex items-center gap-2">
                       <button
@@ -193,7 +193,7 @@ export default function ActivitySheet({ id, onClose }) {
                     <span className="grid h-9 w-9 shrink-0 place-items-center bg-surface-2 text-fg">
                       <Icon name={ach.icon} className="h-[18px] w-[18px]" filled={ach.icon === 'medal'} />
                     </span>
-                    <span className="text-[13px] font-semibold text-fg">{ach.label}</span>
+                    <span className="text-[.8125rem] font-semibold text-fg">{ach.label}</span>
                   </div>
                 ))}
               </div>
@@ -221,7 +221,7 @@ export default function ActivitySheet({ id, onClose }) {
                 <Icon name="thumbsUp" className="h-5 w-5" filled={k?.liked} />
               </button>
               <div className="min-w-0 flex-1">
-                <div className="text-[13px] font-bold text-fg tabular-nums">
+                <div className="text-[.8125rem] font-bold text-fg tabular-nums">
                   {count} « bien couru »
                 </div>
                 <AvatarStack names={a.kudosBy.slice(0, 5)} total={count} onMore={() => showToast(`${count} « bien couru »`)} />

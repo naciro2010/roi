@@ -43,8 +43,8 @@ export default function PipelineSheet({ onClose }) {
           </button>
           <div className="relative pr-10">
             <span className="titre-section">Le suivi de tes relations</span>
-            <h2 className="mt-2 text-[22px] leading-tight">Où en est chaque relation</h2>
-            <p className="mt-2 max-w-[38ch] text-[14px] leading-relaxed text-fg-muted">
+            <h2 className="mt-2 text-[1.375rem] leading-tight">Où en est chaque relation</h2>
+            <p className="mt-2 max-w-[38ch] text-[.875rem] leading-relaxed text-fg-muted">
               Chaque personne que tu rencontres avance par étapes, de la première conversation
               jusqu’à ce que ça donne quelque chose. Fais-la avancer d’un cran quand ça bouge.
             </p>
@@ -54,8 +54,8 @@ export default function PipelineSheet({ onClose }) {
             <div className="relative mt-4 grid grid-cols-3 gap-2 border-t border-line-soft pt-3">
               {headline.map((s) => (
                 <div key={s.label}>
-                  <div className="display text-[26px] leading-none tabular-nums">{s.value}</div>
-                  <div className="mt-1.5 text-[12.5px] leading-snug text-fg-muted">{s.label}</div>
+                  <div className="display text-[1.625rem] leading-none tabular-nums">{s.value}</div>
+                  <div className="mt-1.5 text-[.7812rem] leading-snug text-fg-muted">{s.label}</div>
                 </div>
               ))}
             </div>
@@ -67,18 +67,18 @@ export default function PipelineSheet({ onClose }) {
               <div className="grid flex-1 grid-cols-3 gap-2" aria-hidden="true">
                 {headline.map((s, i) => (
                   <div key={s.label} className={i === 0 ? 'blur-[5px]' : ''}>
-                    <div className="display text-[26px] leading-none tabular-nums">{s.value}</div>
-                    <div className="mt-1 font-mono text-[9.5px] uppercase tracking-mono text-fg-faint">{s.label}</div>
+                    <div className="display text-[1.625rem] leading-none tabular-nums">{s.value}</div>
+                    <div className="mt-1 font-mono text-[.5938rem] uppercase tracking-mono text-fg-faint">{s.label}</div>
                   </div>
                 ))}
               </div>
-              <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-encre px-3 py-1.5 text-[11px] font-semibold text-craie">
+              <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-encre px-3 py-1.5 text-[.6875rem] font-semibold text-craie">
                 <Icon name="lock" className="h-3.5 w-3.5" /> Premium
               </span>
             </button>
           )}
           {!showAnalytics && (
-            <p className="relative mt-2 text-[13px] text-fg-faint">Le montant en jeu s’affiche avec le palier Premium.</p>
+            <p className="relative mt-2 text-[.8125rem] text-fg-faint">Le montant en jeu s’affiche avec le palier Premium.</p>
           )}
         </div>
 
@@ -94,14 +94,14 @@ export default function PipelineSheet({ onClose }) {
                     <Icon name={stage.icon} className="h-3.5 w-3.5" />
                   </span>
                   <span className="text-sm font-bold text-fg">{stage.label}</span>
-                  <span className="grid h-5 min-w-5 place-items-center bg-surface-2 px-1.5 text-[11px] font-bold text-fg-muted">{deals.length}</span>
-                  {showAnalytics && colValue > 0 && <span className="ml-auto text-[11px] font-bold tabular-nums text-fg-faint">{colValue} k€</span>}
+                  <span className="grid h-5 min-w-5 place-items-center bg-surface-2 px-1.5 text-[.6875rem] font-bold text-fg-muted">{deals.length}</span>
+                  {showAnalytics && colValue > 0 && <span className="ml-auto text-[.6875rem] font-bold tabular-nums text-fg-faint">{colValue} k€</span>}
                 </div>
 
                 <div className="flex-1 space-y-2.5 overflow-y-auto no-scrollbar pb-2">
                   {deals.length === 0 && (
                     <div className="grid place-items-center border border-dashed border-line-strong px-4 py-8 text-center">
-                      <span className="text-[12px] leading-snug text-fg-faint">Rien ici pour l'instant. Une sortie ou une rencontre y mettra quelqu'un.</span>
+                      <span className="text-[.75rem] leading-snug text-fg-faint">Rien ici pour l'instant. Une sortie ou une rencontre y mettra quelqu'un.</span>
                     </div>
                   )}
                   {deals.map((d) => {
@@ -114,16 +114,16 @@ export default function PipelineSheet({ onClose }) {
                           <Avatar name={d.name} size="sm" />
                           <div className="min-w-0 flex-1">
                             <div className="truncate text-sm font-bold text-fg">{d.name}</div>
-                            <div className="truncate text-[12px] text-fg-muted">{d.kind}</div>
+                            <div className="truncate text-[.75rem] text-fg-muted">{d.kind}</div>
                           </div>
                           {showAnalytics && d.value > 0 && (
-                            <span className="shrink-0 bg-surface-2 px-2 py-0.5 text-[11px] font-extrabold text-fg">{d.value} k€</span>
+                            <span className="shrink-0 bg-surface-2 px-2 py-0.5 text-[.6875rem] font-extrabold text-fg">{d.value} k€</span>
                           )}
                         </button>
 
-                        <div className="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px] text-fg-muted">
+                        <div className="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[.75rem] text-fg-muted">
                           {runs > 0 && (
-                            <span className="inline-flex items-center gap-1 font-mono text-[9.5px] font-bold uppercase tracking-mono text-fg">
+                            <span className="inline-flex items-center gap-1 font-mono text-[.5938rem] font-bold uppercase tracking-mono text-fg">
                               <Icon name="activity" className="h-3.5 w-3.5" /> {km} km investis
                             </span>
                           )}
@@ -133,7 +133,7 @@ export default function PipelineSheet({ onClose }) {
                         </div>
 
                         {d.next && (
-                          <div className="mt-2 flex items-start gap-1.5 bg-surface-soft px-2.5 py-2 text-[12px] text-fg-soft">
+                          <div className="mt-2 flex items-start gap-1.5 bg-surface-soft px-2.5 py-2 text-[.75rem] text-fg-soft">
                             <Icon name="arrowRight" className="mt-0.5 h-3.5 w-3.5 shrink-0 text-brand-500" />
                             <span className="min-w-0 flex-1">
                               <span className="font-semibold text-fg">Prochaine étape</span> · {d.next}
@@ -176,7 +176,7 @@ export default function PipelineSheet({ onClose }) {
           })}
         </div>
 
-        <p className="flex shrink-0 items-center justify-center gap-1.5 border-t border-line bg-surface px-4 py-3 text-center text-[11px] text-fg-faint">
+        <p className="flex shrink-0 items-center justify-center gap-1.5 border-t border-line bg-surface px-4 py-3 text-center text-[.6875rem] text-fg-faint">
           <span className="h-1.5 w-1.5 rounded-full bg-brand-500" />
           {kmInvested > 0 ? `${kmInvested} km investis dans ces relations · chaque sortie en fait avancer une.` : 'Chaque sortie courue fait avancer une relation.'}
         </p>

@@ -32,13 +32,13 @@ export default function PostCard({ post, activity, onLike, onAddComment, onOpenA
       <div className="flex items-center gap-3 px-[18px] pt-4">
         <Avatar name={post.author} size="md" onClick={onOpenAuthor} />
         <button onClick={onOpenAuthor} className="min-w-0 flex-1 text-left">
-          <div className="truncate text-[15px] font-semibold text-fg">{post.author}</div>
-          <div className="mt-px truncate text-[13px] text-fg-faint">{subtitleFor(post.author)} · {post.time}</div>
+          <div className="truncate text-[.9375rem] font-semibold text-fg">{post.author}</div>
+          <div className="mt-px truncate text-[.8125rem] text-fg-faint">{subtitleFor(post.author)} · {post.time}</div>
         </button>
       </div>
 
       {/* Texte : un paragraphe dense, pas de puces. */}
-      <p className="mt-3 whitespace-pre-line px-[18px] text-[14.5px] leading-[1.6] text-fg-soft">{post.text}</p>
+      <p className="mt-3 whitespace-pre-line px-[18px] text-[.9062rem] leading-[1.6] text-fg-soft">{post.text}</p>
 
       {/* Stats de sortie, quand le post porte une activité */}
       {activity && (
@@ -53,8 +53,8 @@ export default function PostCard({ post, activity, onLike, onAddComment, onOpenA
             { v: avec, l: avec > 1 ? 'rencontrés' : 'rencontré' },
           ].map((s) => (
             <span key={s.l} className="min-w-0">
-              <span className="block text-[19px] font-medium tabular-nums">{s.v}</span>
-              <span className="block text-[12px] text-fg-faint">{s.l}</span>
+              <span className="block text-[1.1875rem] font-medium tabular-nums">{s.v}</span>
+              <span className="block text-[.75rem] text-fg-faint">{s.l}</span>
             </span>
           ))}
         </button>
@@ -65,7 +65,7 @@ export default function PostCard({ post, activity, onLike, onAddComment, onOpenA
         <button
           onClick={onLike}
           aria-pressed={post.liked}
-          className={`flex items-center gap-2 rounded-full px-3.5 py-2 text-[13.5px] font-semibold ${
+          className={`flex items-center gap-2 rounded-full px-3.5 py-2 text-[.8438rem] font-semibold ${
             post.liked ? 'bg-brand-500 text-craie' : 'bg-canvas text-fg-muted'
           }`}
         >
@@ -74,7 +74,7 @@ export default function PostCard({ post, activity, onLike, onAddComment, onOpenA
         </button>
         {post.author !== CURRENT_USER.name && <Signaler name={post.author} label="Signaler" className="ml-auto pr-2" />}
         {post.comments.length > 0 && (
-          <button onClick={() => setShowComments((s) => !s)} className="text-[13.5px] text-fg-faint">
+          <button onClick={() => setShowComments((s) => !s)} className="text-[.8438rem] text-fg-faint">
             {post.comments.length} réponse{post.comments.length > 1 ? 's' : ''}
           </button>
         )}
@@ -88,8 +88,8 @@ export default function PostCard({ post, activity, onLike, onAddComment, onOpenA
               <div key={i} className="flex items-start gap-2.5">
                 <Avatar name={c.author} size="xs" onClick={() => onOpenAuthor?.(c.author)} />
                 <div className="min-w-0 flex-1">
-                  <div className="text-[13.5px] font-semibold text-fg">{c.author}</div>
-                  <div className="text-[13.5px] leading-snug text-fg-soft">{c.text}</div>
+                  <div className="text-[.8438rem] font-semibold text-fg">{c.author}</div>
+                  <div className="text-[.8438rem] leading-snug text-fg-soft">{c.text}</div>
                 </div>
               </div>
             ))}
@@ -101,7 +101,7 @@ export default function PostCard({ post, activity, onLike, onAddComment, onOpenA
               onChange={(e) => setDraft(e.target.value)}
               onKeyDown={(e) => e.key === 'Enter' && submit()}
               placeholder="Répondre…"
-              className="input-ligne flex-1 bg-canvas text-[13.5px]"
+              className="input-ligne flex-1 bg-canvas text-[.8438rem]"
               style={{ padding: '8px 14px' }}
             />
             <button

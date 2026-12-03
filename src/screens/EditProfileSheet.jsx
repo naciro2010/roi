@@ -6,7 +6,7 @@ function ChipListEditor({ label, hint, values, onChange, placeholder }) {
   return (
     <div>
       <div className="titre-section mb-2">{label}</div>
-      {hint && <p className="-mt-1 mb-2 text-[12px] leading-snug text-fg-faint">{hint}</p>}
+      {hint && <p className="-mt-1 mb-2 text-[.75rem] leading-snug text-fg-faint">{hint}</p>}
       <div className="space-y-2">
         {values.map((v, i) => (
           <div key={i} className="flex items-center gap-2">
@@ -63,9 +63,9 @@ export default function EditProfileSheet({ onClose }) {
       <div className="absolute inset-0 animate-fadeIn bg-voile" onClick={onClose} />
       <div className="animate-sheetIn absolute inset-x-0 bottom-0 mx-auto flex max-h-[88dvh] w-full max-w-[560px] flex-col overflow-hidden rounded-t-3xl bg-surface">
         <div className="flex shrink-0 items-center justify-between border-b border-line px-5 py-3.5">
-          <button onClick={onClose} className="text-[14px] font-medium text-fg-muted tap">Annuler</button>
-          <h2 className="text-[15px] font-medium text-fg">Mon profil</h2>
-          <button onClick={save} className="btn btn-impact px-4 py-1.5 text-[13px] font-semibold text-craie tap">
+          <button onClick={onClose} className="text-[.875rem] font-medium text-fg-muted tap">Annuler</button>
+          <h2 className="text-[.9375rem] font-medium text-fg">Mon profil</h2>
+          <button onClick={save} className="btn btn-impact px-4 py-1.5 text-[.8125rem] font-semibold text-craie tap">
             Enregistrer
           </button>
         </div>
@@ -81,7 +81,7 @@ export default function EditProfileSheet({ onClose }) {
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="Ex. Fondateur · SaaS B2B"
-              className="input-ligne text-[14.5px]"
+              className="input-ligne text-[.9062rem]"
             />
           </div>
 
@@ -92,7 +92,7 @@ export default function EditProfileSheet({ onClose }) {
               onChange={(e) => setBio(e.target.value)}
               rows={4}
               placeholder="Ce que tu construis, et pourquoi tu cours…"
-              className="input-ligne w-full resize-none text-[14.5px] leading-relaxed"
+              className="input-ligne w-full resize-none text-[.9062rem] leading-relaxed"
             />
           </div>
 

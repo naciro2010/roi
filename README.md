@@ -40,6 +40,7 @@ L'app n'a pas de base à elle : elle lit et écrit **la base PostgreSQL du site*
 - **Couleurs** : craie `#EFEDE8`, encre `#111111`, terracotta `#B5412B` (accent), terracotta clair `#D9573C` (le même accent sur l'encre), gris `#8C877E`. Deux gris assombris (`#4A4742`, `#66625A`) servent au texte secondaire sur la craie, où le gris de la charte ne tient pas 4,5:1.
 - **Typographie** : Archivo. Titres (`h1`, `h2`, `.display`) en 900 étendu, capitales ; mentions (`.titre-section`, `.mono`, libellés de champ) en 600, capitales espacées, terracotta ; boutons en capitales espacées.
 - **Formes** : angles droits partout (l'échelle `borderRadius` vaut 0, sauf `full`), cartes et champs cernés d'un filet d'encre de 2 px, boutons et puces en pilule.
+- **Tailles de texte en `rem`** : les classes s'écrivent `text-[.9063rem]`, jamais `text-[14.5px]`. Le texte suit la taille choisie dans le navigateur et celle du système (`<meta name="text-scale">`), et le zoom n'est plus bloqué. Les champs font au moins 16 px.
 - **Chiffres** : compte à rebours, stats et numéros de dossard en Archivo 900 étendu, comme les prix et les distances du site (règle `.tabular-nums.font-medium` de `src/index.css`).
 - **Sélecteur segmenté** : des cases jointives cernées d'encre, l'active à l'encre (`.segmente`), comme le choix de distance du site.
 - **Logotype** : `ROI`, O en piste à trois couloirs, le même tracé que `assets/logo-s.svg` du site (composant `Logo`). L'icône est le O en piste, encre sur terracotta.

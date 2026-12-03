@@ -22,7 +22,7 @@ function ResultRow({ icon, tone = 'ico', avatar, title, subtitle, onClick }) {
       )}
       <div className="min-w-0 flex-1">
         <div className="truncate text-sm font-semibold text-fg">{title}</div>
-        <div className="mt-0.5 truncate text-[13px] text-fg-muted">{subtitle}</div>
+        <div className="mt-0.5 truncate text-[.8125rem] text-fg-muted">{subtitle}</div>
       </div>
       <Icon name="chevronRight" className="h-4 w-4 shrink-0 text-fg-faint" />
     </button>
@@ -66,7 +66,7 @@ export default function GlobalSearch({ onClose }) {
             value={q}
             onChange={(e) => setQ(e.target.value)}
             placeholder="Cherche un nom, une entreprise, une sortie…"
-            className="input-ligne text-[14.5px]"
+            className="input-ligne text-[.9062rem]"
           />
           {q && (
             <button onClick={() => setQ('')} className="text-fg-faint tap" aria-label="Effacer">

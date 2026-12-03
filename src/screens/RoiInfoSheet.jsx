@@ -38,8 +38,8 @@ export default function RoiInfoSheet({ onClose }) {
             <Icon name="x" className="h-4 w-4" />
           </button>
           <span className="titre-section">Comment on compte</span>
-          <h2 className="mt-3 text-[22px]">Ce que ton réseau te rapporte.</h2>
-          <p className="mt-2 max-w-[38ch] text-[14px] leading-relaxed t-muted">
+          <h2 className="mt-3 text-[1.375rem]">Ce que ton réseau te rapporte.</h2>
+          <p className="mt-2 max-w-[38ch] text-[.875rem] leading-relaxed t-muted">
             R.O.I veut dire « retour sur investissement ». Ici, ce que tu investis, ce sont des kilomètres et du
             temps — et ce que ça rapporte, ce sont des relations qui servent à quelque chose.
           </p>
@@ -54,8 +54,8 @@ export default function RoiInfoSheet({ onClose }) {
               { v: u.stats.km, l: 'km à plusieurs' },
             ].map((c) => (
               <div key={c.l} className="p-3.5">
-                <div className="display text-[26px] leading-none tabular-nums">{c.v}</div>
-                <div className="mt-1.5 text-[12.5px] leading-snug text-fg-muted">{c.l}</div>
+                <div className="display text-[1.625rem] leading-none tabular-nums">{c.v}</div>
+                <div className="mt-1.5 text-[.7812rem] leading-snug text-fg-muted">{c.l}</div>
               </div>
             ))}
           </div>
@@ -64,12 +64,12 @@ export default function RoiInfoSheet({ onClose }) {
           <div className="mt-2 border-t border-fg">
             {MESURES.map((m, i) => (
               <div key={m.cle} className="flex items-start gap-3 border-b border-line py-3.5">
-                <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center bg-brand-500 font-mono text-[11px] font-bold">
+                <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center bg-brand-500 font-mono text-[.6875rem] font-bold">
                   {i + 1}
                 </span>
                 <div className="min-w-0">
-                  <div className="text-[14.5px] font-medium leading-snug text-fg">{m.titre}</div>
-                  <div className="mt-1 text-[13px] leading-snug text-fg-muted">{m.detail}</div>
+                  <div className="text-[.9062rem] font-medium leading-snug text-fg">{m.titre}</div>
+                  <div className="mt-1 text-[.8125rem] leading-snug text-fg-muted">{m.detail}</div>
                 </div>
               </div>
             ))}
@@ -77,13 +77,13 @@ export default function RoiInfoSheet({ onClose }) {
 
           <div className="mt-5 border-l-[3px] border-brand-500 bg-surface-2 px-4 py-3.5">
             <p className="titre-section">Pour que ça monte</p>
-            <p className="mt-1.5 text-[14px] leading-relaxed text-fg-soft">
+            <p className="mt-1.5 text-[.875rem] leading-relaxed text-fg-soft">
               Deux gestes suffisent cette semaine : réponds à une demande de rencontre en attente,
               et inscris-toi à une sortie du réseau.
             </p>
           </div>
 
-          <p className="mt-5 text-[13px] leading-relaxed text-fg-faint">
+          <p className="mt-5 text-[.8125rem] leading-relaxed text-fg-faint">
             Ce n’est pas un compteur d’abonnés. Personne d’autre que toi ne voit ces chiffres.
           </p>
         </div>

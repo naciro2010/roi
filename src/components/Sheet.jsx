@@ -20,7 +20,7 @@ export default function Sheet({ title, onClose, children, footer, pad = true, ma
           {...drag.handleProps}
           className="flex shrink-0 items-center justify-between gap-3 bg-canvas px-5 pb-3 pt-[18px]"
         >
-          <h2 className="text-[20px] font-medium tracking-[-.01em]">{title}</h2>
+          <h2 className="text-[1.25rem] font-medium tracking-[-.01em]">{title}</h2>
           <button onClick={onClose} className="rond tap" aria-label="Fermer">
             <Icon name="x" className="h-[17px] w-[17px]" />
           </button>
