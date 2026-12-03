@@ -17,16 +17,20 @@ Ce document sépare ce qui est **fait dans le repo** de ce qui **reste à faire 
 | Signaler / bloquer (fiche membre, fil) ; les bloqués disparaissent partout | `Signaler.jsx`, `MemberSheet.jsx`, `App.jsx` |
 | Bouton retour Android, barre d'état, splash, push (désactivé tant que Firebase/APNs ne sont pas configurés) | `src/lib/native.js` |
 | Contrôles « démo » masqués en natif | `Profil.jsx` |
-| API côté site : suppression + signalements | repo `Site-roi`, branche `claude/store-account-endpoints` |
-| CI : build web + APK debug ; bundle Android signé en un clic | `.github/workflows/` |
+| API côté site : suppression + signalements (en production sur `main`) | repo `Site-roi` : `POST /api/app/suppression`, `POST /api/app/signalement`, `GET /api/admin/signalements` |
+| Lien de l'app installée : `roi://entrer?jeton=…`, `roi://entrer?invitation=CODE` | `Info.plist`, `AndroidManifest.xml`, `src/lib/native.js` |
+| Portrait seul, français, catégorie Business, pas de chiffrement à déclarer | `Info.plist`, `AndroidManifest.xml` |
+| CI : build web, **APK debug Android**, **compilation iOS (simulateur)** à chaque push | `.github/workflows/ci.yml` |
+| Android : bundle `.aab` signé en un clic | `.github/workflows/android-release.yml` |
+| iOS : archive signée + envoi à TestFlight en un clic, **sans Mac** | `.github/workflows/ios-release.yml` |
 
 ## 2. À faire avant la soumission (bloquant)
 
 1. **Compléter `ENTITE` dans `src/data/legal.js`** : raison sociale, adresse, SIREN, directeur de publication. Faire relire par un juriste. Puis `npm run build`.
-2. **Déployer la branche `claude/store-account-endpoints` de `Site-roi`** (suppression de compte et signalement). Sans elle, la suppression échoue proprement avec un message — elle ne ment pas — et un compte relié ne peut pas être supprimé.
+2. **Variables du dépôt GitHub** (Settings → Secrets and variables → Actions → *Variables*) : `VITE_SITE_URL` = l'adresse publique du backend du site (ex. `https://runoninvest.fr`), `VITE_APP_URL` = l'adresse publique de l'app web (ex. `https://roi-mvp.up.railway.app`). L'app installée n'a pas d'origine web : c'est par ces deux variables qu'elle trouve la base et qu'elle écrit ses liens d'invitation. Sans elles, les valeurs par défaut du code s'appliquent.
 3. **Héberger les pages légales** sur une URL publique stable (`https://roi-mvp.up.railway.app/confidentialite.html` marche dès le déploiement ; idéalement la copier sur `runoninvest.fr/confidentialite`).
 4. **Remplacer les données fictives par de vraies données.** L'app affiche des profils, messages et rencontres inventés (`src/data/*`). Apple refuse une app qui n'est qu'une démo (4.2) et les « membres » fictifs sont trompeurs pour les utilisateurs. Il faut un back-end pour l'annuaire, les messages et le fil — le site (`Site-roi`) ne porte aujourd'hui que les comptes.
-5. **Modération réelle** : quelqu'un doit lire les signalements (`signalements` dans `data/comptes.json` du site) et agir sous 24 h, comme le promettent les CGU.
+5. **Modération réelle** : quelqu'un doit lire les signalements (`GET /api/admin/signalements` sur le site, avec le jeton d'administration) et agir sous 24 h, comme le promettent les CGU.
 
 ## 3. Comptes et consoles (par une personne)
 
@@ -40,14 +44,19 @@ Ce document sépare ce qui est **fait dans le repo** de ce qui **reste à faire 
 7. Fiche du store (textes en §5), captures, **Data safety** (§6), classification du contenu (IARC), public cible **18+**, déclaration « contenu généré par les utilisateurs », URL de confidentialité.
 8. Abonnements : *Monétiser → Produits → Abonnements* : `roi_membre_mensuel`, `roi_membre_annuel`, `roi_premium_mensuel`, `roi_premium_annuel`.
 
-### App Store (nécessite un Mac avec Xcode)
+### App Store (sans Mac : GitHub Actions compile et envoie)
 1. <https://developer.apple.com/programs/> — 99 $/an. Organisation = numéro D-U-N-S (jusqu'à 2 semaines).
-2. `npm ci && npm run cap:ios` ouvre Xcode. Onglet *Signing & Capabilities* : choisir l'équipe, bundle id `fr.runoninvest.app`. Ajouter *In-App Purchase*. (Ajouter *Push Notifications* seulement quand les notifications seront prêtes.)
-3. Définir `VITE_REVENUECAT_IOS_KEY` avant `npm run build` (fichier `.env.production.local`, non versionné).
-4. *Product → Archive* → *Distribute App* → App Store Connect → **TestFlight** pour tester sur de vrais iPhone.
-5. App Store Connect : fiche (§5), captures **6,9″** (iPhone 16 Pro Max) et 6,5″, URL de confidentialité, **App Privacy** (§6), classification d'âge, notes de revue (§7).
-6. Abonnements : *Monétisation → Abonnements*, un groupe `R.O.I`, mêmes identifiants produit que sur Android.
-7. Soumettre à la revue (24–48 h ; un ou deux allers-retours sont normaux).
+2. Sur developer.apple.com → *Certificates, IDs & Profiles* :
+   - *Identifiers* → App ID `fr.runoninvest.app` (capability *In-App Purchase* ; *Push Notifications* seulement quand elles seront prêtes) ;
+   - *Certificates* → **Apple Distribution**. Sans Mac, la demande (CSR) se fait avec openssl : `openssl genrsa -out dist.key 2048`, `openssl req -new -key dist.key -out dist.csr -subj "/CN=ROI/C=FR"`, envoyer `dist.csr`, télécharger `distribution.cer`, puis `openssl x509 -inform DER -in distribution.cer -out dist.pem` et `openssl pkcs12 -export -legacy -inkey dist.key -in dist.pem -out dist.p12` (choisir un mot de passe) ;
+   - *Profiles* → **App Store Connect** pour `fr.runoninvest.app`, avec ce certificat → télécharger le `.mobileprovision`.
+3. App Store Connect → *Apps* → **+** → nouvelle app, bundle id `fr.runoninvest.app`, langue principale français. Puis *Utilisateurs et accès → Intégrations → Clés API* : créer une clé (rôle *App Manager*), noter *Key ID* et *Issuer ID*, télécharger le `.p8` (une seule fois).
+4. Secrets GitHub (Settings → Secrets and variables → Actions) : `IOS_CERTIFICATE_P12_BASE64` (`base64 -w0 dist.p12`), `IOS_CERTIFICATE_PASSWORD`, `IOS_PROVISIONING_PROFILE_BASE64` (`base64 -w0 profil.mobileprovision`), `APPLE_TEAM_ID`, `APP_STORE_CONNECT_KEY_ID`, `APP_STORE_CONNECT_ISSUER_ID`, `APP_STORE_CONNECT_KEY_P8_BASE64` (`base64 -w0 AuthKey_XXXX.p8`), `VITE_REVENUECAT_IOS_KEY`. **Garder `dist.key`, le `.p12` et le `.p8` dans un coffre, hors du repo.**
+5. Actions → **iOS — archive signée (TestFlight)** → Run workflow (numéro de build 1, 2, 3…). Le build apparaît dans TestFlight après une dizaine de minutes de traitement par Apple ; l'`.ipa` est aussi dans les *Artifacts* du run.
+   Avec un Mac : `npm ci && npm run cap:ios` ouvre Xcode ; *Signing & Capabilities* → équipe ; *Product → Archive*.
+6. App Store Connect : fiche (§5), captures **6,9″** (iPhone 16 Pro Max) et 6,5″, URL de confidentialité, **App Privacy** (§6), classification d'âge, notes de revue (§7).
+7. Abonnements : *Monétisation → Abonnements*, un groupe `R.O.I`, mêmes identifiants produit que sur Android.
+8. Soumettre à la revue (24–48 h ; un ou deux allers-retours sont normaux).
 
 ### RevenueCat (<https://app.revenuecat.com>, gratuit jusqu'à 2 500 $/mois)
 Créer le projet, relier App Store Connect et Google Play, créer les *entitlements* **`membre`**, **`premium`**, **`cercle`** et une *offering* « current » contenant les produits ci-dessus. Les clés SDK publiques vont dans les variables `VITE_REVENUECAT_*_KEY`. Le palier Cercle n'est pas achetable (sur cooptation).
@@ -78,11 +87,12 @@ Android : projet Firebase → `google-services.json` dans `android/app/`. iOS : 
 - Pas de publicité, pas de SDK de pistage, pas de localisation en arrière-plan. Données chiffrées en transit (HTTPS) ; suppression possible dans l'app.
 
 ## 7. Notes pour les relecteurs (App Store Connect → *Notes*)
-> R.O.I est réservée aux participants d'une édition de la course. Aucune connexion n'est nécessaire pour la revue : l'app s'ouvre sur un profil de démonstration disposant d'un abonnement actif. L'inscription à la course se fait sur runoninvest.fr (hors app). Les abonnements numériques (Membre, Premium) s'achètent via achats intégrés ; le palier Cercle est accordé sur cooptation. Signaler/bloquer : fiche d'un membre ; supprimer le compte : Profil → Supprimer mon compte.
+> R.O.I est réservée aux participants d'une édition de la course. Aucun compte n'est nécessaire pour la revue : sur l'écran d'entrée, toucher « Voir la démo, sans compte » ouvre un profil de démonstration. Pour un vrai compte : l'e-mail et le mot de passe d'un dossier de test créé sur runoninvest.fr (à renseigner ici). L'inscription à la course se fait sur runoninvest.fr (hors app). Les abonnements numériques (Membre, Premium) s'achètent via achats intégrés ; le palier Cercle est accordé sur cooptation. Signaler/bloquer : fiche d'un membre ; supprimer le compte : Profil → Supprimer mon compte.
 
 ## 8. Risques de refus connus
 - **Apple 4.2 / 2.1** : app à données fictives → voir §2.4.
 - **Apple 3.1.1** : un abonnement numérique réglé hors de l'app est refusé. Le code natif passe par les achats intégrés ; ne pas rétablir de lien de paiement externe dans la version iOS.
 - **Apple 1.2 / Google UGC** : signaler, bloquer, modérer — fait, à tenir dans le temps (§2.5).
-- **Apple 5.1.1(v)** : suppression de compte dans l'app — faite, nécessite l'API du site.
+- **Apple 5.1.1(v)** : suppression de compte dans l'app — faite, le site supprime le dossier tout de suite.
+- **Liens https vers l'app installée** (facultatif) : le schéma `roi://` marche sans rien. Pour que les liens `https://…/?invitation=CODE` ouvrent directement l'app Android, publier `/.well-known/assetlinks.json` sur le domaine de l'app web (Play Console → *Intégrité de l'app* → *Signature* donne l'empreinte SHA-256) et mettre ce domaine dans `android/app/src/main/res/values/strings.xml` (`hote_app`).
 - **Google** : compte personnel → 14 jours de test fermé obligatoires.

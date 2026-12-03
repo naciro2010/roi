@@ -20,13 +20,13 @@ export default function DeleteAccountSheet({ onClose }) {
   return (
     <Sheet title="Supprimer mon compte" onClose={onClose}>
       <p className="text-[.9062rem] leading-[1.65] text-fg-soft">
-        Ton profil, tes conversations, tes rencontres et ton suivi sont effacés de cet appareil, et ton
-        dossier est supprimé de runoninvest.fr sous 30 jours. C’est définitif.
+        Ton dossier est supprimé de runoninvest.fr tout de suite : ton profil, ta préinscription et tes
+        invitations. Tes conversations et ton suivi sont effacés de cet appareil. C’est définitif.
       </p>
       <p className="mt-3 text-[.9062rem] leading-[1.65] text-fg-soft">
         Ton abonnement n’est pas résilié par cette action : il se gère dans les réglages de ton compte
-        App Store ou Google Play. Ton dossard pour la course est conservé tant que tu ne demandes pas
-        son annulation à l’équipe.
+        App Store ou Google Play. Si tu as déjà réglé un dossard, écris-nous avant de supprimer ton
+        compte : il est attaché à ton dossier.
       </p>
       <label className="mt-5 block text-[.8438rem] font-semibold" htmlFor="confirm">
         Écris SUPPRIMER pour confirmer

@@ -543,11 +543,11 @@ export default function App() {
   function signaler(name, motif, detail = '') {
     const s = { name, motif, detail, date: new Date().toISOString() }
     setSignales((l) => [...l, s])
-    envoyerSignalement({ ...s, dossier })
+    envoyerSignalement(s, MEMBRE)
     showToast('Merci — l’équipe examine le signalement sous 24 h')
   }
   async function effacerCompte() {
-    const r = await supprimerCompte(dossier)
+    const r = await supprimerCompte(MEMBRE)
     if (r.ok) {
       clearPersistedState()
       window.location.reload()

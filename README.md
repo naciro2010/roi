@@ -22,6 +22,12 @@ On n'entre plus « en ayant couru ». On entre de trois façons, qui mènent tou
 
 Sans rien de tout ça, l'écran d'entrée (`src/screens/Entree.jsx`) renvoie vers la préinscription du site, et propose une démo sans compte.
 
+### iOS et Android
+
+La même app, emballée par Capacitor (`ios/`, `android/`, identifiant `fr.runoninvest.app`). Chaque push compile les deux : un APK de test (Actions → le run → *Artifacts* → `roi-debug-apk`) et le projet Xcode pour le simulateur. Deux workflows manuels produisent les versions de store : **Android — bundle signé** (`.aab`) et **iOS — archive signée (TestFlight)**, sans Mac. Les comptes, clés et secrets à créer sont dans `STORES.md`.
+
+L'app installée parle à la même base que le web : `VITE_SITE_URL` (variable du dépôt GitHub) lui donne l'adresse du backend. Elle s'ouvre aussi par lien : `roi://entrer?jeton=…` ou `roi://entrer?invitation=CODE`.
+
 ### La base partagée
 
 L'app n'a pas de base à elle : elle lit et écrit **la base PostgreSQL du site**, par l'API de son backend (dépôt `Site-roi`, `backend/`). Tout passe par `src/lib/membre.js`.

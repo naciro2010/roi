@@ -1,0 +1,104 @@
+name: iOS — archive signée (TestFlight)
+
+# Lancement manuel : Actions → « iOS — archive signée » → Run workflow.
+# Secrets à créer dans Settings → Secrets and variables → Actions (voir STORES.md) :
+#   IOS_CERTIFICATE_P12_BASE64      le certificat « Apple Distribution » exporté en .p12 : base64 -i dist.p12
+#   IOS_CERTIFICATE_PASSWORD        le mot de passe du .p12
+#   IOS_PROVISIONING_PROFILE_BASE64 le profil « App Store » de fr.runoninvest.app : base64 -i profil.mobileprovision
+#   APPLE_TEAM_ID                   l'identifiant d'équipe (10 caractères)
+#   APP_STORE_CONNECT_KEY_ID, APP_STORE_CONNECT_ISSUER_ID, APP_STORE_CONNECT_KEY_P8_BASE64
+#                                   la clé d'API App Store Connect (rôle App Manager), pour l'envoi à TestFlight
+#   VITE_REVENUECAT_IOS_KEY         clé publique SDK RevenueCat (iOS)
+on:
+  workflow_dispatch:
+    inputs:
+      build_number:
+        description: Numéro de build (entier, à incrémenter à chaque envoi)
+        required: true
+      version:
+        description: Version affichée dans l'App Store
+        default: 1.0.0
+      envoyer:
+        description: Envoyer à TestFlight après l'archive
+        type: boolean
+        default: true
+
+jobs:
+  ipa:
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run build
+        env:
+          VITE_REVENUECAT_IOS_KEY: ${{ secrets.VITE_REVENUECAT_IOS_KEY }}
+          VITE_SITE_URL: ${{ vars.VITE_SITE_URL }}
+          VITE_APP_URL: ${{ vars.VITE_APP_URL }}
+      - run: npx cap sync ios
+
+      - name: Certificat et profil
+        env:
+          P12: ${{ secrets.IOS_CERTIFICATE_P12_BASE64 }}
+          P12_MDP: ${{ secrets.IOS_CERTIFICATE_PASSWORD }}
+          PROFIL: ${{ secrets.IOS_PROVISIONING_PROFILE_BASE64 }}
+        run: |
+          TROUSSEAU="$RUNNER_TEMP/roi.keychain-db"
+          MDP_TROUSSEAU="$(uuidgen)"
+          echo "$P12" | base64 --decode > "$RUNNER_TEMP/dist.p12"
+          echo "$PROFIL" | base64 --decode > "$RUNNER_TEMP/profil.mobileprovision"
+          security create-keychain -p "$MDP_TROUSSEAU" "$TROUSSEAU"
+          security set-keychain-settings -lut 21600 "$TROUSSEAU"
+          security unlock-keychain -p "$MDP_TROUSSEAU" "$TROUSSEAU"
+          security import "$RUNNER_TEMP/dist.p12" -P "$P12_MDP" -A -t cert -f pkcs12 -k "$TROUSSEAU"
+          security set-key-partition-list -S apple-tool:,apple: -k "$MDP_TROUSSEAU" "$TROUSSEAU"
+          security list-keychain -d user -s "$TROUSSEAU"
+          mkdir -p ~/Library/MobileDevice/Provisioning\ Profiles
+          UUID_PROFIL=$(security cms -D -i "$RUNNER_TEMP/profil.mobileprovision" | plutil -extract UUID raw -)
+          NOM_PROFIL=$(security cms -D -i "$RUNNER_TEMP/profil.mobileprovision" | plutil -extract Name raw -)
+          cp "$RUNNER_TEMP/profil.mobileprovision" ~/Library/MobileDevice/Provisioning\ Profiles/"$UUID_PROFIL".mobileprovision
+          echo "NOM_PROFIL=$NOM_PROFIL" >> "$GITHUB_ENV"
+
+      - name: Archive
+        run: >
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release
+          -destination 'generic/platform=iOS' -archivePath "$RUNNER_TEMP/roi.xcarchive"
+          MARKETING_VERSION="${{ inputs.version }}" CURRENT_PROJECT_VERSION="${{ inputs.build_number }}"
+          DEVELOPMENT_TEAM="${{ secrets.APPLE_TEAM_ID }}" CODE_SIGN_STYLE=Manual
+          CODE_SIGN_IDENTITY="Apple Distribution" PROVISIONING_PROFILE_SPECIFIER="$NOM_PROFIL"
+          archive
+
+      - name: Export de l'IPA
+        run: |
+          cat > "$RUNNER_TEMP/export.plist" <<PLIST
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0"><dict>
+            <key>method</key><string>app-store-connect</string>
+            <key>teamID</key><string>${{ secrets.APPLE_TEAM_ID }}</string>
+            <key>signingStyle</key><string>manual</string>
+            <key>provisioningProfiles</key><dict><key>fr.runoninvest.app</key><string>$NOM_PROFIL</string></dict>
+          </dict></plist>
+          PLIST
+          xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/roi.xcarchive" -exportPath "$RUNNER_TEMP/ipa" -exportOptionsPlist "$RUNNER_TEMP/export.plist"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: roi-release-ipa
+          path: ${{ runner.temp }}/ipa/*.ipa
+
+      - name: Envoi à TestFlight
+        if: ${{ inputs.envoyer }}
+        env:
+          CLE_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
+          EMETTEUR: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
+          CLE_P8: ${{ secrets.APP_STORE_CONNECT_KEY_P8_BASE64 }}
+        run: |
+          mkdir -p ~/.appstoreconnect/private_keys
+          echo "$CLE_P8" | base64 --decode > ~/.appstoreconnect/private_keys/AuthKey_"$CLE_ID".p8
+          xcrun altool --upload-app --type ios --file "$RUNNER_TEMP"/ipa/*.ipa --apiKey "$CLE_ID" --apiIssuer "$EMETTEUR"
+
+      - name: Nettoyage
+        if: always()
+        run: security delete-keychain "$RUNNER_TEMP/roi.keychain-db" || true

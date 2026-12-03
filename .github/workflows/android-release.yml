@@ -28,6 +28,9 @@ jobs:
       - run: npm run build
         env:
           VITE_REVENUECAT_ANDROID_KEY: ${{ secrets.VITE_REVENUECAT_ANDROID_KEY }}
+          # Variables du dépôt : l'adresse du backend (le site) et celle de l'app web.
+          VITE_SITE_URL: ${{ vars.VITE_SITE_URL }}
+          VITE_APP_URL: ${{ vars.VITE_APP_URL }}
       - run: npx cap sync android
       - name: Clé d'upload
         run: echo "${{ secrets.ANDROID_KEYSTORE_BASE64 }}" | base64 -d > "$RUNNER_TEMP/upload.jks"

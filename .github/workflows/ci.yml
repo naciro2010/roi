@@ -3,6 +3,13 @@ on:
   pull_request:
   push:
     branches: [main]
+
+# Les adresses du site et de l'app, lues au build : Settings → Secrets and
+# variables → Actions → Variables. Sans elles, les valeurs par défaut du code.
+env:
+  VITE_SITE_URL: ${{ vars.VITE_SITE_URL }}
+  VITE_APP_URL: ${{ vars.VITE_APP_URL }}
+
 jobs:
   web:
     runs-on: ubuntu-latest
@@ -13,6 +20,8 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: npx cap sync
+
+  # Android : un APK de test, installable sur un téléphone (Actions → le run → Artifacts).
   android-debug:
     runs-on: ubuntu-latest
     steps:
@@ -24,3 +33,22 @@ jobs:
       - run: npm ci && npm run build && npx cap sync android
       - run: ./gradlew assembleDebug
         working-directory: android
+      - uses: actions/upload-artifact@v4
+        with:
+          name: roi-debug-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+
+  # iOS : le projet Xcode compile pour le simulateur, sans signature.
+  ios-debug:
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci && npm run build && npx cap sync ios
+      - run: xcodebuild -version
+      - name: Compilation pour le simulateur
+        run: >
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug
+          -sdk iphonesimulator -destination 'generic/platform=iOS Simulator'
+          -derivedDataPath "$RUNNER_TEMP/derive" CODE_SIGNING_ALLOWED=NO build

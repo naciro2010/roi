@@ -3,10 +3,22 @@
   "appName": "R.O.I",
   "webDir": "dist",
   "backgroundColor": "#EFEDE8",
-  "android": { "allowMixedContent": false },
-  "ios": { "contentInset": "never", "backgroundColor": "#EFEDE8" },
+  "android": {
+    "allowMixedContent": false
+  },
+  "ios": {
+    "contentInset": "never",
+    "backgroundColor": "#EFEDE8"
+  },
   "plugins": {
-    "SplashScreen": { "launchShowDuration": 800, "backgroundColor": "#111111", "showSpinner": false },
-    "StatusBar": { "style": "DARK", "backgroundColor": "#EFEDE8" }
+    "SplashScreen": {
+      "launchShowDuration": 800,
+      "backgroundColor": "#B5412B",
+      "showSpinner": false
+    },
+    "StatusBar": {
+      "style": "DARK",
+      "backgroundColor": "#EFEDE8"
+    }
   }
 }

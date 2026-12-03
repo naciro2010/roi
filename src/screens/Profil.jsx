@@ -6,6 +6,10 @@ import { SERVICES } from '../data/integrations'
 import { EDITION, numeroDossard, distanceById } from '../data/race'
 import { dateLongue } from '../data/plans'
 import { initials } from '../lib/avatar'
+import { lienAppInstallee } from '../lib/membre'
+
+/* Sur un téléphone, dans le navigateur : on peut avoir l'app installée. */
+const MOBILE_WEB = /Android|iPhone|iPad|iPod/i.test(typeof navigator !== 'undefined' ? navigator.userAgent : '')
 
 /* Une ligne de réglage : une icône, un libellé, une indication à droite, un
    chevron. Une ligne = un libellé — les descriptions longues de l'ancienne
@@ -163,6 +167,9 @@ export default function Profil() {
           ))}
           <LigneReglage icon="trendingUp" label="Comment on compte" onClick={openRoiInfo} />
           <LigneReglage icon="sparkles" label="Revoir l’introduction" onClick={replayOnboarding} />
+          {!estNatif && !estDemo && MOBILE_WEB && (
+            <LigneReglage icon="link" label="Ouvrir dans l’app installée" onClick={() => { window.location.href = lienAppInstallee(membre) }} />
+          )}
 
           {/* Mode sobriété : un interrupteur, et rien à deviner. */}
           <div className="flex w-full items-center gap-3.5 border-b border-line-soft px-0.5 py-[15px]">

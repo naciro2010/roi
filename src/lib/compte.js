@@ -1,12 +1,14 @@
-import { SITE_URL, CONTACTS } from '../data/race'
+import { CONTACTS } from '../data/race'
+import { SITE_URL } from './membre'
 
-/* Suppression du compte et signalements — les deux exigés par les stores.
-   Le site (runoninvest.fr) porte les données : l'app lui envoie la demande,
-   puis efface tout ce qu'elle garde sur l'appareil.
+/* Suppression du compte et signalements — les deux exigés par les stores
+   (Apple 5.1.1(v) et 1.2, Google Play). Le site porte les données : l'app lui
+   envoie la demande sous le jeton du membre, puis efface ce qu'elle garde sur
+   l'appareil.
 
-   Contrat attendu côté site (voir STORES.md) :
-     POST /api/compte/suppression  { reference, email }  → 200 { ok: true }
-     POST /api/signalement         { name, motif, detail, date, dossier? } → 200 { ok: true } */
+   Contrat (backend du site, AppController.kt) :
+     POST /api/app/suppression  { jeton }                        → 200 { ok: true }
+     POST /api/app/signalement  { jeton?, name, motif, detail }  → 200 { ok: true } */
 
 async function poster(chemin, corps) {
   const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null
@@ -27,22 +29,23 @@ async function poster(chemin, corps) {
   }
 }
 
-/* Sans dossier relié, l'app n'a que des données locales : on les efface. Avec
-   un dossier, on demande d'abord la suppression au site — et on n'efface
-   l'appareil que si elle est acceptée, pour ne jamais laisser croire qu'un
-   compte est supprimé alors qu'il ne l'est pas. */
-export async function supprimerCompte(dossier) {
-  if (!dossier || dossier.local) return { ok: true }
-  const r = await poster('/api/compte/suppression', { reference: dossier.reference, email: dossier.email })
-  if (r.ok) return { ok: true }
+/* La démo n'a que des données locales : on les efface. Un vrai membre demande
+   d'abord la suppression au site — et l'appareil n'est vidé que si elle est
+   faite, pour ne jamais laisser croire qu'un compte est supprimé alors qu'il
+   ne l'est pas. Un dossier déjà supprimé (404) compte comme fait. */
+export async function supprimerCompte(membre) {
+  if (!membre || membre.demo || !membre.jeton) return { ok: true }
+  const r = await poster('/api/app/suppression', { jeton: membre.jeton })
+  if (r.ok || r.status === 404) return { ok: true }
   return {
     ok: false,
-    erreur: `La suppression n’a pas pu être confirmée. Réessaie, ou écris à ${CONTACTS.contact} en indiquant ${dossier.reference}.`,
+    erreur: `La suppression n’a pas pu être confirmée. Réessaie, ou écris à ${CONTACTS.contact} en indiquant ${membre.reference}.`,
   }
 }
 
-export function envoyerSignalement(s) {
-  return poster('/api/signalement', {
-    name: s.name, motif: s.motif, detail: s.detail, date: s.date, reference: s.dossier?.reference,
+export function envoyerSignalement(s, membre) {
+  return poster('/api/app/signalement', {
+    jeton: membre && !membre.demo ? membre.jeton : undefined,
+    name: s.name, motif: s.motif, detail: s.detail,
   })
 }

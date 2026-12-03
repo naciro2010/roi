@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Logo } from '../components/primitives'
 import { EDITION, siteUrl } from '../data/race'
+import { plateforme } from '../lib/native'
 import {
   OBJECTIFS, MEMBRE_DEMO, depuisUrl, entrer, entrerParJeton, entrerParInvitation, entrerParCompte, quiInvite,
 } from '../lib/membre'
@@ -148,7 +149,7 @@ export default function Entree() {
               </span>
               <span aria-hidden="true">→</span>
             </button>
-            <a href={siteUrl('', { utm_source: 'app' }) + '#preinscription'} target="_blank" rel="noopener" className="btn btn-impact mt-3 justify-between">
+            <a href={siteUrl('', { utm_source: plateforme === 'web' ? 'app' : `app-${plateforme}` }) + '#preinscription'} target="_blank" rel="noopener" className="btn btn-impact mt-3 justify-between">
               <span>Réserver mon dossard sur le site</span><span aria-hidden="true">→</span>
             </a>
             <p className="text-[.8438rem] leading-[1.5] text-fg-muted">

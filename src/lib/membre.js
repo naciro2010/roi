@@ -92,10 +92,41 @@ export function depuisUrl(search = window.location.search) {
   }
 }
 
+/* L'adresse publique de l'app sur le web. Dans l'app installée, l'origine est
+   locale (capacitor://localhost, https://localhost) : elle ne peut pas servir
+   à écrire un lien à envoyer. On prend alors VITE_APP_URL, ou l'adresse connue. */
+const ORIGINE_LOCALE = /^(capacitor|ionic|file):|\/\/localhost(:\d+)?$/
+export const APP_URL = (
+  import.meta.env.VITE_APP_URL
+  || (ORIGINE_LOCALE.test(window.location.origin) ? 'https://roi-mvp.up.railway.app' : window.location.origin)
+).replace(/\/+$/, '')
+
+/* Le schéma de l'app installée : roi://entrer?jeton=… ou roi://entrer?invitation=… */
+export const SCHEMA = 'roi'
+
 /* Le lien qu'un membre envoie pour inviter : il ouvre l'app sur son code. */
 export function lienInvitation(code) {
-  const base = (import.meta.env.VITE_APP_URL || window.location.origin).replace(/\/+$/, '')
-  return `${base}/?invitation=${encodeURIComponent(code || '')}`
+  return `${APP_URL}/?invitation=${encodeURIComponent(code || '')}`
+}
+
+/* Le lien qui ouvre l'app installée sur le membre courant, depuis le web. */
+export function lienAppInstallee(membre) {
+  return membre?.jeton ? `${SCHEMA}://entrer?jeton=${encodeURIComponent(membre.jeton)}` : `${SCHEMA}://entrer`
+}
+
+/* Un lien reçu par l'app installée (roi://entrer?…, ou un lien https de l'app) :
+   on en garde les paramètres d'entrée. Renvoie '' si le lien n'en porte pas. */
+export function parametresDuLien(url) {
+  try {
+    const q = new URL(url).searchParams
+    const garde = new URLSearchParams()
+    for (const cle of ['jeton', 'invitation', 'dossier', 'email']) {
+      if (q.get(cle)) garde.set(cle, q.get(cle))
+    }
+    return garde.toString()
+  } catch {
+    return ''
+  }
 }
 
 /* ---- Le site ---- */

@@ -1,4 +1,5 @@
 import { Capacitor } from '@capacitor/core'
+import { membreStocke, parametresDuLien } from './membre'
 
 /* Le pont avec l'enveloppe native (Capacitor). Sur le web, tout ici est un
    no-op : l'app reste la PWA qu'elle a toujours été. */
@@ -26,6 +27,18 @@ export async function initNatif({ surRetour } = {}) {
       if (canGoBack) window.history.back()
       else App.exitApp()
     })
+    /* Un lien ouvre l'app installée (roi://entrer?jeton=…, ?invitation=CODE) :
+       on recharge l'écran d'entrée avec ses paramètres. Un membre déjà entré
+       n'est pas remplacé par un lien : il lui faut d'abord quitter l'appareil. */
+    const ouvre = (url) => {
+      const parametres = parametresDuLien(url)
+      if (parametres && !membreStocke()) window.location.replace(`${window.location.pathname}?${parametres}`)
+    }
+    App.addListener('appUrlOpen', ({ url }) => ouvre(url))
+    // L'app lancée à froid par un lien : il est lu une fois, au démarrage.
+    if (!new URLSearchParams(window.location.search).toString()) {
+      App.getLaunchUrl().then((l) => { if (l?.url) ouvre(l.url) }).catch(() => {})
+    }
   } catch {
     /* un plugin manquant ne doit jamais bloquer l'app */
   }
