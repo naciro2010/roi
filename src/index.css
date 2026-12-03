@@ -668,6 +668,48 @@ body {
     color: var(--impact);
   }
 
+  /* ---- Cohérence avec le site ----
+     Les chiffres (compte à rebours, stats, numéros de dossard) sont en
+     Archivo 900 étendu, comme les prix et les distances du site. */
+  .tabular-nums.font-medium {
+    font-stretch: 125%;
+    font-weight: 900;
+    letter-spacing: -0.035em;
+  }
+  /* Une carte, une tuile, un champ : toujours un filet d'encre de 2 px.
+     Les séparateurs de liste (border-t, border-b) restent des filets fins. */
+  .border.border-line,
+  .border.border-line-strong {
+    border-width: 2px;
+  }
+  /* Le sélecteur segmenté du site : des cases jointives, l'active à l'encre. */
+  .segmente {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    border: 2px solid var(--ligne);
+  }
+  .segmente > button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 48px;
+    padding: 0 6px;
+    font-weight: 600;
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--texte);
+  }
+  .segmente > button + button {
+    border-left: 2px solid var(--ligne);
+  }
+  .segmente > button[aria-current='page'] {
+    background: var(--encre);
+    color: var(--craie);
+  }
+
   .tap {
     transition: transform 0.12s ease;
   }
@@ -718,4 +760,13 @@ input::-webkit-inner-spin-button {
 /* Mode sobriété : plus d'effets, des aplats nets. */
 .eco .shimmer::after {
   display: none;
+}
+
+/* Un titre reste un titre du site (900 étendu), même quand l'écran lui a posé
+   une graisse utilitaire : cette règle, hors couche, passe après Tailwind. */
+h1.font-medium,
+h2.font-medium,
+h1.font-semibold,
+h2.font-semibold {
+  font-weight: 900;
 }

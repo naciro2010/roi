@@ -137,7 +137,7 @@ export default function Reseau() {
       </p>
 
       {/* Sélecteur segmenté */}
-      <div className="mt-[18px] flex gap-1.5 rounded-full bg-craie-2 p-1">
+      <div className="segmente mt-[18px]">
         {ONGLETS.map((o) => {
           const actif = reseauView === o.id
           return (
@@ -145,9 +145,7 @@ export default function Reseau() {
               key={o.id}
               onClick={() => setReseauView(o.id)}
               aria-current={actif ? 'page' : undefined}
-              className={`flex flex-1 items-center justify-center gap-1.5 rounded-full py-[9px] text-[13.5px] font-semibold tap ${
-                actif ? 'bg-canvas text-fg' : 'text-fg-muted'
-              }`}
+              className="tap"
             >
               {o.label}
               {o.badge > 0 && (
