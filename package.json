@@ -11,7 +11,7 @@
     "cap:sync": "npm run build && cap sync",
     "cap:android": "npm run cap:sync && cap open android",
     "cap:ios": "npm run cap:sync && cap open ios",
-    "assets": "capacitor-assets generate --iconBackgroundColor '#070707' --splashBackgroundColor '#070707'"
+    "assets": "capacitor-assets generate --iconBackgroundColor '#B5412B' --iconBackgroundColorDark '#B5412B' --splashBackgroundColor '#B5412B' --splashBackgroundColorDark '#B5412B'"
   },
   "dependencies": {
     "@capacitor/app": "^8.1.2",

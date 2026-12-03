@@ -43,7 +43,7 @@ L'app n'a pas de base à elle : elle lit et écrit **la base PostgreSQL du site*
 - **Logotype** : `ROI`, O en piste à trois couloirs, le même tracé que `assets/logo-s.svg` du site (composant `Logo`). L'icône est le O en piste, encre sur terracotta.
 - Les jetons vivent dans `tailwind.config.js` ; les noms historiques (`brand`, `surface`, `fg`…) pointent dans la palette du site.
 
-> ⚠️ **Icônes natives.** `public/` est à jour. `resources/` (source des icônes et écrans de lancement Android et iOS) ne l'est pas : redessiner `resources/*.svg` puis lancer `npm run assets`.
+**Icônes natives.** `resources/*.svg` porte le même signe ; `npm run assets` régénère les icônes et écrans de lancement Android et iOS (fond terracotta, logotype encre).
 
 ### Le contenu : aligné sur le site
 
