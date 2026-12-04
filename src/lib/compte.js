@@ -1,32 +1,21 @@
 import { CONTACTS } from '../data/race'
-import { SITE_URL } from './membre'
+import { appel, identifie } from './membre'
+import { oublierSession } from './auth'
 
 /* Suppression du compte et signalements — les deux exigés par les stores
    (Apple 5.1.1(v) et 1.2, Google Play). Le site porte les données : l'app lui
-   envoie la demande sous le jeton du membre, puis efface ce qu'elle garde sur
-   l'appareil.
+   envoie la demande au nom du membre (son jeton d'accès avec la connexion
+   unique, son jeton d'onboarding sinon), puis efface ce qu'elle garde sur
+   l'appareil. Avec la connexion unique, le site supprime aussi l'accès.
 
    Contrat (backend du site, AppController.kt) :
      POST /api/app/suppression  { jeton }                        → 200 { ok: true }
      POST /api/app/signalement  { jeton?, name, motif, detail }  → 200 { ok: true } */
 
 async function poster(chemin, corps) {
-  const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null
-  const timer = ctrl && setTimeout(() => ctrl.abort(), 8000)
-  try {
-    const r = await fetch(`${SITE_URL}${chemin}`, {
-      method: 'POST',
-      signal: ctrl?.signal,
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify(corps),
-    })
-    const j = await r.json().catch(() => ({}))
-    return { ok: r.ok && j.ok !== false, status: r.status, erreur: j.erreur }
-  } catch {
-    return { ok: false, status: 0 }
-  } finally {
-    if (timer) clearTimeout(timer)
-  }
+  const r = await appel('POST', chemin, corps)
+  if (r.injoignable) return { ok: false, status: 0 }
+  return { ok: r.ok && r.ok !== false, status: r.statut, erreur: r.erreur }
 }
 
 /* La démo n'a que des données locales : on les efface. Un vrai membre demande
@@ -34,9 +23,9 @@ async function poster(chemin, corps) {
    faite, pour ne jamais laisser croire qu'un compte est supprimé alors qu'il
    ne l'est pas. Un dossier déjà supprimé (404) compte comme fait. */
 export async function supprimerCompte(membre) {
-  if (!membre || membre.demo || !membre.jeton) return { ok: true }
+  if (!identifie(membre)) return { ok: true }
   const r = await poster('/api/app/suppression', { jeton: membre.jeton })
-  if (r.ok || r.status === 404) return { ok: true }
+  if (r.ok || r.status === 404) { oublierSession(); return { ok: true } }
   return {
     ok: false,
     erreur: `La suppression n’a pas pu être confirmée. Réessaie, ou écris à ${CONTACTS.contact} en indiquant ${membre.reference}.`,

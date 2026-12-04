@@ -208,7 +208,7 @@ export default function Profil() {
       </section>}
 
       <button
-        onClick={quitter}
+        onClick={() => quitter()}
         className="mt-6 flex w-full items-center justify-center gap-2 py-3 text-[.875rem] font-medium text-fg-faint tap"
       >
         <Icon name="logout" className="h-[18px] w-[18px]" /> {estDemo ? 'Quitter la démo' : 'Quitter cet appareil'}

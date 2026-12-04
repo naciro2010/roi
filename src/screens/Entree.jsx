@@ -1,10 +1,12 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Logo } from '../components/primitives'
 import { EDITION, siteUrl } from '../data/race'
 import { plateforme } from '../lib/native'
 import {
   OBJECTIFS, MEMBRE_DEMO, depuisUrl, entrer, entrerParJeton, entrerParInvitation, entrerParCompte, quiInvite,
+  sso, adresseDuJeton, ouvrirConnexion, entrerParSso,
 } from '../lib/membre'
+import { retourSso } from '../lib/auth'
 
 /* ==========================================================================
    L'ENTRÉE — on entre dans l'app par sa préinscription sur le site, ou par
@@ -13,9 +15,13 @@ import {
 
    Le lien de préinscription (?jeton=…) entre tout seul. Le lien d'invitation
    (?invitation=CODE) ouvre le formulaire, déjà au nom de qui invite.
+
+   Avec la connexion unique (le site l'annonce), on s'identifie sur la même
+   page que celle du site : le lien et l'invitation y mènent, l'adresse déjà
+   renseignée, et l'app n'affiche plus de champ de mot de passe.
    ========================================================================== */
 
-const DISTANCES = [['5', '5 km'], ['10', '10 km'], ['21', 'Semi']]
+const DISTANCES = [['5', '5 km'], ['10', '10 km']]
 const VIDE = { prenom: '', nom: '', email: '', fonction: '', entreprise: '', objectif: 'pairs', distance: '10' }
 
 function Champ({ id, label, erreur, ...props }) {
@@ -30,29 +36,63 @@ function Champ({ id, label, erreur, ...props }) {
 
 export default function Entree() {
   const url = depuisUrl()
+  // Le retour de la page de connexion (?code=…&state=…), lu une fois.
+  const [retourConnexion] = useState(() => retourSso())
+  const echange = useRef(false)
+  // La connexion unique : undefined tant que le site n'a pas répondu, null sans elle.
+  const [unique, setUnique] = useState(undefined)
   // 'accueil' | 'lien' | 'code' | 'invitation' | 'compte'
-  const [vue, setVue] = useState(url.jeton ? 'lien' : url.invitation ? 'invitation' : 'accueil')
+  const [vue, setVue] = useState(retourConnexion || url.jeton ? 'lien' : url.invitation ? 'invitation' : 'accueil')
   const [code, setCode] = useState(url.invitation)
   const [parrain, setParrain] = useState(null)
   const [saisie, setSaisie] = useState(VIDE)
   const [compte, setCompte] = useState({ email: '', mdp: '' })
   const [accord, setAccord] = useState(false)
   const [champs, setChamps] = useState({})
-  const [erreur, setErreur] = useState('')
+  const [erreur, setErreur] = useState(() => (
+    new URLSearchParams(window.location.search).get('session') === 'expiree' ? 'Ta session a expiré. Reconnecte-toi.' : ''
+  ))
   const [cours, setCours] = useState(false)
 
-  // Le lien de préinscription entre tout seul.
   useEffect(() => {
-    if (!url.jeton) return
     let vivant = true
-    entrerParJeton(url.jeton).then((r) => {
-      if (!vivant) return
+    sso().then((c) => { if (vivant) setUnique(c) })
+    return () => { vivant = false }
+  }, [])
+
+  // Au retour de la page de connexion : la session s'ouvre, l'app démarre sur le membre.
+  useEffect(() => {
+    // Le code ne sert qu'une fois : l'échange aussi, même si l'effet est rejoué.
+    if (!retourConnexion || echange.current) return
+    echange.current = true
+    window.history.replaceState(null, '', window.location.pathname)
+    entrerParSso(retourConnexion).then((r) => {
       if (r.membre) entrer(r.membre)
       else { setErreur(r.erreur); setVue('accueil') }
     })
-    return () => { vivant = false }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
+
+  // Le lien de préinscription entre tout seul — par la page de connexion si elle est unique.
+  useEffect(() => {
+    if (!url.jeton || retourConnexion || unique === undefined) return
+    let vivant = true
+    if (unique) {
+      adresseDuJeton(url.jeton).then((a) => {
+        if (!vivant) return
+        if (a) ouvrirConnexion({ email: a.email, creer: !a.compte })
+        else { setErreur('Ce lien n’est plus valable. Entre avec ton accès R.O.I.'); setVue('accueil') }
+      })
+    } else {
+      entrerParJeton(url.jeton).then((r) => {
+        if (!vivant) return
+        if (r.membre) entrer(r.membre)
+        else { setErreur(r.erreur); setVue('accueil') }
+      })
+    }
+    return () => { vivant = false }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [unique])
 
   // Le lien d'invitation dit d'abord qui invite.
   useEffect(() => {
@@ -88,6 +128,8 @@ export default function Entree() {
     if (!accord) { setChamps({ consent: 'Il faut accepter pour continuer.' }); return }
     setCours(true)
     const r = await entrerParInvitation({ ...saisie, invitation: code })
+    // Connexion unique : la préinscription est faite (ou existait), reste à créer ou ouvrir son accès.
+    if (unique && (r.membre || r.deja)) { ouvrirConnexion({ email: saisie.email, creer: !r.compte }); return }
     setCours(false)
     if (r.membre) { entrer(r.membre); return }
     setErreur(r.erreur)
@@ -129,7 +171,7 @@ export default function Entree() {
         {erreur && <p role="alert" className="form-msg ok mb-5 font-semibold text-brand-500">{erreur}</p>}
 
         {vue === 'lien' && (
-          <p className="text-[.9375rem]" aria-busy="true">On retrouve ta préinscription…</p>
+          <p className="text-[.9375rem]" aria-busy="true">{retourConnexion ? 'On ouvre ta session…' : 'On retrouve ta préinscription…'}</p>
         )}
 
         {vue === 'accueil' && (
@@ -142,13 +184,23 @@ export default function Entree() {
               </span>
               <span aria-hidden="true">→</span>
             </button>
-            <button onClick={() => aller('compte')} className="lien-bloc tap">
-              <span className="min-w-0 flex-1">
-                <span className="block text-[.9688rem] font-semibold">J’ai un compte sur le site</span>
-                <span className="mt-0.5 block text-[.8438rem] text-fg-muted">L’e-mail et le mot de passe de ton espace.</span>
-              </span>
-              <span aria-hidden="true">→</span>
-            </button>
+            {unique ? (
+              <button onClick={() => { setCours(true); ouvrirConnexion().then((r) => { if (r.erreur) { setErreur(r.erreur); setCours(false) } }) }} disabled={cours} aria-busy={cours} className="lien-bloc tap">
+                <span className="min-w-0 flex-1">
+                  <span className="block text-[.9688rem] font-semibold">J’ai mon accès R.O.I.</span>
+                  <span className="mt-0.5 block text-[.8438rem] text-fg-muted">Le même que sur le site : une seule connexion pour les deux.</span>
+                </span>
+                <span aria-hidden="true">→</span>
+              </button>
+            ) : (
+              <button onClick={() => aller('compte')} disabled={unique === undefined} className="lien-bloc tap">
+                <span className="min-w-0 flex-1">
+                  <span className="block text-[.9688rem] font-semibold">J’ai un compte sur le site</span>
+                  <span className="mt-0.5 block text-[.8438rem] text-fg-muted">L’e-mail et le mot de passe de ton espace.</span>
+                </span>
+                <span aria-hidden="true">→</span>
+              </button>
+            )}
             <a href={siteUrl('', { utm_source: plateforme === 'web' ? 'app' : `app-${plateforme}` }) + '#preinscription'} target="_blank" rel="noopener" className="btn btn-impact mt-3 justify-between">
               <span>Réserver mon dossard sur le site</span><span aria-hidden="true">→</span>
             </a>
@@ -206,7 +258,7 @@ export default function Entree() {
             </div>
             <fieldset className="champ">
               <legend className="lbl">Distance envisagée</legend>
-              <div className="grid grid-cols-3 border-2 border-line">
+              <div className="grid grid-cols-2 border-2 border-line">
                 {DISTANCES.map(([v, l], i) => (
                   <label
                     key={v}

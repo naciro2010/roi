@@ -18,7 +18,19 @@ On n'entre plus « en ayant couru ». On entre de trois façons, qui mènent tou
 
 1. **Par sa préinscription sur le site.** La page de confirmation du site donne un lien `…/?dossier=…&email=…&jeton=…` : l'app s'ouvre sur le profil, déjà rempli.
 2. **Sur l'invitation d'un membre.** Chaque membre a un code ; son lien `…/?invitation=CODE` ouvre un formulaire d'une minute, au nom de qui invite. L'app crée alors la préinscription (la même que celle du site) : l'invitation vaut justificatif.
-3. **Par son compte du site** : e-mail et mot de passe.
+3. **Par son accès R.O.I.**, le même que sur le site.
+
+### La connexion : la même que celle du site
+
+Le site et l'app partagent un seul système d'identité (Keycloak, dépôt `Site-roi`, dossier `keycloak/`). L'app s'y connecte selon **OAuth 2.1** (`src/lib/auth.js`) :
+
+- **Code d'autorisation + PKCE**, client public `roi-app`. Aucun mot de passe n'est saisi dans l'app : la page de connexion est celle de Keycloak, ouverte dans le navigateur du téléphone pour l'app installée.
+- **Retours exacts** : l'adresse de l'app sur le web, `roi://entrer` pour l'app installée.
+- **Jetons** : le jeton d'accès (5 min) ne vit qu'en mémoire et part dans `Authorization: Bearer` à chaque appel ; le jeton de rafraîchissement ne sert qu'une fois (rotation), et un jeton rejoué révoque la session.
+- **Les trois entrées y mènent** : le lien de préinscription et l'invitation ouvrent la page de connexion avec l'adresse déjà renseignée. Le membre gardé sur l'appareil porte `sso: true`, et plus aucun jeton permanent.
+- **Quitter** ferme aussi la session Keycloak (web) ou révoque le jeton de rafraîchissement (app installée). **Supprimer son compte** supprime le dossier et l'accès.
+
+Rien n'est à régler au build : le site annonce lui-même la connexion unique (`GET /api/sante` → `oidc: { issuer, client }`). Tant qu'il ne l'annonce pas, l'app garde l'ancien fonctionnement (jeton d'onboarding, mot de passe du site). `VITE_SSO_ISSUER` et `VITE_SSO_CLIENT` permettent de forcer ces valeurs.
 
 Sans rien de tout ça, l'écran d'entrée (`src/screens/Entree.jsx`) renvoie vers la préinscription du site, et propose une démo sans compte.
 
@@ -36,7 +48,7 @@ L'app web est servie **sous `/app`, sur le domaine du site**. Ce dépôt reste d
 
 L'app n'a pas de base à elle : elle lit et écrit **la base PostgreSQL du site**, par l'API de son backend (dépôt `Site-roi`, `backend/`). Tout passe par `src/lib/membre.js`.
 
-- Le site rend un **jeton** à l'entrée ; l'app le garde sur l'appareil (`localStorage`, clé `roi1.membre`) et le présente à chaque appel.
+- Avec la connexion unique, l'app présente son **jeton d'accès** à chaque appel (voir ci-dessus). Sans elle, le site rend un **jeton** à l'entrée ; l'app le garde sur l'appareil (`localStorage`, clé `roi1.membre`) et le présente à chaque appel.
 - **Lu dans la base** : prénom, nom, métier, entreprise, objectif, distance, sas, état du dossier, vague, code d'invitation, parrain, présentation.
 - **Écrit dans la base** : la fin de l'introduction (`POST /api/onboarding`), le profil modifié (`PATCH /api/app/profil` : présentation, métier, entreprise), la préinscription sur invitation (`POST /api/preinscription`).
 - **Les invitations** (`InviteSheet`) : le lien porte le vrai code du membre, et la liste est celle des personnes entrées avec ce code (`GET /api/app/invitations`). L'app n'envoie pas d'e-mail : « par e-mail » ouvre l'application de mail avec le lien déjà écrit.
