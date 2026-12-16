@@ -921,23 +921,25 @@ export default function App() {
           {showHeader && (
             <header className="z-20 flex shrink-0 items-center justify-between px-5 pb-2.5 pt-[max(0.875rem,env(safe-area-inset-top))]">
               <span className="lg:invisible"><Logo /></span>
-              <div className="flex items-center gap-1.5">
+              <div className="-mr-2 flex items-center">
                 <button
                   onClick={() => setSearchOpen(true)}
-                  className="grid h-[34px] w-[34px] place-items-center rounded-full text-fg-faint tap hover:bg-craie-2"
+                  className="grid h-11 w-11 place-items-center rounded-full text-fg-faint tap hover:bg-craie-2"
                   aria-label="Rechercher"
                 >
                   <Icon name="search" className="h-[19px] w-[19px]" />
                 </button>
                 <button
                   onClick={() => setNotifOpen(true)}
-                  className="relative grid h-[34px] w-[34px] place-items-center rounded-full text-fg-faint tap hover:bg-craie-2"
+                  className="relative grid h-11 w-11 place-items-center rounded-full text-fg-faint tap hover:bg-craie-2"
                   aria-label="Notifications"
                 >
                   <Icon name="bell" className="h-[19px] w-[19px]" />
-                  {unreadNotif > 0 && <span className="absolute right-1.5 top-1.5 h-[7px] w-[7px] rounded-full bg-brand-500" />}
+                  {unreadNotif > 0 && <span className="absolute right-2.5 top-2.5 h-[7px] w-[7px] rounded-full bg-brand-500" />}
                 </button>
-                <Avatar name={CURRENT_USER.name} size="sm" onClick={() => goTo('profil')} />
+                <button onClick={() => goTo('profil')} className="grid h-11 w-11 place-items-center tap" aria-label="Mon profil">
+                  <Avatar name={CURRENT_USER.name} size="sm" />
+                </button>
               </div>
             </header>
           )}

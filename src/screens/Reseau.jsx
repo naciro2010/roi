@@ -31,7 +31,7 @@ function Personne({ name, besoin, contexte, onOpen, action, secondaire }) {
         <button
           onClick={action.onClick}
           disabled={action.fait}
-          className={`flex-1 rounded-full border px-4 py-[11px] text-[.875rem] font-semibold tap ${
+          className={`min-h-[44px] rounded-full border px-5 text-[.875rem] font-semibold tap ${
             action.fait
               ? 'border-transparent bg-craie-2 text-fg-muted'
               : action.accent
@@ -44,7 +44,7 @@ function Personne({ name, besoin, contexte, onOpen, action, secondaire }) {
         {secondaire && (
           <button
             onClick={secondaire.onClick}
-            className="rounded-full border border-line-strong px-4 py-[11px] text-[.875rem] font-semibold text-fg-muted tap"
+            className="min-h-[44px] rounded-full border border-line-strong px-5 text-[.875rem] font-semibold text-fg-muted tap"
           >
             {secondaire.label}
           </button>
@@ -109,7 +109,7 @@ export default function Reseau() {
       contexte: m.proximity,
       action: contacted[m.name]
         ? { label: 'Demande envoyée', fait: true }
-        : { label: 'Proposer une rencontre', onClick: () => contactMember(m.name) },
+        : { label: 'Proposer une rencontre', accent: true, onClick: () => contactMember(m.name) },
     }))
   } else {
     cartes = [

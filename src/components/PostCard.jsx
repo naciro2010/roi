@@ -15,6 +15,7 @@ export default function PostCard({ post, activity, onLike, onAddComment, onOpenA
   const { profile } = useApp()
   const [showComments, setShowComments] = useState(false)
   const [draft, setDraft] = useState('')
+  const [menu, setMenu] = useState(false)
   const subtitleFor = (name) => (name === CURRENT_USER.name ? profile.title : personFor(name).title)
   const avec = activity?.metContacts?.length || 0
 
@@ -31,11 +32,27 @@ export default function PostCard({ post, activity, onLike, onAddComment, onOpenA
       {/* En-tête auteur */}
       <div className="flex items-center gap-3 px-[18px] pt-4">
         <Avatar name={post.author} size="md" onClick={onOpenAuthor} />
-        <button onClick={onOpenAuthor} className="min-w-0 flex-1 text-left">
+        <button onClick={onOpenAuthor} className="min-h-[44px] min-w-0 flex-1 text-left">
           <div className="truncate text-[.9375rem] font-semibold text-fg">{post.author}</div>
           <div className="mt-px truncate text-[.8125rem] text-fg-faint">{subtitleFor(post.author)} · {post.time}</div>
         </button>
+        {/* Ce qu'on fait rarement (signaler) est rangé ici, loin des réponses. */}
+        {post.author !== CURRENT_USER.name && (
+          <button
+            onClick={() => setMenu((m) => !m)}
+            aria-expanded={menu}
+            aria-label="Plus d’actions"
+            className="-mr-2.5 grid h-11 w-11 shrink-0 place-items-center text-[1.25rem] leading-none text-fg-faint tap"
+          >
+            <span aria-hidden>⋯</span>
+          </button>
+        )}
       </div>
+      {menu && (
+        <div className="mx-[18px] mt-3 border-t border-line-soft pt-3">
+          <Signaler key="menu" name={post.author} direct onFermer={() => setMenu(false)} />
+        </div>
+      )}
 
       {/* Texte : un paragraphe dense, pas de puces. */}
       <p className="mt-3 whitespace-pre-line px-[18px] text-[.9062rem] leading-[1.6] text-fg-soft">{post.text}</p>
@@ -61,20 +78,19 @@ export default function PostCard({ post, activity, onLike, onAddComment, onOpenA
       )}
 
       {/* Barre d'actions : un kudo, et le compte des réponses. */}
-      <div className="mt-3.5 flex items-center gap-2 border-t border-line-soft px-3 py-2.5">
+      <div className="mt-3.5 flex items-center gap-2 border-t border-line-soft px-3 py-1.5">
         <button
           onClick={onLike}
           aria-pressed={post.liked}
-          className={`flex items-center gap-2 rounded-full px-3.5 py-2 text-[.8438rem] font-semibold ${
-            post.liked ? 'bg-brand-500 text-craie' : 'bg-canvas text-fg-muted'
+          className={`flex min-h-[44px] items-center gap-2 rounded-full px-4 text-[.8438rem] font-semibold ${
+            post.liked ? 'bg-brand-500 text-craie' : 'bg-craie-2 text-fg-muted'
           }`}
         >
           <Icon name="thumbsUp" className="h-[17px] w-[17px]" filled={post.liked} />
           {post.likes}
         </button>
-        {post.author !== CURRENT_USER.name && <Signaler name={post.author} label="Signaler" className="ml-auto pr-2" />}
         {post.comments.length > 0 && (
-          <button onClick={() => setShowComments((s) => !s)} className="text-[.8438rem] text-fg-faint">
+          <button onClick={() => setShowComments((s) => !s)} className="ml-auto flex min-h-[44px] items-center px-2 text-[.8438rem] font-medium text-fg-muted">
             {post.comments.length} réponse{post.comments.length > 1 ? 's' : ''}
           </button>
         )}

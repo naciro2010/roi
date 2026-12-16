@@ -47,7 +47,7 @@ export default function Profil() {
           {initials(u.name)}
         </span>
         <div className="min-w-0">
-          <h1 className="text-[1.5rem]">{u.name}</h1>
+          <h1 className="text-[1.125rem]">{u.name}</h1>
           <p className="mt-[3px] flex flex-wrap items-center gap-2 text-[.875rem] text-fg-muted">
             {profile.title}
             <PlanBadge plan={plan} />
@@ -66,80 +66,6 @@ export default function Profil() {
         <Tuile value={u.stats.km} label="km courus à plusieurs" size={28} />
         <Tuile value={u.roi.meetings} label="présentations faites" size={28} />
       </div>
-
-      {/* ---- Ce que tu as déjà couru : le laissez-passer ---- */}
-      {/* Avant la première édition : comment tu es entré. Après : tes courses. */}
-      {u.editions.length === 0 ? (
-        <section className="mt-[26px]">
-          <SectionTitle>Ton entrée</SectionTitle>
-          <div className="border-2 border-line p-[18px]">
-            <p className="text-[.9688rem] font-semibold">{u.joined}</p>
-            <p className="mt-2 text-[.8438rem] leading-snug text-fg-muted">
-              {EDITION.label}, {EDITION.lieu}, {EDITION.mois.toLowerCase()}. Tes courses s’afficheront ici après la ligne d’arrivée.
-              {membre?.reference && !estDemo ? ` Référence ${membre.reference}.` : ''}
-            </p>
-          </div>
-        </section>
-      ) : (
-      <section className="mt-[26px]">
-        <SectionTitle>Tes courses</SectionTitle>
-        <div className="flex flex-col gap-2.5">
-          {u.editions.map((e) => (
-            <div key={e.edition} className="rounded-xl border border-line bg-surface p-[18px]">
-              <div className="flex items-baseline justify-between gap-3">
-                <span className="text-[.9688rem] font-semibold">Édition {e.edition} · {e.nom}</span>
-                <span className="text-[.8125rem] text-fg-faint">{dateLongue(e.date)}</span>
-              </div>
-              <div className="mt-3.5 flex gap-[22px]">
-                {[
-                  { v: numeroDossard(e.numero), l: 'dossard' },
-                  { v: distanceById(e.distance).label, l: 'distance' },
-                  { v: e.chrono, l: 'chrono' },
-                  { v: `${e.classement}ᵉ`, l: `sur ${e.finishers}` },
-                ].map((c) => (
-                  <span key={c.l} className="min-w-0">
-                    <span className="block text-[1.1875rem] font-medium tabular-nums">{c.v}</span>
-                    <span className="block text-[.75rem] text-fg-faint">{c.l}</span>
-                  </span>
-                ))}
-              </div>
-              <p className="mt-3.5 border-t border-line-soft pt-3 text-[.8438rem] leading-snug text-fg-muted">{e.note}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-      )}
-
-      {/* ---- Ce que tu cherches : la seule chose que les autres lisent ---- */}
-      <section className="mt-[26px]">
-        <SectionTitle>Ce que tu cherches</SectionTitle>
-        <div className="rounded-xl border border-line bg-surface p-[18px]">
-          {profile.bio && <p className="text-[.9062rem] leading-[1.65] text-fg-soft">{profile.bio}</p>}
-
-          <div className="mt-4 flex flex-col gap-2">
-            {profile.needs.map((n) => (
-              <div key={n} className="flex items-start gap-2.5 text-[.9062rem] leading-[1.4]">
-                <span className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-brand-500" />
-                {n}
-              </div>
-            ))}
-          </div>
-
-          <p className="mt-[18px] text-[.8125rem] font-semibold text-fg-faint">J’apporte</p>
-          <div className="mt-2 flex flex-wrap gap-1.5">
-            {[...profile.offering, ...profile.interests].map((o) => (
-              <span key={o} className="rounded-full border border-line bg-canvas px-3 py-1.5 text-[.8125rem]">{o}</span>
-            ))}
-          </div>
-
-          <button
-            onClick={openEditProfile}
-            className="mt-[18px] rounded-full bg-encre px-5 py-[11px] text-[.875rem] font-semibold text-craie tap"
-          >
-            Modifier mon profil
-          </button>
-        </div>
-      </section>
 
       {/* ---- Ton compte : une ligne = un libellé ---- */}
       <section className="mt-[26px]">
@@ -205,6 +131,77 @@ export default function Profil() {
           )}
         </div>
       </section>
+      {/* ---- Ce que tu as déjà couru : le laissez-passer ---- */}
+      {/* Avant la première édition : comment tu es entré. Après : tes courses. */}
+      {u.editions.length === 0 ? (
+        <section className="mt-[26px]">
+          <SectionTitle>Ton entrée</SectionTitle>
+          <div className="border-2 border-line p-[18px]">
+            <p className="text-[.9688rem] font-semibold">{u.joined}</p>
+            <p className="mt-2 text-[.8438rem] leading-snug text-fg-muted">
+              {EDITION.label}, {EDITION.lieu}, {EDITION.mois.toLowerCase()}. Tes courses s’afficheront ici après la ligne d’arrivée.
+              {membre?.reference && !estDemo ? ` Référence ${membre.reference}.` : ''}
+            </p>
+          </div>
+        </section>
+      ) : (
+      <section className="mt-[26px]">
+        <SectionTitle>Tes courses</SectionTitle>
+        <div className="flex flex-col gap-2.5">
+          {u.editions.map((e) => (
+            <div key={e.edition} className="rounded-xl border border-line bg-surface p-[18px]">
+              <div className="flex items-baseline justify-between gap-3">
+                <span className="text-[.9688rem] font-semibold">Édition {e.edition} · {e.nom}</span>
+                <span className="text-[.8125rem] text-fg-faint">{dateLongue(e.date)}</span>
+              </div>
+              <div className="mt-3.5 flex gap-[22px]">
+                {[
+                  { v: numeroDossard(e.numero), l: 'dossard' },
+                  { v: distanceById(e.distance).label, l: 'distance' },
+                  { v: e.chrono, l: 'chrono' },
+                  { v: `${e.classement}ᵉ`, l: `sur ${e.finishers}` },
+                ].map((c) => (
+                  <span key={c.l} className="min-w-0">
+                    <span className="block text-[1.1875rem] font-medium tabular-nums">{c.v}</span>
+                    <span className="block text-[.75rem] text-fg-faint">{c.l}</span>
+                  </span>
+                ))}
+              </div>
+              <p className="mt-3.5 border-t border-line-soft pt-3 text-[.8438rem] leading-snug text-fg-muted">{e.note}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+      )}
+
+      {/* ---- Ce que tu cherches : la seule chose que les autres lisent ---- */}
+      <section className="mt-[26px]">
+        <SectionTitle>Ce que tu cherches</SectionTitle>
+        <div className="rounded-xl border border-line bg-surface p-[18px]">
+          {profile.bio && <p className="text-[.9062rem] leading-[1.65] text-fg-soft">{profile.bio}</p>}
+
+          <div className="mt-4 flex flex-col gap-2">
+            {profile.needs.map((n) => (
+              <div key={n} className="flex items-start gap-2.5 text-[.9062rem] leading-[1.4]">
+                <span className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-brand-500" />
+                {n}
+              </div>
+            ))}
+          </div>
+
+          <p className="mt-[18px] text-[.8125rem] font-semibold text-fg-faint">J’apporte</p>
+          {/* Du texte, pas des pilules : rien ici ne se touche. */}
+          <p className="mt-1.5 text-[.9062rem] leading-[1.6]">{[...profile.offering, ...profile.interests].join(' · ')}</p>
+
+          <button
+            onClick={openEditProfile}
+            className="mt-[18px] rounded-full bg-encre px-5 py-[11px] text-[.875rem] font-semibold text-craie tap"
+          >
+            Modifier mon profil
+          </button>
+        </div>
+      </section>
+
 {plus && (<>
       {/* ---- Démo : voir les deux états d'accès tels qu'ils sont ---- */}
       {!estNatif && estDemo && <section className="mt-[26px]">

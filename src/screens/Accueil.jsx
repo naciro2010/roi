@@ -126,8 +126,8 @@ export default function Accueil() {
       <section>
         <SectionTitle>À faire</SectionTitle>
         <div className="flex flex-col gap-2.5">
-          {[ligneEntrainement(ctx), ...aFaire(ctx)].map((e) => (
-            <Action key={e.label} icon={e.icon} marque={e.marque} label={e.label} detail={e.detail} onClick={e.onClick} />
+          {[ligneEntrainement(ctx), ...aFaire(ctx)].map((e, i) => (
+            <Action key={e.label} icon={e.icon} marque={i === 0} label={e.label} detail={e.detail} onClick={e.onClick} />
           ))}
         </div>
       </section>

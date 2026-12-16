@@ -265,7 +265,7 @@ function Seance({ s, semaine, onRetour, onClose }) {
       <div className="mt-3 flex items-start justify-between gap-3">
         <div className="min-w-0">
           <p className="text-[.8438rem] text-fg-muted">{estCourse ? EDITION.jour : jourEtDate(s.date, ref)}{s.deplacee ? ' · déplacée' : ''}</p>
-          <h3 className="mt-1 text-[1.5rem]">{s.titre}</h3>
+          <h3 className="display mt-1.5 text-[1.375rem]">{s.titre}</h3>
         </div>
         <Etat s={s} suivi={entrainement.suivi} jour={ref} />
       </div>
@@ -417,6 +417,8 @@ export default function EntrainementSheet({ seance: seanceInitiale = null, onClo
 
   const ajustement = Math.round(Math.abs(plan.forme) * 1000) / 10
   const phase = PHASES[semaine.phase]
+  const enCours = plan.semaines[plan.courante]
+  const faitesSemaine = enCours.seances.filter((x) => suivi[x.id]?.etat === 'fait').length
 
   return (
     <Sheet title="Ton entraînement" onClose={onClose}>
@@ -426,10 +428,12 @@ export default function EntrainementSheet({ seance: seanceInitiale = null, onClo
           Semaine {plan.courante + 1} sur {plan.total} · {PHASES[plan.semaines[plan.courante].phase].label}
         </p>
         <div className="mt-2.5 flex items-end gap-2.5">
-          <span className="text-[3.25rem] font-medium leading-[.9] tracking-[-.02em] tabular-nums">{plan.faites}</span>
-          <span className="pb-2 text-[.875rem] text-craie/70">séance{plan.faites > 1 ? 's' : ''} faite{plan.faites > 1 ? 's' : ''} sur {plan.seances}</span>
+          <span className="text-[3.25rem] font-medium leading-[.9] tracking-[-.02em] tabular-nums">{faitesSemaine}</span>
+          <span className="pb-2 text-[.875rem] text-craie/70">
+            sur {enCours.seances.length} séance{enCours.seances.length > 1 ? 's' : ''} cette semaine
+          </span>
         </div>
-        <div className="mt-3.5"><ProgressBar value={plan.faites} total={plan.seances} className="bg-craie/15" barClassName="bg-impact-clair" /></div>
+        <div className="mt-3.5"><ProgressBar value={faitesSemaine} total={Math.max(1, enCours.seances.length)} className="bg-craie/15" barClassName="bg-impact-clair" /></div>
         {ajustement > 0 && (
           <p className="mt-3 text-[.8438rem] leading-snug text-craie/70">
             Tes allures sont {plan.forme > 0 ? 'accélérées' : 'adoucies'} de {String(ajustement).replace('.', ',')} %, d’après tes ressentis.
@@ -519,8 +523,11 @@ export default function EntrainementSheet({ seance: seanceInitiale = null, onClo
       </button>
       {details && (
         <>
+          <p className="aide text-[.875rem]">
+            Depuis le début : {plan.faites} séance{plan.faites > 1 ? 's' : ''} faite{plan.faites > 1 ? 's' : ''} sur {plan.seances}, {plan.kmFaits} km courus avec ce plan.
+          </p>
       {/* ---- Tes allures ---- */}
-      <h3 className="titre-section mb-1 mt-1">Tes allures</h3>
+      <h3 className="titre-section mb-1 mt-5">Tes allures</h3>
       <p className="aide mb-1 text-[.8438rem]">
         Calculées depuis {reglages.reference ? `ton ${chrono(reglages.reference.sec)} sur ${kmTexte(reglages.reference.km)} km` : 'le niveau que tu as indiqué'}, puis réglées par tes ressentis.
       </p>

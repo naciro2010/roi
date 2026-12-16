@@ -190,7 +190,7 @@ export default function Messages() {
                 </span>
                 <span className="shrink-0 text-[.7812rem] text-fg-faint">{l.time}</span>
               </span>
-              <span className={`mt-0.5 block truncate text-[.8438rem] ${l.unread ? 'text-fg-soft' : 'text-fg-faint'}`}>
+              <span className={`mt-0.5 block truncate text-[.8438rem] ${l.unread ? 'font-semibold text-fg' : 'text-fg-faint'}`}>
                 {l.extrait}
               </span>
             </span>

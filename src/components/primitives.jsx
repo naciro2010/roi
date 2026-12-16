@@ -116,7 +116,7 @@ export function SectionTitle({ children, action, onAction, help }) {
       <div className="flex items-end justify-between gap-3">
         <h2 className="titre-section">{children}</h2>
         {action && (
-          <button onClick={onAction} className="shrink-0 text-[.8125rem] font-semibold text-brand-500 tap">
+          <button onClick={onAction} className="-my-3 -mr-2 flex min-h-[44px] shrink-0 items-center px-2 text-[.8125rem] font-semibold text-brand-500 tap">
             {action}
           </button>
         )}
@@ -137,7 +137,7 @@ export function Action({ icon, label, detail, onClick, plein = false, marque, cl
       {icon && (
         <span
           className={`grid h-10 w-10 shrink-0 place-items-center rounded-full ${
-            accent ? 'bg-brand-500 text-craie' : 'bg-canvas text-fg'
+            accent ? 'bg-brand-500 text-craie' : 'bg-craie-2 text-fg'
           }`}
         >
           <Icon name={icon} className="h-[18px] w-[18px]" />

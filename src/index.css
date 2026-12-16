@@ -233,7 +233,8 @@ body {
     -webkit-text-stroke: 0;
   }
 
-  /* ---- Titre de section : la mention du site, 12px/600, capitales espacées, terracotta ---- */
+  /* ---- Titre de section : 12px/600, capitales espacées, à l'encre. Le
+     terracotta est réservé à ce qui se touche (liens, boutons, états). ---- */
   .tmark,
   .titre-section {
     display: block;
@@ -243,7 +244,7 @@ body {
     letter-spacing: 0.16em;
     text-transform: uppercase;
     line-height: 1.4;
-    color: var(--impact);
+    color: var(--texte);
   }
   .tmark {
     display: inline-flex;
@@ -682,12 +683,9 @@ body {
     font-weight: 900;
     letter-spacing: -0.035em;
   }
-  /* Une carte, une tuile, un champ : toujours un filet d'encre de 2 px.
-     Les séparateurs de liste (border-t, border-b) restent des filets fins. */
-  .border.border-line,
-  .border.border-line-strong {
-    border-width: 2px;
-  }
+  /* Deux poids de filet : 2 px pour ce qui se touche (lignes d'action,
+     champs, sélecteur), 1 px pour ce qui se lit (cartes du fil, tuiles,
+     nouvelles). Sans ça, tout est au même niveau. */
   /* Le sélecteur segmenté du site : des cases jointives, l'active à l'encre. */
   .segmente {
     display: grid;
