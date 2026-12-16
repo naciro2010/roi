@@ -50,6 +50,7 @@ const InviteSheet = lazy(() => import('./screens/InviteSheet'))
 const PipelineSheet = lazy(() => import('./screens/PipelineSheet'))
 const RunMatchSheet = lazy(() => import('./screens/RunMatchSheet'))
 const RaceSheet = lazy(() => import('./screens/RaceSheet'))
+const EntrainementSheet = lazy(() => import('./screens/EntrainementSheet'))
 const NewsSheet = lazy(() => import('./screens/NewsSheet'))
 const LegalSheet = lazy(() => import('./screens/LegalSheet'))
 const DeleteAccountSheet = lazy(() => import('./screens/DeleteAccountSheet'))
@@ -61,6 +62,7 @@ import { planById, hasFeature, etatAbonnement, PALIER_BASE } from './data/plans'
 import { avancementEdition, EDITION, CONTACTS } from './data/race'
 import { INITIAL_INVITES, INITIAL_TEAMMATES } from './data/invites'
 import { dossierDepuisUrl, lierDossier, dossierDepuisMembre } from './lib/dossier'
+import { construirePlan, aujourdhui } from './lib/entrainement'
 
 /* Contexte de matching (constant) : sorties & connexions en commun */
 const MATCH_NAMES = Object.keys(PROFILES)
@@ -220,6 +222,20 @@ export default function App() {
   // l'app le relie : par lien profond depuis l'espace (?dossier=&email=) ou à
   // la main (référence + e-mail). `dossier` = ce que le site a répondu.
   const [raceOpen, setRaceOpen] = useState(false)
+  /* Le plan d'entraînement : tes réglages, ce que tu as noté séance par
+     séance, et les séances déplacées. Le plan lui-même se recalcule depuis
+     ces trois choses (lib/entrainement.js) : c'est ce qui le fait s'adapter. */
+  const [entrainement, setEntrainement] = usePersistentState('entrainement', null)
+  const [entrainementOpen, setEntrainementOpen] = useState(null) // null | { seance }
+  const jourCourant = aujourdhui()
+  const planEntrainement = useMemo(
+    () => (entrainement
+      ? construirePlan(entrainement.reglages, {
+        dateCourse: EDITION.date, suivi: entrainement.suivi, deplacements: entrainement.deplacements, ref: jourCourant,
+      })
+      : null),
+    [entrainement, jourCourant],
+  )
   // Les nouvelles de R.O.I : la liste, ou une nouvelle en entier.
   const [news, setNews] = useState({ open: false, id: null })
   // Un membre entré par le site ou par invitation a déjà son dossier : c'est sa ligne.
@@ -519,6 +535,27 @@ export default function App() {
     if (!EST_DEMO) introductionTerminee(MEMBRE)
   }
 
+  /* Lancer le plan, ou en changer les réglages : le suivi est gardé, il est
+     rangé par semaine et par rôle de séance, pas par jour. */
+  function creerPlan(reglages) {
+    setEntrainement((e) => (e
+      ? { ...e, reglages: { ...reglages, debut: e.reglages.debut }, deplacements: {} }
+      : { reglages: { ...reglages, debut: aujourdhui() }, suivi: {}, deplacements: {} }))
+  }
+  function noterSeance(id, etat, ressenti = null) {
+    setEntrainement((e) => e && { ...e, suivi: { ...e.suivi, [id]: { etat, ressenti, date: aujourdhui() } } })
+  }
+  function oublierSeance(id) {
+    setEntrainement((e) => {
+      if (!e) return e
+      const { [id]: _oubliee, ...suivi } = e.suivi
+      return { ...e, suivi }
+    })
+  }
+  function deplacerSeance(id, date) {
+    setEntrainement((e) => e && { ...e, deplacements: { ...e.deplacements, [id]: date } })
+  }
+
   function lierDossierApp(d) {
     setDossier(d)
   }
@@ -753,6 +790,10 @@ export default function App() {
     openRace: () => setRaceOpen(true),
     avancement,
     dossier, lierDossierApp, delierDossier,
+    // Le plan d'entraînement
+    entrainement, planEntrainement, creerPlan, noterSeance, oublierSeance, deplacerSeance,
+    arreterPlan: () => setEntrainement(null),
+    openEntrainement: (seance = null) => setEntrainementOpen({ seance }),
     // Les nouvelles de R.O.I
     openNews: (id = null) => setNews({ open: true, id }),
     contacted, contactMember: verrou(contactMember, 'proposer une rencontre'),
@@ -781,7 +822,7 @@ export default function App() {
   const anyOverlay =
     member || activityId || eventId || composerOpen || notifOpen || editProfileOpen ||
     roiInfoOpen || integrationsOpen || searchOpen || plansOpen || inviteOpen || agendaOpen ||
-    pipelineOpen || runMatchOpen || raceOpen || onboarding || legal || supprOpen
+    pipelineOpen || runMatchOpen || raceOpen || entrainementOpen || onboarding || legal || supprOpen
 
   /* Bouton « retour » d'Android : ferme la couche du dessus, sinon rend la main. */
   retourRef.current = () => {
@@ -794,7 +835,7 @@ export default function App() {
       [searchOpen, () => setSearchOpen(false)], [plansOpen, () => setPlansOpen(false)],
       [inviteOpen, () => setInviteOpen(false)], [agendaOpen, () => setAgendaOpen(false)],
       [pipelineOpen, () => setPipelineOpen(false)], [runMatchOpen, () => setRunMatchOpen(false)],
-      [raceOpen, () => setRaceOpen(false)], [news.open, () => setNews({ open: false, id: null })],
+      [raceOpen, () => setRaceOpen(false)], [entrainementOpen, () => setEntrainementOpen(null)], [news.open, () => setNews({ open: false, id: null })],
     ]
     const ouverte = couches.find(([ouvert]) => ouvert)
     if (!ouverte) return false
@@ -936,6 +977,9 @@ export default function App() {
             {pipelineOpen && <PipelineSheet onClose={() => setPipelineOpen(false)} />}
             {runMatchOpen && <RunMatchSheet onClose={() => setRunMatchOpen(false)} />}
             {raceOpen && <RaceSheet onClose={() => setRaceOpen(false)} />}
+            {entrainementOpen && (
+              <EntrainementSheet seance={entrainementOpen.seance} onClose={() => setEntrainementOpen(null)} />
+            )}
             {news.open && (
               <NewsSheet
                 id={news.id}

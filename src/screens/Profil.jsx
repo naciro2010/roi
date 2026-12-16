@@ -31,7 +31,7 @@ export default function Profil() {
     profile, resetDemo, plan, planMeta, openPlans, openInvite, referralJoined,
     meetings, openAgenda, eco, toggleEco, openRace, openPipeline, openRoiInfo, pipeline,
     etatAbo, simulerExpiration, openNews, openLegal, openSuppression, bloques, debloquer, estNatif,
-    membre, estDemo, quitter,
+    membre, estDemo, quitter, planEntrainement, openEntrainement,
   } = useApp()
   const u = CURRENT_USER
   const preinscrit = u.dossard.statut === 'preinscrit'
@@ -144,6 +144,12 @@ export default function Profil() {
         <SectionTitle>Ton compte</SectionTitle>
         <div>
           <LigneReglage icon="flag" label="Ma course" hint={EDITION.label} onClick={openRace} />
+          <LigneReglage
+            icon="activity"
+            label="Mon plan d’entraînement"
+            hint={planEntrainement ? `Sem. ${planEntrainement.courante + 1}/${planEntrainement.total}` : 'À créer'}
+            onClick={() => openEntrainement()}
+          />
           <LigneReglage icon="calendar" label="Mes rendez-vous" hint={`${meetings.length}`} onClick={openAgenda} />
           <LigneReglage icon="briefcase" label="Le suivi de tes relations" hint={`${pipeline.length}`} onClick={openPipeline} />
           <LigneReglage

@@ -9,6 +9,7 @@ import { MEETING_TYPES } from '../data/meetings'
 import { NOUVELLES, CATEGORIES, dateNouvelle } from '../data/news'
 import { dateLongue } from '../data/plans'
 import { formatEventDate } from '../lib/dates'
+import { PHASES, duree, kmTexte, jourEtDate } from '../lib/entrainement'
 
 /* Ce qu'il y a à faire maintenant, dans l'ordre — trois lignes au plus.
    L'accueil répond à deux questions : où j'en suis de la course, et
@@ -61,6 +62,39 @@ function aFaire(ctx) {
   return lignes.slice(0, 3)
 }
 
+/* Ton entraînement, en une ligne : la prochaine séance du plan, ou de quoi
+   en lancer un. Une séance passée restée sans réponse passe devant. */
+function ligneEntrainement({ planEntrainement: plan, openEntrainement }) {
+  if (!plan) {
+    return {
+      icon: 'activity',
+      label: 'Prépare ta course avec un plan',
+      detail: 'Ton objectif, ton niveau, tes jours : on te dit quoi courir chaque semaine, jusqu’à la ligne.',
+      onClick: () => openEntrainement(),
+    }
+  }
+  const semaine = `Semaine ${plan.courante + 1} sur ${plan.total} · ${PHASES[plan.semaines[plan.courante].phase].label.toLowerCase()}`
+  const attente = plan.enAttente[0]
+  if (attente) {
+    return {
+      icon: 'check', marque: true,
+      label: `${jourEtDate(attente.date)} : ${attente.titre.toLowerCase()}. Tu l’as faite ?`,
+      detail: `Dis-le au plan, c’est ce qui règle la suite. ${semaine}.`,
+      onClick: () => openEntrainement(attente.id),
+    }
+  }
+  const s = plan.prochaine
+  if (!s) {
+    return { icon: 'activity', label: 'Ton plan est terminé', detail: `${plan.faites} séances faites sur ${plan.seances}.`, onClick: () => openEntrainement() }
+  }
+  return {
+    icon: 'activity', marque: true,
+    label: `${jourEtDate(s.date)} · ${s.titre}`,
+    detail: `${s.resume}${/^(conversation|longue)$/.test(s.type) ? '' : `, environ ${duree(s.min)}`} · ${kmTexte(s.km)} km. ${semaine}.`,
+    onClick: () => openEntrainement(s.type === 'course' ? null : s.id),
+  }
+}
+
 /* Une nouvelle de R.O.I : d'où elle vient, quand, et ce qu'elle dit. */
 function Nouvelle({ n, onOpen }) {
   const cat = CATEGORIES[n.categorie]
@@ -104,6 +138,14 @@ export default function Accueil() {
             <div className="mt-1.5 text-[.7812rem] leading-[1.3] text-fg-muted">{c.l}</div>
           </div>
         ))}
+      </section>
+
+      {/* ---- Ton entraînement : la prochaine séance du plan ---- */}
+      <section>
+        <SectionTitle action={ctx.planEntrainement ? 'Tout le plan' : undefined} onAction={() => ctx.openEntrainement()}>
+          Ton entraînement
+        </SectionTitle>
+        <Action {...ligneEntrainement(ctx)} />
       </section>
 
       {/* ---- À faire ---- */}
