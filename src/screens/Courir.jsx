@@ -7,7 +7,7 @@ import { ActivityCard } from '../components/ActivityCard'
 import ServiceLogo from '../components/ServiceLogo'
 import { ACTIVITIES } from '../data/activities'
 import { EVENTS, LEADERBOARD } from '../data/events'
-import { serviceById } from '../data/integrations'
+import { STRAVA } from '../data/integrations'
 import { formatEventDate } from '../lib/dates'
 import { CURRENT_USER } from '../data/user'
 import { TIERS, seasonProgress } from '../data/levels'
@@ -16,7 +16,7 @@ export default function Courir() {
   const {
     actKudos, toggleActKudos, openActivity, openMember, showToast,
     eventKudos, toggleEventKudos, joined, toggleJoin, openEvent,
-    integrations, openIntegrations, openRunMatch, runMatches,
+    strava, openIntegrations, openRunMatch, runMatches,
   } = useApp()
   const [view, setView] = useState('activites')
   const [paliersOuverts, setPaliersOuverts] = useState(false)
@@ -96,19 +96,20 @@ export default function Courir() {
               detail="Même allure, une vraie raison de se parler. La sortie devient le rendez-vous."
               onClick={openRunMatch}
             />
-            {integrations.strava ? (
-              <div className="lien-bloc">
+            {strava.connecte ? (
+              <button onClick={openIntegrations} className="lien-bloc tap hover:bg-surface-2">
                 <span className="ico"><Icon name="check" className="h-4 w-4" /></span>
                 <span className="min-w-0 flex-1">
-                  <span className="block text-[.9062rem] font-medium text-fg">Strava est connecté</span>
+                  <span className="block text-[.9062rem] font-medium text-fg">Strava est relié</span>
                   <span className="mt-0.5 block text-[.8125rem] text-fg-muted">Tes sorties arrivent toutes seules.</span>
                 </span>
-              </div>
+                <span className="shrink-0 font-mono text-fg-faint" aria-hidden>→</span>
+              </button>
             ) : (
               <button onClick={openIntegrations} className="lien-bloc tap hover:bg-surface-2">
-                <ServiceLogo service={serviceById('strava')} />
+                <ServiceLogo service={STRAVA} />
                 <span className="min-w-0 flex-1">
-                  <span className="block text-[.9062rem] font-medium text-fg">Connecte Strava ou ta montre</span>
+                  <span className="block text-[.9062rem] font-medium text-fg">Relie Strava ou ta montre</span>
                   <span className="mt-0.5 block text-[.8125rem] text-fg-muted">Tes sorties arrivent seules, tu n’as rien à saisir.</span>
                 </span>
                 <span className="shrink-0 font-mono text-fg-faint" aria-hidden>→</span>

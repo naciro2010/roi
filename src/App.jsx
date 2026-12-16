@@ -57,12 +57,12 @@ const DeleteAccountSheet = lazy(() => import('./screens/DeleteAccountSheet'))
 const Entree = lazy(() => import('./screens/Entree'))
 import { INITIAL_PIPELINE, shiftStage, stageMeta } from './data/pipeline'
 import { suggestRun } from './lib/runmatch'
-import { SERVICES } from './data/integrations'
+import { etatStrava, connecterStrava, sortiesStrava, deconnecterStrava, retourStrava } from './lib/strava'
 import { planById, hasFeature, etatAbonnement, PALIER_BASE } from './data/plans'
 import { avancementEdition, EDITION, CONTACTS } from './data/race'
 import { INITIAL_INVITES, INITIAL_TEAMMATES } from './data/invites'
 import { dossierDepuisUrl, lierDossier, dossierDepuisMembre } from './lib/dossier'
-import { construirePlan, aujourdhui } from './lib/entrainement'
+import { construirePlan, rapprocher, aujourdhui } from './lib/entrainement'
 
 /* Contexte de matching (constant) : sorties & connexions en commun */
 const MATCH_NAMES = Object.keys(PROFILES)
@@ -186,7 +186,10 @@ export default function App() {
   const [signales, setSignales] = usePersistentState('signales', [])
   const [searchOpen, setSearchOpen] = useState(false)
   const [integrationsOpen, setIntegrationsOpen] = useState(false)
-  const [integrations, setIntegrations] = usePersistentState('integrations', {})
+  /* Strava : relié ou non, et les dernières sorties relues (lib/strava.js).
+     `dispo` : le site propose-t-il la connexion ? Appris à l'ouverture. */
+  const [strava, setStrava] = usePersistentState('strava', { connecte: false, sorties: [], maj: 0 })
+  const [stravaDispo, setStravaDispo] = useState(EST_DEMO)
 
   // Formule · cooptation
   /* L'abonnement : c'est lui qui garde l'accès ouvert. Expiré, l'app ne se
@@ -270,6 +273,60 @@ export default function App() {
     }).catch(() => {})
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
+
+  /* Strava, à l'ouverture : ce que le site en dit, le retour de la page
+     d'accord, puis les sorties. Elles sont relues au plus tous les quarts
+     d'heure, à l'ouverture et quand l'app revient au premier plan. */
+  useEffect(() => {
+    if (EST_DEMO) return
+    let vivant = true
+    const auRetour = (issue) => {
+      if (issue === 'ok') synchroStrava({ discret: true }).then((r) => vivant && r.sorties && showToast('Strava est relié. Tes sorties arrivent'))
+      else showToast(issue === 'refus' ? 'Strava n’a pas été relié' : 'Strava n’a pas répondu. Réessaie')
+    }
+    const issue = retourStrava()
+    if (issue) auRetour(issue)
+    etatStrava(MEMBRE).then((e) => {
+      if (!vivant) return
+      setStravaDispo(!!e.disponible)
+      if (e.disponible && e.connecte && !issue) synchroStrava({ discret: true })
+      else if (e.disponible && !e.connecte && !issue) setStrava((x) => (x.connecte ? { connecte: false, sorties: [], maj: 0 } : x))
+    })
+    const natif = (e) => auRetour(e.detail)
+    window.addEventListener('roi:strava', natif)
+    return () => { vivant = false; window.removeEventListener('roi:strava', natif) }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+  useEffect(() => {
+    if (EST_DEMO || !strava.connecte) return
+    const revenu = () => {
+      if (document.visibilityState === 'visible' && Date.now() - strava.maj > 15 * 60000) synchroStrava({ discret: true })
+    }
+    document.addEventListener('visibilitychange', revenu)
+    return () => document.removeEventListener('visibilitychange', revenu)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [strava.connecte, strava.maj])
+
+  /* Les sorties relues cochent les séances du plan : le même jour, sinon la
+     plus proche de la semaine. Le ressenti reste à toi : c'est lui qui règle
+     les allures, pas la montre. */
+  useEffect(() => {
+    if (!entrainement || !planEntrainement || !strava.sorties.length) return
+    const trouve = rapprocher(planEntrainement, strava.sorties, entrainement.suivi, entrainement.vues)
+    const ids = Object.keys(trouve)
+    if (!ids.length) return
+    setEntrainement((e) => {
+      if (!e) return e
+      const suivi = { ...e.suivi }
+      ids.forEach((id) => {
+        const { id: sortie, date, km, sec, avec } = trouve[id]
+        suivi[id] = { etat: 'fait', ressenti: null, date, ...suivi[id], sortie: { id: sortie, km, sec, avec } }
+      })
+      return { ...e, suivi, vues: [...(e.vues || []), ...ids.map((id) => trouve[id].id)] }
+    })
+    showToast(ids.length > 1 ? `${ids.length} séances cochées depuis Strava` : 'Une séance cochée depuis Strava')
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [strava.sorties, planEntrainement])
 
   const planMeta = planById(plan)
 
@@ -543,7 +600,11 @@ export default function App() {
       : { reglages: { ...reglages, debut: aujourdhui() }, suivi: {}, deplacements: {} }))
   }
   function noterSeance(id, etat, ressenti = null) {
-    setEntrainement((e) => e && { ...e, suivi: { ...e.suivi, [id]: { etat, ressenti, date: aujourdhui() } } })
+    // Une séance reliée à une sortie garde sa sortie : on n'y ajoute que le ressenti.
+    setEntrainement((e) => e && {
+      ...e,
+      suivi: { ...e.suivi, [id]: { etat, ressenti, date: aujourdhui(), ...(etat === 'fait' && e.suivi[id]?.sortie ? { sortie: e.suivi[id].sortie } : {}) } },
+    })
   }
   function oublierSeance(id) {
     setEntrainement((e) => {
@@ -605,13 +666,28 @@ export default function App() {
     })
   }
 
-  function toggleIntegration(id) {
-    setIntegrations((prev) => {
-      const next = !prev[id]
-      const name = SERVICES.find((s) => s.id === id)?.name || ''
-      showToast(next ? `${name} connecté` : `${name} déconnecté`)
-      return { ...prev, [id]: next }
-    })
+  /* Relire les sorties chez Strava. `discret` : sans message si rien ne change. */
+  async function synchroStrava({ discret = false } = {}) {
+    const r = await sortiesStrava(MEMBRE)
+    if (r.sorties) {
+      setStrava({ connecte: true, sorties: r.sorties, maj: Date.now() })
+      if (!discret) showToast(r.sorties.length ? 'Tes sorties sont à jour' : 'Strava est relié. Aucune course ces dernières semaines')
+    } else if (r.delie) {
+      setStrava({ connecte: false, sorties: [], maj: 0 })
+      if (!discret) showToast('Strava n’est plus relié')
+    } else if (!discret) showToast(r.erreur)
+    return r
+  }
+  async function relierStrava() {
+    const r = await connecterStrava(MEMBRE)
+    if (r.demo) { await synchroStrava({ discret: true }); showToast('Strava est relié (démo)') }
+    else if (r.erreur) showToast(r.erreur)
+  }
+  async function delierStrava() {
+    const r = await deconnecterStrava(MEMBRE)
+    if (r.erreur) return showToast(r.erreur)
+    setStrava({ connecte: false, sorties: [], maj: 0 })
+    showToast('Strava est déconnecté')
   }
 
   /* Dans un an, jour pour jour — l'abonnement suit l'année, comme la course. */
@@ -766,7 +842,7 @@ export default function App() {
     estNatif, achatsDisponibles: achatsDisponibles(), restaurerAchats,
     openSearch: () => setSearchOpen(true),
     openIntegrations: () => setIntegrationsOpen(true),
-    integrations, toggleIntegration,
+    strava, stravaDispo, relierStrava, delierStrava, synchroStrava,
     // L'abonnement — ce qui garde l'accès ouvert
     plan, planMeta, upgradePlan, abonnement, etatAbo, lectureSeule, renouveler,
     hasFeature: (key) => hasFeature(plan, key),

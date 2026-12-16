@@ -86,6 +86,17 @@ L'app n'a pas de base à elle : elle lit et écrit **la base PostgreSQL du site*
 
 `src/data/race.js` suit le site : **septembre 2027** (le site n'annonce pas le jour : le compte à rebours vise le 1er septembre et se lit « avant septembre 2027 »), **l'Arena** (sans nom de marque tant que le nom officiel n'est pas confirmé), les trois vagues aux dates du site, « pas de durée imposée » pour les rendez-vous. Les nouvelles (`src/data/news.js`) reprennent ce que le site annonce ; les chiffres d'inscrits et l'édition « Pilote » en ont été retirés. Le wording suit les règles du site (section « Le registre » de son README) : un rendez-vous se *confirme*, un tarif se *bloque*, un dossard se *réserve* ; zéro stand, cocktail pour tous et dîner assis en Premium ; les trois justificatifs nommés par statut. Le texte des conversations d'exemple (messages, fil, fiches de membres) n'a pas été repris.
 
+### Strava et la montre
+
+Une seule connexion : **Strava** (Profil → Réglages → Strava et ma montre). Les montres n'ont rien à relier dans l'app : Garmin, Apple Watch, Coros, Polar et Suunto envoient déjà leurs sorties à Strava.
+
+- L'accord se donne sur la page de Strava, en lecture seule. Le site garde l'accès ; l'app ne reçoit que des sorties (jour, distance, durée, à combien). Voir `src/lib/strava.js` et, côté site, `StravaController.kt`.
+- Les sorties sont relues à l'ouverture, au retour au premier plan (au plus tous les quarts d'heure) et à la demande.
+- **Elles cochent le plan** (`rapprocher` dans `src/lib/entrainement.js`) : chaque sortie cherche la séance du même jour, sinon la plus proche de la même semaine encore sans réponse. Une sortie ne sert qu'une fois ; « Ce n'était pas cette séance » la détache pour de bon.
+- **Le plan ne change pas de règles** : ce sont toujours le ressenti (facile, comme prévu, dur) et les semaines manquées qui règlent les allures. La montre dit ce qui a été couru, pas comment c'était.
+- Les kilomètres courus à plusieurs (ce que Strava appelle une activité de groupe) sont comptés à part : c'est ce que R.O.I regarde.
+- En démo, la connexion est simulée avec quatre sorties d'exemple. Si le site n'a pas ses clés Strava, le bouton n'apparaît pas.
+
 ## La règle de lisibilité — ce qui prime sur tout le reste
 
 L'app a un seul objectif d'interface : **on doit pouvoir s'en servir sans avoir rien appris.**

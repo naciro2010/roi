@@ -31,6 +31,10 @@ export async function initNatif({ surRetour } = {}) {
        on recharge l'écran d'entrée avec ses paramètres. Un membre déjà entré
        n'est pas remplacé par un lien : il lui faut d'abord quitter l'appareil. */
     const ouvre = (url) => {
+      // Le retour de Strava (roi://entrer?strava=ok) : l'app est ouverte, elle l'apprend sans recharger.
+      let strava = null
+      try { strava = new URL(url).searchParams.get('strava') } catch { /* lien illisible */ }
+      if (strava) { window.dispatchEvent(new CustomEvent('roi:strava', { detail: strava })); return }
       const parametres = parametresDuLien(url)
       if (parametres && !membreStocke()) window.location.replace(`${window.location.pathname}?${parametres}`)
     }

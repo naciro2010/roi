@@ -498,6 +498,9 @@ export function construirePlan(reglages, { dateCourse, suivi = {}, deplacements 
 
   const toutes = semaines.flatMap((s) => s.seances)
   const faites = toutes.filter((s) => suivi[s.id]?.etat === 'fait')
+  /* Une séance reliée à une sortie réelle compte pour ce qui a été couru, pas pour ce qui était prévu. */
+  const reel = (s) => suivi[s.id]?.sortie?.km ?? s.km
+  const aPlusieurs = faites.filter((s) => suivi[s.id]?.sortie?.avec > 0)
   const courante = Math.max(0, Math.min(total - 1, semaineRef))
   /* La prochaine : la première ni faite ni sautée, à partir d'aujourd'hui. */
   const prochaine = toutes.find((s) => s.date >= ref && !suivi[s.id]) || null
@@ -508,13 +511,43 @@ export function construirePlan(reglages, { dateCourse, suivi = {}, deplacements 
     semaines, total, courante, prochaine, enAttente,
     allures: z, forme: forme(suivi),
     seances: toutes.length, faites: faites.length,
-    kmFaits: Math.round(faites.reduce((t, s) => t + s.km, 0)),
-    dateCourse, termine: ref > dateCourse,
+    kmFaits: Math.round(faites.reduce((t, s) => t + reel(s), 0)),
+    /* Ce que R.O.I compte : les kilomètres courus avec quelqu'un. */
+    kmAPlusieurs: Math.round(aPlusieurs.reduce((t, s) => t + reel(s), 0)),
+    debut, dateCourse, termine: ref > dateCourse,
     blocsPhases: resumePhases(semaines),
   }
 }
 
 /* Les phases, dans l'ordre, avec leurs dates : la vue d'ensemble du plan. */
+/* ---- Les sorties réelles (Strava, donc la montre) ----
+   Chaque sortie cherche sa séance : celle du même jour, sinon la plus proche
+   de la même semaine encore sans réponse. Une sortie ne sert qu'une fois
+   (`vues`), une séance sautée n'est pas rouverte, et une sortie sans séance
+   reste une sortie libre : le plan ne s'en mêle pas.
+   Rend { [idSeance]: sortie }. */
+export function rapprocher(plan, sorties = [], suivi = {}, vues = [], ref = aujourdhui()) {
+  if (!plan) return {}
+  const prises = new Set([...vues, ...Object.values(suivi).map((x) => x.sortie?.id).filter(Boolean)])
+  const trouve = {}
+  const jours = (a, b) => Math.abs(Math.round((lire(a) - lire(b)) / 86400000))
+  const sansReponse = (s) => !suivi[s.id] && !trouve[s.id]
+  // Faite à la main le jour même : la sortie vient seulement la compléter.
+  const aCompleter = (s) => suivi[s.id]?.etat === 'fait' && !suivi[s.id].sortie && !trouve[s.id]
+  for (const o of [...sorties].sort((a, b) => a.date.localeCompare(b.date))) {
+    if (prises.has(o.id) || o.date > ref || o.date < plan.debut) continue
+    const semaine = plan.semaines.find((w) => w.lundi <= o.date && o.date <= w.dimanche)
+    if (!semaine) continue
+    const s = semaine.seances.find((x) => x.date === o.date && (sansReponse(x) || aCompleter(x)))
+      || semaine.seances.filter(sansReponse)
+        .sort((a, b) => jours(a.date, o.date) - jours(b.date, o.date) || Math.abs(a.km - o.km) - Math.abs(b.km - o.km))[0]
+    if (!s) continue
+    trouve[s.id] = o
+    prises.add(o.id)
+  }
+  return trouve
+}
+
 function resumePhases(semaines) {
   const out = []
   semaines.forEach((s) => {

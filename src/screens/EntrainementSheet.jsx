@@ -8,7 +8,7 @@ import { CURRENT_USER } from '../data/user'
 import {
   JOURS, JOURS_COURTS, NIVEAUX, PHASES,
   reglagesParDefaut, verdict, seanceParId,
-  fourchette, duree, chrono, lireChrono, kmTexte,
+  fourchette, allure, duree, chrono, lireChrono, kmTexte,
   aujourdhui, plusJours, jourDe, lire, dateCourte, jourEtDate,
 } from '../lib/entrainement'
 
@@ -226,6 +226,12 @@ function ListePhases({ phases, courante, onChoisir }) {
 
 /* ----------------------------------------------------------------- une séance */
 
+/* Ce qui a été couru pour de bon, relu chez Strava : distance, allure, à combien. */
+function reel(o) {
+  const avec = o.avec > 0 ? ` · avec ${o.avec} autre${o.avec > 1 ? 's' : ''}` : ''
+  return `${kmTexte(o.km)} km · ${allure(o.sec / o.km)} /km${avec}`
+}
+
 function Etat({ s, suivi, jour }) {
   const e = suivi[s.id]
   if (e?.etat === 'fait') return <span className="tag on">Faite</span>
@@ -306,20 +312,32 @@ function Seance({ s, semaine, onRetour, onClose }) {
 
       {/* ---- Ce que tu en dis ---- */}
       <div className="mt-6">
-        {etat ? (
+        {etat && demande !== 'ressenti' ? (
           <div className="border-2 border-line p-[18px]">
             <p className="text-[.9375rem] font-semibold">
               {etat.etat === 'fait' ? 'Tu l’as faite' : 'Tu l’as sautée'}
               {etat.ressenti ? ` · ${RESSENTIS.find((r) => r.id === etat.ressenti)?.label.toLowerCase()}` : ''}
             </p>
+            {etat.sortie && (
+              <p className="mt-1 text-[.9062rem] tabular-nums">{reel(etat.sortie)}</p>
+            )}
             <p className="mt-1 text-[.8438rem] leading-snug text-fg-muted">
-              {etat.etat === 'fait'
+              {etat.sortie
+                ? (etat.ressenti ? 'Relue depuis Strava.' : 'Relue depuis Strava. Dis comment c’était : c’est ton ressenti qui règle les allures des suivantes.')
+                : etat.etat === 'fait'
                 ? 'Elle compte dans ton avancement, et ton ressenti règle les allures des suivantes.'
                 : 'Une séance sautée ne se rattrape pas : la suivante reste la bonne. Si la semaine entière saute, le plan reprend un cran en dessous.'}
             </p>
-            <button onClick={() => { oublierSeance(s.id); setDemande(null) }} className="mt-3 text-[.8438rem] font-semibold text-brand-500 tap">
-              Corriger
-            </button>
+            <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2">
+              {etat.etat === 'fait' && !etat.ressenti && !estCourse && (
+                <button onClick={() => setDemande('ressenti')} className="min-h-[44px] text-[.8438rem] font-semibold text-brand-500 tap">
+                  Dire comment c’était
+                </button>
+              )}
+              <button onClick={() => { oublierSeance(s.id); setDemande(null) }} className="min-h-[44px] text-[.8438rem] font-semibold text-brand-500 tap">
+                {etat.sortie ? 'Ce n’était pas cette séance' : 'Corriger'}
+              </button>
+            </div>
           </div>
         ) : demande === 'ressenti' ? (
           <div>
@@ -378,7 +396,7 @@ const entrainementFin = (semaine) => plusJours(semaine.lundi, 7)
 /* -------------------------------------------------------------------- l'écran */
 
 export default function EntrainementSheet({ seance: seanceInitiale = null, onClose }) {
-  const { entrainement, planEntrainement: plan, creerPlan, arreterPlan, showToast } = useApp()
+  const { entrainement, planEntrainement: plan, creerPlan, arreterPlan, showToast, strava, stravaDispo, openIntegrations } = useApp()
   const [modifier, setModifier] = useState(false)
   const [seanceId, setSeanceId] = useState(seanceInitiale)
   const [vue, setVue] = useState(null) // la semaine affichée ; null = la semaine en cours
@@ -498,8 +516,8 @@ export default function EntrainementSheet({ seance: seanceInitiale = null, onClo
                 <Etat s={s} suivi={suivi} jour={ref} />
               </span>
               <span className="mt-0.5 block text-[.8438rem] leading-snug text-fg-muted">{s.resume}</span>
-              <span className="mt-1 block text-[.7812rem] text-fg-faint">
-                {duree(s.min)} · {kmTexte(s.km)} km
+              <span className="mt-1 block text-[.7812rem] text-fg-faint tabular-nums">
+                {suivi[s.id]?.sortie ? `Couru : ${reel(suivi[s.id].sortie)}` : `${duree(s.min)} · ${kmTexte(s.km)} km`}
               </span>
             </span>
           </button>
@@ -508,6 +526,11 @@ export default function EntrainementSheet({ seance: seanceInitiale = null, onClo
           <p className="aide border-2 border-dashed border-line p-[18px] text-[.875rem]">Rien à courir cette semaine-là.</p>
         )}
       </div>
+      {stravaDispo && !strava.connecte && index === plan.courante && (
+        <button onClick={() => { onClose(); openIntegrations() }} className="mt-3 min-h-[44px] text-left text-[.8438rem] font-semibold text-brand-500 tap">
+          Relier Strava ou ta montre : tes séances se cochent seules
+        </button>
+      )}
       {index !== plan.courante && (
         <button onClick={() => setVue(plan.courante)} className="mt-2 text-[.8438rem] font-semibold text-brand-500 tap">
           Revenir à cette semaine
@@ -524,7 +547,7 @@ export default function EntrainementSheet({ seance: seanceInitiale = null, onClo
       {details && (
         <>
           <p className="aide text-[.875rem]">
-            Depuis le début : {plan.faites} séance{plan.faites > 1 ? 's' : ''} faite{plan.faites > 1 ? 's' : ''} sur {plan.seances}, {plan.kmFaits} km courus avec ce plan.
+            Depuis le début : {plan.faites} séance{plan.faites > 1 ? 's' : ''} faite{plan.faites > 1 ? 's' : ''} sur {plan.seances}, {plan.kmFaits} km courus avec ce plan{plan.kmAPlusieurs > 0 ? `, dont ${plan.kmAPlusieurs} à plusieurs` : ''}.
           </p>
       {/* ---- Tes allures ---- */}
       <h3 className="titre-section mb-1 mt-5">Tes allures</h3>

@@ -3,7 +3,6 @@ import { useApp } from '../AppContext'
 import Icon from '../components/Icon'
 import { SectionTitle, PlanBadge, Tuile } from '../components/primitives'
 import { CURRENT_USER } from '../data/user'
-import { SERVICES } from '../data/integrations'
 import { EDITION, numeroDossard, distanceById } from '../data/race'
 import { dateLongue } from '../data/plans'
 import { initials } from '../lib/avatar'
@@ -28,7 +27,7 @@ function LigneReglage({ icon, label, hint, onClick }) {
 
 export default function Profil() {
   const {
-    showToast, openEditProfile, replayOnboarding, openIntegrations, integrations,
+    showToast, openEditProfile, replayOnboarding, openIntegrations, strava,
     profile, resetDemo, plan, planMeta, openPlans, openInvite, referralJoined,
     meetings, openAgenda, eco, toggleEco, openRace, openPipeline, openRoiInfo, pipeline,
     etatAbo, simulerExpiration, openNews, openLegal, openSuppression, bloques, debloquer, estNatif,
@@ -37,7 +36,6 @@ export default function Profil() {
   const u = CURRENT_USER
   const [plus, setPlus] = useState(false)
   const preinscrit = u.dossard.statut === 'preinscrit'
-  const connectes = SERVICES.filter((s) => integrations[s.id]).length
 
   return (
     <div className="animate-screenIn no-scrollbar h-full overflow-y-auto px-5 pb-7 pt-2">
@@ -101,8 +99,8 @@ export default function Profil() {
           <LigneReglage icon="sparkles" label="Les nouvelles de R.O.I" onClick={() => openNews()} />
           <LigneReglage
             icon="link"
-            label="Strava, montre, LinkedIn"
-            hint={connectes > 0 ? `${connectes} connecté${connectes > 1 ? 's' : ''}` : 'Aucun'}
+            label="Strava et ma montre"
+            hint={strava.connecte ? 'Relié' : 'Non relié'}
             onClick={openIntegrations}
           />
           <LigneReglage icon="shield" label="Confidentialité" onClick={() => openLegal('confidentialite')} />

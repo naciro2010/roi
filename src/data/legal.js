@@ -51,7 +51,7 @@ export const LEGAL = {
       },
       {
         t: 'Services connectés (facultatif)',
-        p: ['Strava, ta montre ou LinkedIn ne sont reliés que si tu le demandes. Tu choisis ce qui est partagé et tu peux déconnecter à tout moment.'],
+        p: ['Strava n’est relié que si tu le demandes. R.O.I n’y lit que tes courses à pied (le jour, la distance, la durée, et à combien tu as couru) pour cocher les séances de ton plan. Rien n’est publié chez Strava. Tes sorties ne sont pas conservées sur nos serveurs : seul l’accès que tu as donné l’est, et il est retiré chez Strava dès que tu déconnectes ou que tu supprimes ton compte.'],
       },
       {
         t: 'Ce que nous ne faisons pas',

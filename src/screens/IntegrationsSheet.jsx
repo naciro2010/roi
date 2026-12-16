@@ -1,72 +1,104 @@
+import { useState } from 'react'
 import { useApp } from '../AppContext'
-import Icon from '../components/Icon'
+import Sheet from '../components/Sheet'
 import ServiceLogo from '../components/ServiceLogo'
-import { SERVICES, CATEGORIES } from '../data/integrations'
+import { STRAVA, MONTRES } from '../data/integrations'
+import { jourEtDate, kmTexte, allure } from '../lib/entrainement'
 
+/* ==========================================================================
+   STRAVA ET TA MONTRE — une seule connexion.
+   Strava relié, tes courses reviennent seules et cochent les séances de ton
+   plan. La montre n'a rien à relier ici : elle envoie déjà ses sorties à
+   Strava.
+   ========================================================================== */
 export default function IntegrationsSheet({ onClose }) {
-  const { integrations, toggleIntegration } = useApp()
+  const { strava, stravaDispo, relierStrava, delierStrava, synchroStrava, planEntrainement, openEntrainement } = useApp()
+  const [attente, setAttente] = useState(false)
+  const sorties = strava.sorties.slice(0, 5)
+
+  async function agir(action) {
+    setAttente(true)
+    await action()
+    setAttente(false)
+  }
 
   return (
-    <div className="absolute inset-0 z-40">
-      <div className="absolute inset-0 animate-fadeIn bg-voile" onClick={onClose} />
-      <div className="animate-sheetIn absolute inset-x-0 bottom-0 mx-auto flex max-h-[88dvh] w-full max-w-[560px] flex-col overflow-hidden rounded-t-3xl bg-surface">
-        <div className="flex shrink-0 items-center justify-between border-b border-line px-5 py-3.5">
-          <div className="min-w-0">
-            <span className="titre-section">Tes applis connectées</span>
-            <h2 className="titre mt-1 text-[1.25rem] text-fg">Tes sorties, importées</h2>
+    <Sheet title="Strava et ta montre" onClose={onClose}>
+      <p className="text-[.9375rem] leading-[1.6]">
+        Relie Strava : tes courses arrivent seules, et les séances de ton plan se cochent d’elles-mêmes. R.O.I ne lit que tes courses. Rien n’est publié à ta place.
+      </p>
+
+      {/* ---- Strava ---- */}
+      <div className="mt-5 border-2 border-line bg-surface p-[18px]">
+        <div className="flex items-center gap-3.5">
+          <ServiceLogo service={STRAVA} />
+          <div className="min-w-0 flex-1">
+            <p className="text-[.9375rem] font-semibold">Strava</p>
+            <p className="mt-0.5 text-[.8438rem] text-fg-muted">
+              {strava.connecte ? 'Relié' : stravaDispo ? 'Pas encore relié' : 'Bientôt disponible'}
+            </p>
           </div>
-          <button onClick={onClose} className="ico tap" aria-label="Fermer">
-            <Icon name="x" className="h-5 w-5" />
+          {strava.connecte && <span className="tag on">Relié</span>}
+        </div>
+        {strava.connecte ? (
+          <div className="mt-4 flex flex-col gap-2.5">
+            <button onClick={() => agir(() => synchroStrava())} disabled={attente} className="btn btn-encre w-full">
+              Relire mes sorties
+            </button>
+            <button onClick={() => agir(delierStrava)} disabled={attente} className="btn btn-ghost w-full">
+              Déconnecter
+            </button>
+          </div>
+        ) : stravaDispo ? (
+          <button onClick={() => agir(relierStrava)} disabled={attente} className="btn btn-impact mt-4 w-full">
+            Se connecter avec Strava
           </button>
-        </div>
-
-        <div className="flex-1 overflow-y-auto no-scrollbar px-5 py-4">
-          <p className="text-[.8125rem] leading-relaxed text-fg-muted">
-            Connecte Strava ou ta montre : tes sorties arrivent seules, tu n’as plus qu’à dire avec qui tu as couru. LinkedIn remplit le verso du dossard.
-          </p>
-
-          {CATEGORIES.map((cat) => (
-            <section key={cat.id} className="mt-5">
-              <p className="mb-2 font-mono text-[.625rem] font-bold uppercase tracking-mono text-fg-faint">{cat.label}</p>
-              <div className="space-y-2">
-                {SERVICES.filter((s) => s.category === cat.id).map((s) => {
-                  const connected = !!integrations[s.id]
-                  return (
-                    <article key={s.id} className="flex items-center gap-3 border border-line bg-surface p-3">
-                      <ServiceLogo service={s} />
-                      <div className="min-w-0 flex-1">
-                        <div className="flex items-center gap-1.5">
-                          <span className="truncate font-semibold text-fg">{s.name}</span>
-                          {connected && (
-                            <span className="tag on">
-                              <Icon name="check" className="h-2.5 w-2.5" /> Connecté
-                            </span>
-                          )}
-                        </div>
-                        <div className="truncate text-[.75rem] text-fg-faint">
-                          {connected ? 'Connecté · tes sorties arrivent seules' : s.blurb}
-                        </div>
-                      </div>
-                      <button
-                        onClick={() => toggleIntegration(s.id)}
-                        className={`shrink-0 px-3.5 py-1.5 text-xs font-semibold tap ${
-                          connected ? 'border border-line-strong text-fg-soft' : 'btn btn-impact'
-                        }`}
-                      >
-                        {connected ? 'Déconnecter' : 'Connecter'}
-                      </button>
-                    </article>
-                  )
-                })}
-              </div>
-            </section>
-          ))}
-
-          <p className="mt-5 flex items-center justify-center gap-1.5 text-center text-[.6875rem] text-fg-faint">
-            <Icon name="shield" className="h-3.5 w-3.5" /> Connexion sécurisée · tu déconnectes quand tu veux
-          </p>
-        </div>
+        ) : (
+          <p className="aide mt-3 text-[.8438rem]">La connexion à Strava ouvre bientôt. En attendant, coche tes séances à la main.</p>
+        )}
       </div>
-    </div>
+
+      {/* ---- Ce qui est arrivé ---- */}
+      {strava.connecte && (
+        <>
+          <h3 className="titre-section mb-1 mt-6">Tes dernières courses</h3>
+          {sorties.length ? (
+            <ul>
+              {sorties.map((o) => (
+                <li key={o.id} className="flex items-baseline justify-between gap-3 border-b border-line-soft py-3">
+                  <span className="min-w-0">
+                    <span className="block text-[.9062rem] font-semibold">{jourEtDate(o.date)}</span>
+                    <span className="mt-0.5 block text-[.8438rem] text-fg-muted">
+                      {o.avec > 0 ? `Avec ${o.avec} autre${o.avec > 1 ? 's' : ''}` : 'En solo'}
+                    </span>
+                  </span>
+                  <span className="shrink-0 text-right text-[.875rem] tabular-nums">
+                    {kmTexte(o.km)} km · {allure(o.sec / o.km)} /km
+                  </span>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="aide text-[.875rem]">Aucune course ces dernières semaines. La prochaine arrivera seule.</p>
+          )}
+          {!planEntrainement && (
+            <button onClick={() => { onClose(); openEntrainement() }} className="mt-3 min-h-[44px] text-left text-[.8438rem] font-semibold text-brand-500 tap">
+              Lancer mon plan d’entraînement
+            </button>
+          )}
+          <p className="mt-4 text-[.75rem] text-fg-faint">Fourni par Strava</p>
+        </>
+      )}
+
+      {/* ---- La montre ---- */}
+      <h3 className="titre-section mb-1 mt-6">Ta montre</h3>
+      <p className="text-[.9062rem] leading-[1.6]">
+        Rien à relier ici. {MONTRES.slice(0, -1).join(', ')} et {MONTRES[MONTRES.length - 1]} envoient déjà leurs sorties à Strava : active l’envoi vers Strava dans l’app de ta montre, et elles arrivent jusqu’ici.
+      </p>
+
+      <p className="aide mt-6 text-[.8438rem]">
+        Tu déconnectes quand tu veux : R.O.I retire alors son accès chez Strava et oublie tes sorties.
+      </p>
+    </Sheet>
   )
 }
