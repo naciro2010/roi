@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { useApp } from '../AppContext'
 import Icon from '../components/Icon'
 import { SectionTitle, PlanBadge, Tuile } from '../components/primitives'
@@ -34,6 +35,7 @@ export default function Profil() {
     membre, estDemo, quitter, planEntrainement, openEntrainement,
   } = useApp()
   const u = CURRENT_USER
+  const [plus, setPlus] = useState(false)
   const preinscrit = u.dossard.statut === 'preinscrit'
   const connectes = SERVICES.filter((s) => integrations[s.id]).length
 
@@ -158,8 +160,19 @@ export default function Profil() {
             hint={etatAbo.statut === 'expire' ? 'Expiré' : `${planMeta.name} · ${etatAbo.jours} j`}
             onClick={openPlans}
           />
-          <LigneReglage icon="sparkles" label="Les nouvelles de R.O.I" onClick={() => openNews()} />
           <LigneReglage icon="gift" label="Inviter quelqu’un" hint={`${referralJoined}`} onClick={openInvite} />
+          <button
+            onClick={() => setPlus((x) => !x)}
+            aria-expanded={plus}
+            className="flex w-full items-center gap-3.5 border-b border-line-soft px-0.5 py-[15px] text-left tap"
+          >
+            <Icon name="sliders" className="h-[19px] w-[19px] shrink-0 text-fg-muted" />
+            <span className="min-w-0 flex-1 text-[.9375rem] font-medium">Réglages et confidentialité</span>
+            <span className="shrink-0 text-[1.125rem] text-fg-faint" aria-hidden>{plus ? '−' : '+'}</span>
+          </button>
+          {plus && (
+            <>
+          <LigneReglage icon="sparkles" label="Les nouvelles de R.O.I" onClick={() => openNews()} />
           <LigneReglage
             icon="link"
             label="Strava, montre, LinkedIn"
@@ -188,9 +201,11 @@ export default function Profil() {
 
           {!estNatif && estDemo && <LigneReglage icon="refresh" label="Réinitialiser la démo" onClick={resetDemo} />}
           <LigneReglage icon="x" label="Supprimer mon compte" onClick={openSuppression} />
+            </>
+          )}
         </div>
       </section>
-
+{plus && (<>
       {/* ---- Démo : voir les deux états d'accès tels qu'ils sont ---- */}
       {!estNatif && estDemo && <section className="mt-[26px]">
         <SectionTitle help="Cet interrupteur montre ce que voit quelqu’un dont l’abonnement a expiré.">
@@ -211,7 +226,7 @@ export default function Profil() {
             </button>
           </div>
         </div>
-      </section>}
+      </section>}</>)}
 
       <button
         onClick={() => quitter()}

@@ -1,15 +1,15 @@
+import { useState } from 'react'
 import { useApp } from '../AppContext'
-import { SectionTitle, Action, Tuile } from '../components/primitives'
+import { SectionTitle, Action } from '../components/primitives'
 import BlocEdition from '../components/BlocEdition'
 import PostCard from '../components/PostCard'
 import { CURRENT_USER } from '../data/user'
-import { activityById, resumeSemaine, nombre } from '../data/activities'
-import { pipelineStats } from '../data/pipeline'
+import { activityById } from '../data/activities'
 import { MEETING_TYPES } from '../data/meetings'
 import { NOUVELLES, CATEGORIES, dateNouvelle } from '../data/news'
 import { dateLongue } from '../data/plans'
 import { formatEventDate } from '../lib/dates'
-import { PHASES, duree, kmTexte, jourEtDate } from '../lib/entrainement'
+import { jourEtDate } from '../lib/entrainement'
 
 /* Ce qu'il y a à faire maintenant, dans l'ordre — trois lignes au plus.
    L'accueil répond à deux questions : où j'en suis de la course, et
@@ -35,17 +35,14 @@ function aFaire(ctx) {
     })
   }
 
-  lignes.push({
-    icon: 'users',
-    label:
-      requests.length > 1
-        ? `${requests.length} personnes veulent te rencontrer`
-        : requests.length === 1
-          ? `${requests[0].name} veut te rencontrer`
-          : 'Aucune demande en attente',
-    detail: 'Accepte ou décline. Une rencontre est confirmée quand vous avez validé tous les deux.',
-    onClick: () => openReseau('contacts'),
-  })
+  if (requests.length > 0) {
+    lignes.push({
+      icon: 'users',
+      label: requests.length > 1 ? `${requests.length} personnes veulent te rencontrer` : `${requests[0].name} veut te rencontrer`,
+      detail: 'Accepte ou décline.',
+      onClick: () => openReseau('contacts'),
+    })
+  }
 
   const aConfirmer = meetings.find((m) => m.status === 'pending')
   if (aConfirmer) {
@@ -54,12 +51,12 @@ function aFaire(ctx) {
     lignes.push({
       icon: 'calendar',
       label: `Confirme ta ${quoi} avec ${aConfirmer.with.split(' ')[0]}`,
-      detail: `${quand.full} ${aConfirmer.time.replace(':', ' h ')} · ${aConfirmer.note.split('·').pop().trim()}. Il ne manque que ta confirmation.`,
+      detail: `${quand.full} ${aConfirmer.time.replace(':', ' h ')}. Il ne manque que ta confirmation.`,
       onClick: () => confirmMeeting(aConfirmer.id),
     })
   }
 
-  return lignes.slice(0, 3)
+  return lignes.slice(0, 2)
 }
 
 /* Ton entraînement, en une ligne : la prochaine séance du plan, ou de quoi
@@ -69,17 +66,17 @@ function ligneEntrainement({ planEntrainement: plan, openEntrainement }) {
     return {
       icon: 'activity',
       label: 'Prépare ta course avec un plan',
-      detail: 'Ton objectif, ton niveau, tes jours : on te dit quoi courir chaque semaine, jusqu’à la ligne.',
+      detail: 'On te dit quoi courir chaque semaine, jusqu’à la ligne.',
       onClick: () => openEntrainement(),
     }
   }
-  const semaine = `Semaine ${plan.courante + 1} sur ${plan.total} · ${PHASES[plan.semaines[plan.courante].phase].label.toLowerCase()}`
+  const semaine = `semaine ${plan.courante + 1} sur ${plan.total}`
   const attente = plan.enAttente[0]
   if (attente) {
     return {
       icon: 'check', marque: true,
       label: `${jourEtDate(attente.date)} : ${attente.titre.toLowerCase()}. Tu l’as faite ?`,
-      detail: `Dis-le au plan, c’est ce qui règle la suite. ${semaine}.`,
+      detail: 'Dis-le au plan : c’est ce qui règle la suite.',
       onClick: () => openEntrainement(attente.id),
     }
   }
@@ -90,7 +87,7 @@ function ligneEntrainement({ planEntrainement: plan, openEntrainement }) {
   return {
     icon: 'activity', marque: true,
     label: `${jourEtDate(s.date)} · ${s.titre}`,
-    detail: `${s.resume}${/^(conversation|longue)$/.test(s.type) ? '' : `, environ ${duree(s.min)}`} · ${kmTexte(s.km)} km. ${semaine}.`,
+    detail: `${s.resume} · ${semaine}`,
     onClick: () => openEntrainement(s.type === 'course' ? null : s.id),
   }
 }
@@ -114,11 +111,10 @@ export default function Accueil() {
   const ctx = useApp()
   const {
     openMember, openActivity, openComposer, openRace, openNews,
-    pipeline, posts, togglePostLike, addComment, avancement,
+    posts, togglePostLike, addComment, avancement,
   } = ctx
   const u = CURRENT_USER
-  const semaine = resumeSemaine()
-  const pstats = pipelineStats(pipeline)
+  const [toutLeFil, setToutLeFil] = useState(false)
 
   return (
     <div className="animate-screenIn no-scrollbar flex flex-col gap-[26px] overflow-y-auto px-5 pb-7 pt-2">
@@ -126,63 +122,27 @@ export default function Accueil() {
       {/* ---- Ton dossard et ta route vers la course ---- */}
       <BlocEdition dossard={u.dossard} avancement={avancement} onOpen={openRace} />
 
-      {/* ---- Ta semaine de course, en trois chiffres ---- */}
-      <section className="grid shrink-0 grid-cols-3 gap-3 rounded-lg border border-line bg-surface px-[18px] py-4">
-        {[
-          { v: nombre(semaine.km), l: 'km cette semaine' },
-          { v: semaine.sorties, l: 'sorties' },
-          { v: nombre(semaine.kmAvec), l: 'km à plusieurs' },
-        ].map((c) => (
-          <div key={c.l}>
-            <div className="text-[1.375rem] font-medium leading-none tabular-nums">{c.v}</div>
-            <div className="mt-1.5 text-[.7812rem] leading-[1.3] text-fg-muted">{c.l}</div>
-          </div>
-        ))}
-      </section>
-
-      {/* ---- Ton entraînement : la prochaine séance du plan ---- */}
-      <section>
-        <SectionTitle action={ctx.planEntrainement ? 'Tout le plan' : undefined} onAction={() => ctx.openEntrainement()}>
-          Ton entraînement
-        </SectionTitle>
-        <Action {...ligneEntrainement(ctx)} />
-      </section>
-
-      {/* ---- À faire ---- */}
+      {/* ---- À faire : ta prochaine séance, puis ce qui attend une réponse ---- */}
       <section>
         <SectionTitle>À faire</SectionTitle>
         <div className="flex flex-col gap-2.5">
-          {aFaire(ctx).map((e) => (
-            <Action key={e.label} icon={e.icon} label={e.label} detail={e.detail} onClick={e.onClick} />
+          {[ligneEntrainement(ctx), ...aFaire(ctx)].map((e) => (
+            <Action key={e.label} icon={e.icon} marque={e.marque} label={e.label} detail={e.detail} onClick={e.onClick} />
           ))}
         </div>
       </section>
 
-      {/* ---- Les nouvelles de R.O.I ---- */}
+      {/* ---- La dernière nouvelle de R.O.I ---- */}
       <section>
         <SectionTitle action="Tout voir" onAction={() => openNews()}>Les nouvelles de R.O.I</SectionTitle>
-        <div className="flex flex-col gap-3">
-          {NOUVELLES.slice(0, 2).map((n) => (
-            <Nouvelle key={n.id} n={n} onOpen={() => openNews(n.id)} />
-          ))}
-        </div>
-      </section>
-
-      {/* ---- Ton réseau ---- */}
-      <section>
-        <SectionTitle>Ton réseau</SectionTitle>
-        <div className="grid grid-cols-3 gap-2.5">
-          <Tuile value={u.roi.connections} label="personnes rencontrées" />
-          <Tuile value={u.roi.meetings} label="présentations faites" />
-          <Tuile value={pstats.active} label="relations en cours" />
-        </div>
+        <Nouvelle n={NOUVELLES[0]} onOpen={() => openNews(NOUVELLES[0].id)} />
       </section>
 
       {/* ---- Le fil ---- */}
       <section>
         <SectionTitle action="Écrire" onAction={openComposer}>Le fil</SectionTitle>
         <div className="flex flex-col gap-3">
-          {posts.map((p) => (
+          {(toutLeFil ? posts : posts.slice(0, 2)).map((p) => (
             <PostCard
               key={p.id}
               post={p}
@@ -193,6 +153,9 @@ export default function Accueil() {
               onOpenAuthor={(name) => openMember(typeof name === 'string' ? name : p.author)}
             />
           ))}
+          {!toutLeFil && posts.length > 2 && (
+            <button onClick={() => setToutLeFil(true)} className="btn btn-ghost w-full">Voir la suite du fil</button>
+          )}
         </div>
       </section>
     </div>

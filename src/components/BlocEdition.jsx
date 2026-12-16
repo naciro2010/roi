@@ -1,4 +1,3 @@
-import Icon from './Icon'
 import { EDITION, numeroDossard, distanceById } from '../data/race'
 
 /* ==========================================================================
@@ -8,7 +7,7 @@ import { EDITION, numeroDossard, distanceById } from '../data/race'
    ========================================================================== */
 export default function BlocEdition({ dossard, avancement, onOpen }) {
   const dist = dossard?.distance ? distanceById(dossard.distance) : null
-  const { etapes, faits, total, courante, jours } = avancement
+  const { etapes, faits, total, jours } = avancement
 
   return (
     // `shrink-0` : ce bloc est un enfant direct d'une colonne flex qui défile,
@@ -61,17 +60,6 @@ export default function BlocEdition({ dossard, avancement, onOpen }) {
               />
             ))}
           </div>
-          {courante && (
-            <p className="mt-3 flex items-start gap-2.5 text-[.8438rem] leading-snug text-craie/80">
-              <Icon name={courante.icon} className="mt-px h-4 w-4 shrink-0 text-brand-500" />
-              <span>
-                <b className="font-semibold text-craie">{courante.titre}</b> · {courante.texte}
-                {courante.ouvreDans > 0 && (
-                  <span className="text-craie/55"> S’ouvre dans {courante.ouvreDans} jours.</span>
-                )}
-              </span>
-            </p>
-          )}
         </div>
       </button>
     </section>

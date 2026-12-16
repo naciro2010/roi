@@ -1,21 +1,20 @@
-import { useMemo, useState } from 'react'
+import { useState } from 'react'
 import { useApp } from '../AppContext'
 import Sheet, { SheetBloc } from '../components/Sheet'
 import Icon from '../components/Icon'
 import { Action, ProgressBar } from '../components/primitives'
-import { EDITION, daysToRace, distanceById } from '../data/race'
+import { EDITION, distanceById } from '../data/race'
 import { CURRENT_USER } from '../data/user'
 import {
   JOURS, JOURS_COURTS, NIVEAUX, PHASES,
-  construirePlan, reglagesParDefaut, verdict, seanceParId,
+  reglagesParDefaut, verdict, seanceParId,
   fourchette, duree, chrono, lireChrono, kmTexte,
   aujourdhui, plusJours, jourDe, lire, dateCourte, jourEtDate,
 } from '../lib/entrainement'
 
 /* ==========================================================================
    TON ENTRAÎNEMENT — le plan qui mène à la ligne.
-   Sans plan : quatre questions (ton objectif, où tu en es, ta semaine, le
-   récapitulatif). Avec un plan : la semaine en cours, séance par séance, tes
+   Sans plan : deux écrans (ton objectif, puis ton niveau et tes jours). Avec un plan : la semaine en cours, séance par séance, tes
    allures et le plan en entier. Une séance s'ouvre, se note (faite, comment
    c'était), se saute ou se déplace : le plan se règle là-dessus.
    ========================================================================== */
@@ -61,29 +60,21 @@ function Questionnaire({ initial, modification, onValider, onAnnuler, onClose })
 
   const cibleSec = lireChrono(cible)
   const refSec = lireChrono(refTemps)
-  /* Ce que les réponses donnent, à chaque instant : c'est lui qu'on lance. */
+  /* La sortie longue va sur le dernier jour choisi : le week-end, le plus
+     souvent. Elle se déplace ensuite séance par séance. */
   const reglages = {
     ...r,
+    jourLong: r.jours[r.jours.length - 1],
     cible: r.objectif === 'chrono' ? cibleSec : null,
     reference: aRef && refSec ? { km: refKm, sec: refSec } : null,
   }
-  const pret = [
-    r.objectif === 'finir' || !!cibleSec,
-    !aRef || !!refSec,
-    r.jours.length >= 2 && r.jours.length <= 5 && r.jours.includes(r.jourLong),
-    true,
-  ][etape]
+  const joursOk = r.jours.length >= 2 && r.jours.length <= 5
+  const pret = etape === 0 ? r.objectif === 'finir' || !!cibleSec : joursOk && (!aRef || !!refSec)
+  const v = verdict(reglages)
 
   function basculerJour(j) {
-    setR((x) => {
-      const jours = x.jours.includes(j) ? x.jours.filter((k) => k !== j) : [...x.jours, j].sort((a, b) => a - b)
-      const jourLong = jours.includes(x.jourLong) ? x.jourLong : jours[jours.length - 1]
-      return { ...x, jours, jourLong }
-    })
+    setR((x) => ({ ...x, jours: x.jours.includes(j) ? x.jours.filter((k) => k !== j) : [...x.jours, j].sort((a, b) => a - b) }))
   }
-
-  const dossard = CURRENT_USER.dossard?.distance
-  const titres = ['Ton objectif', 'Où tu en es', 'Ta semaine', 'Ton plan']
 
   return (
     <Sheet
@@ -91,27 +82,21 @@ function Questionnaire({ initial, modification, onValider, onAnnuler, onClose })
       onClose={onClose}
       footer={
         <div className="flex gap-2.5">
-          <button
-            onClick={() => (etape === 0 ? onAnnuler() : setEtape(etape - 1))}
-            className="btn btn-ghost flex-1"
-          >
+          <button onClick={() => (etape === 0 ? onAnnuler() : setEtape(0))} className="btn btn-ghost flex-1">
             {etape === 0 ? 'Annuler' : 'Retour'}
           </button>
           <button
             disabled={!pret}
-            onClick={() => (etape === 3 ? onValider(reglages) : setEtape(etape + 1))}
+            onClick={() => (etape === 1 ? onValider(reglages) : setEtape(1))}
             className="btn btn-impact flex-[2]"
           >
-            {etape === 3 ? (modification ? 'Enregistrer' : 'Lancer mon plan') : 'Continuer'}
+            {etape === 1 ? (modification ? 'Enregistrer' : 'Lancer mon plan') : 'Continuer'}
           </button>
         </div>
       }
     >
-      <p className="text-[.8125rem] font-semibold text-brand-500">Étape {etape + 1} sur 4</p>
-      <h3 className="mt-1 text-[1.375rem]">{titres[etape]}</h3>
-
-      {etape === 0 && (
-        <div className="mt-4 flex flex-col gap-6">
+      {etape === 0 ? (
+        <div className="flex flex-col gap-6">
           <div>
             <div className="titre-section mb-2">Ta distance</div>
             <div className="segmente">
@@ -121,31 +106,16 @@ function Questionnaire({ initial, modification, onValider, onAnnuler, onClose })
                 </button>
               ))}
             </div>
-            <p className="aide mt-2 text-[.8438rem]">
-              {dossard === r.distance
-                ? `C’est la distance de ton dossard, ${EDITION.jour.toLowerCase()} à ${EDITION.lieu}.`
-                : `Ton dossard est sur ${distanceById(dossard).label} : le plan prépare la distance que tu choisis ici.`}
-            </p>
           </div>
           <div>
             <div className="titre-section mb-2">Ce que tu vises</div>
             <div className="flex flex-col gap-2.5">
-              <Choix
-                on={r.objectif === 'finir'}
-                label="Finir avec du souffle"
-                detail="Passer la ligne en forme, et garder de l’énergie pour l’après-midi."
-                onClick={() => maj({ objectif: 'finir' })}
-              />
-              <Choix
-                on={r.objectif === 'chrono'}
-                label="Viser un chrono"
-                detail="Le plan cale tes séances sur l’allure de ton objectif."
-                onClick={() => maj({ objectif: 'chrono' })}
-              />
+              <Choix on={r.objectif === 'finir'} label="Finir avec du souffle" onClick={() => maj({ objectif: 'finir' })} />
+              <Choix on={r.objectif === 'chrono'} label="Viser un chrono" onClick={() => maj({ objectif: 'chrono' })} />
             </div>
             {r.objectif === 'chrono' && (
               <label className="mt-3 block">
-                <span className="mb-1.5 block text-[.8438rem] font-semibold">Ton chrono visé sur {distanceById(r.distance).label}</span>
+                <span className="mb-1.5 block text-[.8438rem] font-semibold">Ton chrono visé</span>
                 <input
                   value={cible}
                   onChange={(e) => setCible(e.target.value)}
@@ -154,63 +124,43 @@ function Questionnaire({ initial, modification, onValider, onAnnuler, onClose })
                   className="input-ligne"
                   aria-invalid={!!cible && !cibleSec}
                 />
-                <span className="aide mt-1.5 block text-[.8125rem]">
-                  {cible && !cibleSec ? 'Écris-le comme 50:00, ou 1:55:00.' : 'En minutes et secondes : 50:00. Avec les heures : 1:55:00.'}
-                </span>
+                {cible && !cibleSec && <span className="champ-err mt-1.5 block">Écris-le comme 50:00, ou 1:55:00.</span>}
               </label>
             )}
           </div>
         </div>
-      )}
-
-      {etape === 1 && (
-        <div className="mt-4 flex flex-col gap-5">
-          <p className="aide">
-            C’est ce qui règle tes allures. Rien n’est figé : après chaque séance tu dis comment c’était, et le plan s’ajuste.
-          </p>
-          <div className="segmente">
-            <button type="button" aria-current={aRef ? 'page' : undefined} onClick={() => setARef(true)}>J’ai un chrono récent</button>
-            <button type="button" aria-current={!aRef ? 'page' : undefined} onClick={() => setARef(false)}>Je n’en ai pas</button>
-          </div>
-          {aRef ? (
-            <div className="grid grid-cols-2 gap-2.5">
-              <label className="block">
-                <span className="mb-1.5 block text-[.8438rem] font-semibold">Sur quelle distance</span>
-                <select value={refKm} onChange={(e) => setRefKm(Number(e.target.value))} className="input-ligne">
+      ) : (
+        <div className="flex flex-col gap-6">
+          <div>
+            <div className="titre-section mb-2">Ton niveau</div>
+            {aRef ? (
+              <div className="grid grid-cols-2 gap-2.5">
+                <select value={refKm} onChange={(e) => setRefKm(Number(e.target.value))} className="input-ligne" aria-label="Distance de ton chrono">
                   {DISTANCES_REF.map((d) => <option key={d.km} value={d.km}>{d.label}</option>)}
                 </select>
-              </label>
-              <label className="block">
-                <span className="mb-1.5 block text-[.8438rem] font-semibold">Ton temps</span>
                 <input
                   value={refTemps}
                   onChange={(e) => setRefTemps(e.target.value)}
                   inputMode="numeric"
                   placeholder="52:18"
+                  aria-label="Ton temps"
                   className="input-ligne"
                   aria-invalid={!!refTemps && !refSec}
                 />
-              </label>
-              <p className="aide col-span-2 text-[.8125rem]">
-                {refTemps && !refSec
-                  ? 'Écris-le comme 52:18, ou 1:55:00.'
-                  : 'Une course ou une sortie à fond de ces six derniers mois. Plus c’est récent, plus les allures sont justes.'}
-              </p>
-            </div>
-          ) : (
-            <div className="flex flex-col gap-2.5">
-              {NIVEAUX.map((n) => (
-                <Choix key={n.id} on={r.niveau === n.id} label={n.label} detail={n.detail} onClick={() => maj({ niveau: n.id })} />
-              ))}
-            </div>
-          )}
-        </div>
-      )}
-
-      {etape === 2 && (
-        <div className="mt-4 flex flex-col gap-6">
+              </div>
+            ) : (
+              <div className="flex flex-col gap-2.5">
+                {NIVEAUX.map((n) => (
+                  <Choix key={n.id} on={r.niveau === n.id} label={n.label} onClick={() => maj({ niveau: n.id })} />
+                ))}
+              </div>
+            )}
+            <button type="button" onClick={() => setARef(!aRef)} className="mt-3 text-[.8438rem] font-semibold text-brand-500 tap">
+              {aRef ? 'Je n’ai pas de chrono récent' : 'J’ai un chrono récent'}
+            </button>
+          </div>
           <div>
-            <div className="titre-section mb-2">Les jours où tu peux courir</div>
+            <div className="titre-section mb-2">Les jours où tu cours</div>
             <div className="segmente">
               {JOURS_COURTS.map((j, i) => (
                 <button key={j} type="button" aria-current={r.jours.includes(i) ? 'page' : undefined} aria-label={JOURS[i]} onClick={() => basculerJour(i)}>
@@ -218,87 +168,17 @@ function Questionnaire({ initial, modification, onValider, onAnnuler, onClose })
                 </button>
               ))}
             </div>
-            <p className="aide mt-2 text-[.8438rem]">
-              {r.jours.length < 2
-                ? 'Choisis au moins deux jours : en dessous, on ne progresse pas.'
-                : r.jours.length > 5
-                  ? 'Cinq jours au plus : il faut aussi des jours sans courir.'
-                  : `${r.jours.length} séances par semaine. ${r.jours.length <= 2 ? 'C’est assez pour arriver à la ligne.' : r.jours.length === 3 ? 'Le bon équilibre pour la plupart.' : 'Un vrai volume : garde bien les jours de repos.'}`}
-            </p>
+            {!joursOk && <p className="champ-err mt-2">Choisis entre deux et cinq jours.</p>}
           </div>
-          {r.jours.length >= 2 && (
-            <div>
-              <div className="titre-section mb-2">Le jour de ta sortie longue</div>
-              <div className="flex flex-wrap gap-2">
-                {r.jours.map((j) => (
-                  <button
-                    key={j}
-                    type="button"
-                    onClick={() => maj({ jourLong: j })}
-                    aria-pressed={r.jourLong === j}
-                    className={`tag tap ${r.jourLong === j ? 'on' : ''}`}
-                  >
-                    {JOURS[j]}
-                  </button>
-                ))}
-              </div>
-              <p className="aide mt-2 text-[.8438rem]">
-                Le jour où tu as le plus de temps. C’est aussi la sortie la plus simple à partager.
-              </p>
-            </div>
+          {/* Une seule phrase avant de lancer : ce que ça donne. */}
+          {pret && (
+            <p className="form-msg ok">
+              {reglages.objectif === 'chrono' ? `Objectif ${chrono(reglages.cible)} : ${v.titre.toLowerCase()}. ` : ''}{v.texte}
+            </p>
           )}
         </div>
       )}
-
-      {etape === 3 && <Recap reglages={reglages} />}
     </Sheet>
-  )
-}
-
-/* Le récapitulatif : ce que les réponses donnent, avant de lancer. */
-function Recap({ reglages }) {
-  const plan = useMemo(() => construirePlan(reglages, { dateCourse: EDITION.date }), [reglages])
-  const v = verdict(reglages)
-  const a = plan.allures
-  return (
-    <div className="mt-4 flex flex-col gap-5">
-      <div className="border-2 border-line p-[18px]">
-        <p className="text-[.8125rem] font-semibold text-brand-500">
-          {reglages.objectif === 'chrono' ? `Objectif ${chrono(reglages.cible)} · ${v.titre.toLowerCase()}` : v.titre}
-        </p>
-        <p className="mt-1.5 text-[.9062rem] leading-[1.55]">{v.texte}</p>
-      </div>
-
-      <div className="grid grid-cols-3 gap-2.5">
-        {[
-          { v: plan.total, l: plan.total > 1 ? 'semaines jusqu’à la course' : 'semaine avant la course' },
-          { v: reglages.jours.length, l: 'séances par semaine' },
-          { v: plan.seances, l: 'séances en tout' },
-        ].map((c) => (
-          <div key={c.l} className="border-2 border-line px-3.5 py-4">
-            <div className="text-[1.75rem] font-medium leading-none tabular-nums">{c.v}</div>
-            <div className="mt-2 text-[.7812rem] leading-[1.3] text-fg-muted">{c.l}</div>
-          </div>
-        ))}
-      </div>
-
-      <div>
-        <div className="titre-section mb-2">Comment il avance</div>
-        <ListePhases phases={plan.blocsPhases} />
-      </div>
-
-      <div>
-        <div className="titre-section mb-2">Tes allures de départ</div>
-        <LigneAllure z={a.conversation} />
-        <LigneAllure z={a.seuil} />
-        <LigneAllure z={a.course} />
-      </div>
-
-      <p className="aide text-[.8438rem]">
-        Le site annonce la course pour {EDITION.mois.toLowerCase()}, pas encore le jour : dès qu’il est connu, ta dernière
-        semaine se cale dessus toute seule.
-      </p>
-    </div>
   )
 }
 
@@ -476,11 +356,11 @@ function Seance({ s, semaine, onRetour, onClose }) {
               {estCourse ? 'J’ai passé la ligne' : 'C’est fait'}
             </button>
             {!estCourse && (
-              <div className="flex gap-2.5">
-                <button onClick={() => setDemande('deplacer')} className="btn btn-ghost flex-1">La déplacer</button>
+              <div className="flex justify-center gap-6 pt-1 text-[.8438rem] font-semibold text-fg-muted">
+                <button onClick={() => setDemande('deplacer')} className="tap">La déplacer</button>
                 <button
                   onClick={() => { noterSeance(s.id, 'saute'); showToast('Séance sautée : la suivante reste la bonne'); onRetour() }}
-                  className="btn btn-ghost flex-1"
+                  className="tap"
                 >
                   Je la saute
                 </button>
@@ -503,6 +383,7 @@ export default function EntrainementSheet({ seance: seanceInitiale = null, onClo
   const [seanceId, setSeanceId] = useState(seanceInitiale)
   const [vue, setVue] = useState(null) // la semaine affichée ; null = la semaine en cours
   const [arret, setArret] = useState(false)
+  const [details, setDetails] = useState(false)
   const ref = aujourdhui()
 
   if (!entrainement || !plan || modifier) {
@@ -534,7 +415,6 @@ export default function EntrainementSheet({ seance: seanceInitiale = null, onClo
     )
   }
 
-  const jours = daysToRace()
   const ajustement = Math.round(Math.abs(plan.forme) * 1000) / 10
   const phase = PHASES[semaine.phase]
 
@@ -550,13 +430,9 @@ export default function EntrainementSheet({ seance: seanceInitiale = null, onClo
           <span className="pb-2 text-[.875rem] text-craie/70">séance{plan.faites > 1 ? 's' : ''} faite{plan.faites > 1 ? 's' : ''} sur {plan.seances}</span>
         </div>
         <div className="mt-3.5"><ProgressBar value={plan.faites} total={plan.seances} className="bg-craie/15" barClassName="bg-impact-clair" /></div>
-        <p className="mt-3.5 text-[.875rem] leading-[1.55] text-craie/80">
-          {distanceById(reglages.distance).label} · {reglages.objectif === 'chrono' ? `objectif ${chrono(reglages.cible)}` : 'finir avec du souffle'} ·
-          {' '}{plan.kmFaits} km courus avec ce plan{jours > 0 ? ` · ${jours} jours avant ${EDITION.mois.toLowerCase()}` : ''}.
-        </p>
         {ajustement > 0 && (
-          <p className="mt-2 text-[.8438rem] leading-snug text-craie/70">
-            D’après tes ressentis, tes allures sont {plan.forme > 0 ? 'accélérées' : 'adoucies'} de {String(ajustement).replace('.', ',')} %.
+          <p className="mt-3 text-[.8438rem] leading-snug text-craie/70">
+            Tes allures sont {plan.forme > 0 ? 'accélérées' : 'adoucies'} de {String(ajustement).replace('.', ',')} %, d’après tes ressentis.
           </p>
         )}
       </SheetBloc>
@@ -619,7 +495,7 @@ export default function EntrainementSheet({ seance: seanceInitiale = null, onClo
               </span>
               <span className="mt-0.5 block text-[.8438rem] leading-snug text-fg-muted">{s.resume}</span>
               <span className="mt-1 block text-[.7812rem] text-fg-faint">
-                {duree(s.min)} · {kmTexte(s.km)} km{s.aPlusieurs ? ' · à courir à plusieurs' : ''}
+                {duree(s.min)} · {kmTexte(s.km)} km
               </span>
             </span>
           </button>
@@ -628,17 +504,23 @@ export default function EntrainementSheet({ seance: seanceInitiale = null, onClo
           <p className="aide border-2 border-dashed border-line p-[18px] text-[.875rem]">Rien à courir cette semaine-là.</p>
         )}
       </div>
-      <p className="aide mt-2.5 text-[.8125rem]">
-        {semaine.seances.length > 0 && `${semaine.km} km et ${duree(semaine.min)} dans la semaine. `}Les autres jours : repos, ou marche.
-      </p>
       {index !== plan.courante && (
         <button onClick={() => setVue(plan.courante)} className="mt-2 text-[.8438rem] font-semibold text-brand-500 tap">
           Revenir à cette semaine
         </button>
       )}
 
+      <button
+        onClick={() => setDetails((d) => !d)}
+        aria-expanded={details}
+        className="mt-6 flex w-full items-center justify-between border-t border-line-soft py-4 text-left text-[.9375rem] font-semibold tap"
+      >
+        Mes allures et tout le plan <span aria-hidden>{details ? '−' : '+'}</span>
+      </button>
+      {details && (
+        <>
       {/* ---- Tes allures ---- */}
-      <h3 className="titre-section mb-1 mt-7">Tes allures</h3>
+      <h3 className="titre-section mb-1 mt-1">Tes allures</h3>
       <p className="aide mb-1 text-[.8438rem]">
         Calculées depuis {reglages.reference ? `ton ${chrono(reglages.reference.sec)} sur ${kmTexte(reglages.reference.km)} km` : 'le niveau que tu as indiqué'}, puis réglées par tes ressentis.
       </p>
@@ -663,6 +545,8 @@ export default function EntrainementSheet({ seance: seanceInitiale = null, onClo
           <button onClick={() => setArret(true)} className="py-2 text-[.8438rem] font-semibold text-fg-muted tap">Arrêter ce plan</button>
         )}
       </div>
+        </>
+      )}
     </Sheet>
   )
 }
