@@ -89,12 +89,12 @@ export const DISTANCES = [
   {
     id: '5', km: '5', label: '5 km', nom: 'Le Sprint',
     pourquoi: 'Pour se lancer, ou garder du souffle pour l’après-midi.',
-    trace: 'Boucle Esplanade', route: LOOP_5K,
+    trace: 'Autour de l’Arena et du parc André-Malraux', route: LOOP_5K,
   },
   {
     id: '10', km: '10', label: '10 km', nom: 'La Référence', central: true,
     pourquoi: 'Un vrai effort, de l’énergie pour la suite.',
-    trace: 'Entre les tours', route: LOOP_10K,
+    trace: 'Des tours aux bords de Seine', route: LOOP_10K,
   },
   {
     id: '21', km: '21,1', label: '21,1 km', nom: 'Le Grand Format',
@@ -255,12 +255,12 @@ export function avancementEdition({ dossard, rdv = 0, now = new Date() } = {}) {
 export const AVANT = {
   titre: 'La course',
   lead: 'Village au pied de la Grande Arche, départs par vagues d’allure, parcours fermé entre les tours.',
-  points: ['5, 10 ou 21,1 km — départs par vagues d’allure, du rythme de conversation au chrono', 'Dossard à puce, chronométrage et classements officiels', 'Ravitaillements, signaleurs et secours sur tout le tracé', 'Village : retrait des dossards, consignes, échauffement'],
+  points: ['5, 10 ou 21,1 km — départs par vagues d’allure, du rythme de conversation au chrono', 'Dossard à puce, chronométrage et classements officiels', 'Meneurs d’allure, ravitaillements en gobelets réutilisables, secours sur tout le tracé', 'Village : derniers retraits de dossards, vestiaires et consignes, échauffement collectif'],
 }
 export const APRES = {
   titre: 'Le réseau',
   lead: 'Une fois la ligne franchie, tout se passe dans l’Arena : déjeuner, rendez-vous, prises de parole et soirée.',
-  points: ['Arrivée scénarisée dans l’Arena, café des finishers', 'Ton dossard porte ton nom, ta fonction, ton entreprise', 'Déjeuner par tables, rencontres courtes, conversations debout', 'Dîner des fondateurs et soirée, jusqu’au soir'],
+  points: ['Arrivée dans la Plenitude Arena, café des finishers, photos et vidéos de ton arrivée', 'Ton dossard porte ton nom, ta fonction, ton entreprise', 'Déjeuner par tables, rencontres courtes, conversations debout', 'Dîner des fondateurs et soirée, jusqu’au soir'],
 }
 
 /* Le programme de l'après-midi : T+ en tête de ligne. Indicatif. */
@@ -299,10 +299,11 @@ export const ACCES = [
 /* Le lieu, en fiche clé / valeur (T+05). */
 export const LIEU = [
   ['Départ', 'Village et sas de départ au pied de la Grande Arche.'],
-  ['Parcours', 'Un tracé fermé entre les tours : esplanade, parvis et dalles. Une ou plusieurs boucles selon la distance.'],
-  ['Arrivée', 'À l’intérieur de l’Arena, entre 11 h et 11 h 30 pour toutes les distances.'],
+  ['Parcours', 'Par les parcs et les espaces piétons : le 5 km autour de l’Arena et du parc André-Malraux, le 10 km par les Terrasses de Nanterre jusqu’aux bords de Seine. Tracés envisagés, soumis à l’accord de Paris La Défense et de la préfecture.'],
+  ['Arrivée', 'À l’intérieur de la Plenitude Arena (l’ex-Paris La Défense Arena), entre 11 h et 11 h 30 pour toutes les distances.'],
   ['Après la ligne', 'Déjeuner, rencontres et soirée dans l’Arena, jusqu’au soir.'],
-  ['Venir', 'Métro ligne 1, RER A, Transilien L, station La Défense Grande Arche.'],
+  ['Venir', 'Métro ligne 1, RER A, Transilien L, station La Défense Grande Arche : tout se fait en transports en commun. Dossard à retirer de préférence la veille ou l’avant-veille, à La Défense.'],
+  ['Accessibilité', 'Parcours et village accessibles aux personnes en situation de handicap, avec un accueil dédié. Le 5 km se marche aussi.'],
 ]
 
 /* Les adresses du site. */

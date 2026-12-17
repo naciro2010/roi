@@ -28,7 +28,7 @@ export const MEETINGS = [
   },
   {
     id: 'rdv4', with: 'Inès Roy', type: 'deal',
-    date: '2026-06-05', time: '10:00', place: 'Paris La Défense Arena · table B2B',
+    date: '2026-06-05', time: '10:00', place: 'Plenitude Arena · table B2B',
     note: 'Lever · présentation vers deux fonds B2B', status: 'pending',
   },
 ]

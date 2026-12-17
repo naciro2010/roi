@@ -16,7 +16,7 @@ const LIEU_PAR_TYPE = {
   cafe: 'Un café, à choisir ensemble',
   run: 'Départ à choisir ensemble',
   visio: 'En visio',
-  deal: 'Paris La Défense Arena · le jour J',
+  deal: 'Plenitude Arena · le jour J',
 }
 
 function dansTroisJours() {

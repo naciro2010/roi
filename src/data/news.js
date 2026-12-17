@@ -21,6 +21,24 @@ export const CATEGORIES = {
    passée : l'Édition 01 est la première. */
 export const NEWS = [
   {
+    id: 'a5',
+    date: '2026-12-17',
+    categorie: 'course',
+    titre: 'Les parcours se dessinent',
+    chapo: 'Le 5 km tourne autour de l’Arena et du parc André-Malraux. Le 10 km file par les Terrasses de Nanterre jusqu’aux bords de Seine.',
+    texte:
+      'Les tracés passent par les parcs et les espaces piétons plutôt que par les boulevards, et restent dans les Hauts-de-Seine. Ils sont envisagés, pas encore autorisés : Paris La Défense et la préfecture ont le dernier mot.\n\nCe qui change pour toi : on court entre les tours et sous les arbres, et on finit dans la Plenitude Arena, le nouveau nom de Paris La Défense Arena. Le tracé définitif arrive dans l’app dès qu’il est validé.',
+  },
+  {
+    id: 'a6',
+    date: '2026-12-17',
+    categorie: 'pratique',
+    titre: 'Une course zéro plastique',
+    chapo: 'Gobelets réutilisables, tri des déchets, médaille en bois. Et une course qu’on rejoint en métro ou en RER.',
+    texte:
+      'Des meneurs d’allure tiennent chaque rythme : il suffit de les suivre. Le village propose vestiaires, consignes et un échauffement collectif ; parcours et village sont accessibles aux personnes en situation de handicap.\n\nCe qui change pour toi : retire ton dossard la veille ou l’avant-veille à La Défense pour arriver le matin sans attendre. Après la ligne, tes photos, tes vidéos, tes statistiques et les classements par entreprise t’attendent dans l’app.',
+  },
+  {
     id: 'a1',
     date: '2026-12-01',
     categorie: 'pratique',
