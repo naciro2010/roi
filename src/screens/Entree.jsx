@@ -83,7 +83,7 @@ function ChampEntreprise({ value, siren, erreur, onSaisie, onChoix }) {
             >
               <span className="block text-[.9062rem] font-semibold leading-snug">{e.nom}</span>
               <span className={`block text-[.8125rem] ${i === actif ? 'text-craie/70' : 'text-fg-muted'}`}>
-                {[e.cp, e.ville].filter(Boolean).join(' ')} · SIREN {e.siren}
+                {[e.cp, e.ville].filter(Boolean).join(' ')} · SIREN {e.siren}{e.active === false ? ' · cessée' : ''}
               </span>
             </li>
           ))}
