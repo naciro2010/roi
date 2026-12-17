@@ -14,37 +14,31 @@ import { EDITION } from '../data/race'
    PROPOSITION » a disparu : la raison est dans la phrase elle-même. */
 function Personne({ name, besoin, contexte, onOpen, action, secondaire }) {
   return (
-    <article className="rounded-xl border border-line bg-surface p-[18px]">
+    <article className="rounded-xl border border-line bg-surface p-5">
       <button onClick={onOpen} className="flex w-full items-center gap-3 text-left tap">
         <Avatar name={name} size="lg" />
         <span className="min-w-0 flex-1">
-          <span className="block truncate text-[1rem] font-semibold text-fg">{name}</span>
-          <span className="mt-px block truncate text-[.8438rem] text-fg-faint">{personFor(name).title}</span>
+          <span className="block truncate text-t4 font-semibold text-fg">{name}</span>
+          <span className="mt-px block truncate text-t2 text-fg-faint">{personFor(name).title}</span>
         </span>
-        <Icon name="chevronRight" className="h-[18px] w-[18px] shrink-0 text-fg-faint" />
+        <Icon name="chevronRight" className="h-4.5 w-4.5 shrink-0 text-fg-faint" />
       </button>
 
-      <p className="mt-3.5 text-[.9062rem] leading-[1.5] text-fg-soft">{besoin}</p>
-      {contexte && <p className="mt-1 text-[.8438rem] leading-[1.45] text-fg-faint">{contexte}</p>}
+      <p className="mt-3.5 text-t3 leading-normal text-fg-soft">{besoin}</p>
+      {contexte && <p className="mt-1 text-t2 leading-snug text-fg-faint">{contexte}</p>}
 
       <div className="mt-4 flex gap-2">
         <button
           onClick={action.onClick}
           disabled={action.fait}
-          className={`min-h-[44px] rounded-full border px-5 text-[.875rem] font-semibold tap ${
-            action.fait
-              ? 'border-transparent bg-craie-2 text-fg-muted'
-              : action.accent
-                ? 'border-transparent bg-brand-500 text-craie'
-                : 'border-transparent bg-encre text-craie'
-          }`}
+          className={`btn btn-sm ${action.fait ? 'btn-fait' : action.accent ? 'btn-impact' : 'btn-encre'}`}
         >
           {action.label}
         </button>
         {secondaire && (
           <button
             onClick={secondaire.onClick}
-            className="min-h-[44px] rounded-full border border-line-strong px-5 text-[.875rem] font-semibold text-fg-muted tap"
+            className="btn btn-sm btn-ghost"
           >
             {secondaire.label}
           </button>
@@ -131,13 +125,13 @@ export default function Reseau() {
 
   return (
     <div className="animate-screenIn no-scrollbar h-full overflow-y-auto px-5 pb-7 pt-2">
-      <h1 className="text-[1.6875rem]">Rencontres</h1>
-      <p className="mt-1.5 text-[.875rem] leading-[1.5] text-fg-muted">
+      <h1 className="text-t7">Rencontres</h1>
+      <p className="mt-1.5 text-t3 leading-normal text-fg-muted">
         Demande une rencontre : elle est confirmée dès que l’autre personne valide aussi.
       </p>
 
       {/* Sélecteur segmenté */}
-      <div className="segmente mt-[18px]">
+      <div className="segmente mt-5">
         {ONGLETS.map((o) => {
           const actif = reseauView === o.id
           return (
@@ -149,7 +143,7 @@ export default function Reseau() {
             >
               {o.label}
               {o.badge > 0 && (
-                <span className="grid h-[18px] min-w-[18px] place-items-center rounded-full bg-brand-500 px-1.5 text-[.6875rem] font-semibold text-craie">
+                <span className="grid h-4.5 min-w-4.5 place-items-center rounded-full bg-brand-500 px-1.5 text-t1 font-semibold text-craie">
                   {o.badge}
                 </span>
               )}
@@ -161,17 +155,17 @@ export default function Reseau() {
       {/* Recherche et filtres — onglet « Chercher » seulement */}
       {reseauView === 'annuaire' && (
         <>
-          <div className="mt-4 flex items-center gap-2.5 rounded-full border border-line bg-surface px-4 py-[11px]">
-            <Icon name="search" className="h-[17px] w-[17px] shrink-0 text-fg-faint" />
+          <div className="mt-4 flex items-center gap-2.5 rounded-full border border-line bg-surface pl-4 pr-1">
+            <Icon name="search" className="h-4.5 w-4.5 shrink-0 text-fg-faint" />
             <input
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Un nom, un métier, ce qu’il cherche…"
               aria-label="Chercher une personne"
-              className="min-w-0 flex-1 border-0 bg-transparent p-0 text-[.9062rem] outline-none"
+              className="min-h-cible min-w-0 flex-1 border-0 bg-transparent p-0 text-t4 outline-none"
             />
             {query && (
-              <button onClick={() => setQuery('')} className="shrink-0 text-fg-faint tap" aria-label="Effacer la recherche">
+              <button onClick={() => setQuery('')} className="grid h-cible w-cible shrink-0 place-items-center text-fg-faint tap" aria-label="Effacer la recherche">
                 <Icon name="x" className="h-4 w-4" />
               </button>
             )}
@@ -193,7 +187,7 @@ export default function Reseau() {
 
       {/* D'où viennent les propositions — on l'explique, on ne le devine pas. */}
       {reseauView === 'suggestions' && !lectureSeule && cartes.length > 0 && (
-        <p className="mt-4 text-[.8438rem] leading-[1.45] text-fg-faint">
+        <p className="mt-4 text-t2 leading-snug text-fg-faint">
           Trois propositions chaque lundi, tirées du peloton de l’{EDITION.label} et de ce que
           tu cherches. Chacune dit pourquoi.
         </p>
@@ -214,15 +208,15 @@ export default function Reseau() {
         ))}
 
         {cartes.length === 0 && reseauView === 'suggestions' && lectureSeule && (
-          <div className="rounded-xl border border-line bg-surface p-[18px]">
-            <h2 className="text-[.9688rem] font-semibold">Les propositions sont en pause</h2>
-            <p className="mt-1.5 text-[.875rem] leading-[1.5] text-fg-muted">
+          <div className="rounded-xl border border-line bg-surface p-5">
+            <h2 className="text-t4 font-semibold">Les propositions sont en pause</h2>
+            <p className="mt-1.5 text-t3 leading-normal text-fg-muted">
               Chaque lundi, on te propose des personnes dont l’intention répond à la tienne. Ça reprend
               dès que ton abonnement est à jour.
             </p>
             <button
               onClick={openPlans}
-              className="mt-4 rounded-full bg-brand-500 px-5 py-[11px] text-[.875rem] font-semibold text-craie tap"
+              className="btn btn-sm btn-impact mt-4"
             >
               Reprendre mon abonnement
             </button>
@@ -230,7 +224,7 @@ export default function Reseau() {
         )}
 
         {cartes.length === 0 && !(reseauView === 'suggestions' && lectureSeule) && (
-          <p className="my-6 text-center text-[.875rem] text-fg-faint">
+          <p className="my-6 text-center text-t3 text-fg-faint">
             Personne ne correspond. Essaie un autre mot, ou enlève le filtre.
           </p>
         )}
@@ -238,17 +232,17 @@ export default function Reseau() {
         {reseauView === 'suggestions' && !lectureSeule && !sansLimite && cachees > 0 && (
           <button onClick={openPlans} className="lien-bloc tap">
             <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-canvas text-fg">
-              <Icon name="lock" className="h-[18px] w-[18px]" />
+              <Icon name="lock" className="h-4.5 w-4.5" />
             </span>
             <span className="min-w-0 flex-1">
-              <span className="block text-[.9688rem] font-semibold">
+              <span className="block text-t4 font-semibold">
                 {cachees} autre{cachees > 1 ? 's' : ''} proposition{cachees > 1 ? 's' : ''} cette semaine
               </span>
-              <span className="mt-0.5 block text-[.8438rem] leading-snug text-fg-muted">
+              <span className="mt-0.5 block text-t2 leading-snug text-fg-muted">
                 Tu en as {matchLimit} par semaine. En Premium, il n’y a pas de limite.
               </span>
             </span>
-            <Icon name="chevronRight" className="h-[18px] w-[18px] shrink-0 text-fg-faint" />
+            <Icon name="chevronRight" className="h-4.5 w-4.5 shrink-0 text-fg-faint" />
           </button>
         )}
       </div>

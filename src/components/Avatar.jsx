@@ -8,7 +8,7 @@ export function Avatar({ name, size = 'md', ring = false, onClick }) {
       onClick={onClick}
       aria-label={onClick ? `Voir ${name}` : undefined}
       className={`${AVATAR_SIZES[size]} ${tintFor(name)} ${ring ? 'ring-2 ring-canvas' : ''} ${
-        onClick ? 'tap' : ''
+        onClick ? 'zone-large tap' : ''
       } relative grid shrink-0 select-none place-items-center rounded-full font-semibold uppercase`}
     >
       {initials(name)}
@@ -28,7 +28,7 @@ export function AvatarStack({ names, total, onMore }) {
       {extra > 0 && (
         <button
           onClick={onMore}
-          className="-ml-2 grid h-[34px] min-w-[34px] place-items-center rounded-full bg-craie-2 px-1.5 text-[.75rem] font-semibold text-fg-muted ring-2 ring-canvas"
+          className="zone-large relative -ml-2 grid h-9 min-w-9 place-items-center rounded-full bg-craie-2 px-1.5 text-t1 font-semibold text-fg-muted ring-2 ring-canvas"
         >
           +{extra}
         </button>

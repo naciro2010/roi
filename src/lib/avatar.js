@@ -13,12 +13,12 @@ export const AVATAR_TINTS = [
 ]
 
 export const AVATAR_SIZES = {
-  xs: 'w-8 h-8 text-[.6875rem]',
-  sm: 'w-[34px] h-[34px] text-[.75rem]',
-  md: 'w-10 h-10 text-[.8125rem]',
-  lg: 'w-[46px] h-[46px] text-[.9375rem]',
-  xl: 'w-[60px] h-[60px] text-[1.1875rem]',
-  '2xl': 'w-[66px] h-[66px] text-[1.375rem]',
+  xs: 'w-8 h-8 text-t1',
+  sm: 'w-9 h-9 text-t1',
+  md: 'w-10 h-10 text-t2',
+  lg: 'w-12 h-12 text-t4',
+  xl: 'w-16 h-16 text-t5',
+  '2xl': 'w-16 h-16 text-t6',
 }
 
 export function initials(name) {

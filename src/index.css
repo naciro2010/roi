@@ -240,7 +240,7 @@ body {
     display: block;
     font-family: 'Archivo VF', Archivo, system-ui, sans-serif;
     font-weight: 600;
-    font-size: .75rem;
+    font-size: theme('fontSize.t1');
     letter-spacing: 0.16em;
     text-transform: uppercase;
     line-height: 1.4;
@@ -260,7 +260,7 @@ body {
 
   /* La ligne d'explication sous un titre : ce que c'est, en français. */
   .aide {
-    font-size: .875rem;
+    font-size: theme('fontSize.t3');
     line-height: 1.5;
     color: var(--muted);
   }
@@ -285,13 +285,14 @@ body {
     gap: 8px;
     font-family: inherit;
     font-weight: 600;
-    font-size: .7812rem;
+    font-size: theme('fontSize.t2');
     line-height: 1.2;
     letter-spacing: 0.14em;
     text-transform: uppercase;
     text-decoration: none;
     cursor: pointer;
-    padding: 14px 22px;
+    min-height: theme('spacing.bouton');
+    padding: theme('spacing.2') theme('spacing.6');
     border-radius: 999px;
     border: 2px solid transparent;
     transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
@@ -323,6 +324,7 @@ body {
   }
   /* Un bouton « fait » : gris chaud, non cliquable. */
   .btn-fait,
+  .btn-fait[disabled],
   .btn-encre[disabled] {
     background: var(--craie-2);
     border-color: var(--craie-2);
@@ -347,22 +349,11 @@ body {
     color: var(--craie);
   }
   .btn-sm {
-    padding: 10px 16px;
-    font-size: .7188rem;
+    min-height: theme('spacing.cible');
+    padding: theme('spacing.2') theme('spacing.4');
+    font-size: theme('fontSize.t1');
   }
 
-  /* Tout ce qui est pilule et cliquable parle comme un bouton du site :
-     capitales espacées. Les écrans composent leurs boutons en classes
-     utilitaires ; cette règle les accorde sans les réécrire un à un. */
-  button.rounded-full.font-semibold,
-  a.rounded-full.font-semibold,
-  button.rounded-full.font-medium,
-  span.rounded-full.font-medium {
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
-    font-size: .75rem;
-    font-weight: 600;
-  }
 
   /* ---- Couleurs contextuelles : elles basculent avec le fond. ---- */
   .t-texte { color: var(--texte); }
@@ -378,11 +369,11 @@ body {
     display: grid;
     grid-template-columns: minmax(88px, 0.42fr) 1fr;
     gap: 6px 14px;
-    padding: 12px 0;
+    padding: theme('spacing.3') 0;
     border-bottom: 1px solid var(--separateur);
   }
   .fiche dt {
-    font-size: .7188rem;
+    font-size: theme('fontSize.t1');
     font-weight: 600;
     letter-spacing: 0.14em;
     text-transform: uppercase;
@@ -390,7 +381,7 @@ body {
     padding-top: 0.1em;
   }
   .fiche dd {
-    font-size: .875rem;
+    font-size: theme('fontSize.t3');
     font-weight: 400;
     line-height: 1.45;
     color: var(--texte);
@@ -398,7 +389,7 @@ body {
   }
   .fiche dd small {
     display: block;
-    font-size: .8125rem;
+    font-size: theme('fontSize.t2');
     color: var(--muted);
     margin-top: 2px;
   }
@@ -409,19 +400,69 @@ body {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    padding: 6px 12px;
+    padding: theme('spacing[1.5]') theme('spacing.3');
     border-radius: 999px;
     border: 1px solid var(--ligne);
     background: var(--craie);
     font-family: inherit;
     font-weight: 600;
-    font-size: .6875rem;
+    font-size: theme('fontSize.t1');
     letter-spacing: 0.1em;
     text-transform: uppercase;
     line-height: 1.2;
     color: var(--texte);
     white-space: nowrap;
     max-width: 100%;
+  }
+  /* ---- Puce : un choix ou un filtre, en bas de casse. Cliquable (un
+     bouton), elle tient la cible de 44 px. ---- */
+  .puce {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: theme('spacing[1.5]');
+    padding: theme('spacing[1.5]') theme('spacing[3.5]');
+    border-radius: 999px;
+    border: 1px solid var(--ligne);
+    background: var(--craie);
+    font-size: theme('fontSize.t2');
+    font-weight: 500;
+    line-height: 1.3;
+    color: var(--texte);
+  }
+  button.puce {
+    min-height: theme('spacing.cible');
+    cursor: pointer;
+  }
+  .puce.on {
+    background: var(--encre);
+    border-color: var(--encre);
+    color: var(--craie);
+  }
+  /* ---- Bulle de message : la seule forme arrondie hors pilules. ---- */
+  .bulle {
+    border-radius: 18px 18px 18px 6px;
+  }
+  .bulle-moi {
+    border-radius: 18px 18px 6px 18px;
+  }
+  /* Un avatar cliquable garde son dessin (40 px ou moins) ; sa zone de
+     toucher, elle, déborde jusqu'à 44 px. */
+  .zone-large::after {
+    content: '';
+    position: absolute;
+    inset: 50% auto auto 50%;
+    width: max(100%, theme('spacing.cible'));
+    height: max(100%, theme('spacing.cible'));
+    transform: translate(-50%, -50%);
+  }
+  .etendu {
+    font-stretch: 125%;
+  }
+  /* Une étiquette cliquable (le type d'un post) tient la cible de 44 px. */
+  button.tag {
+    min-height: theme('spacing.cible');
+    cursor: pointer;
   }
   .tag b {
     display: none; /* la puce ■ orange n'a plus cours */
@@ -452,7 +493,7 @@ body {
     display: flex;
     align-items: center;
     gap: 14px;
-    padding: 14px 2px;
+    padding: theme('spacing[3.5]') theme('spacing[0.5]');
     border-bottom: 1px solid var(--separateur);
     text-align: left;
     width: 100%;
@@ -462,7 +503,7 @@ body {
   .carte {
     border: 2px solid var(--ligne);
     background: var(--surface);
-    padding: 18px;
+    padding: theme('spacing.5');
   }
   .carte + .carte {
     margin-top: 12px;
@@ -481,7 +522,7 @@ body {
     text-align: left;
     border: 2px solid var(--ligne);
     background: var(--surface);
-    padding: 16px 18px;
+    padding: theme('spacing.4') theme('spacing.5');
   }
 
   /* ---- Pastille d'icône : ronde, neutre par défaut. ---- */
@@ -516,8 +557,8 @@ body {
   .rond {
     display: grid;
     place-items: center;
-    width: 34px;
-    height: 34px;
+    width: theme('spacing.cible');
+    height: theme('spacing.cible');
     flex: none;
     border-radius: 50%;
     background: var(--craie-2);
@@ -571,7 +612,7 @@ body {
   .champ > label,
   .champ > .lbl {
     display: block;
-    font-size: .7188rem;
+    font-size: theme('fontSize.t1');
     font-weight: 600;
     letter-spacing: 0.14em;
     text-transform: uppercase;
@@ -590,7 +631,7 @@ body {
     background: var(--surface);
     border: 2px solid var(--ligne);
     border-radius: 0;
-    padding: 11px 14px;
+    padding: theme('spacing.3') theme('spacing[3.5]');
     width: 100%;
     min-width: 0;
     -webkit-appearance: none;
@@ -623,13 +664,13 @@ body {
     border-color: var(--texte);
   }
   .champ-err {
-    font-size: .8125rem;
+    font-size: theme('fontSize.t2');
     color: var(--impact);
   }
   .form-msg {
-    font-size: .8438rem;
+    font-size: theme('fontSize.t2');
     line-height: 1.5;
-    padding: 11px 14px;
+    padding: theme('spacing.3') theme('spacing[3.5]');
     background: var(--surface);
     border: 2px solid var(--ligne);
     color: var(--texte);
@@ -641,22 +682,22 @@ body {
   /* ---- Les étapes du dossier (demande → justificatif → validé → payé) ---- */
   .etape-suivi {
     position: relative;
-    padding: 14px;
+    padding: theme('spacing[3.5]');
     display: flex;
     flex-direction: column;
     gap: 4px;
   }
   .etape-suivi .e-n {
-    font-size: .8125rem;
+    font-size: theme('fontSize.t2');
     font-weight: 600;
     color: var(--beton);
   }
   .etape-suivi h4 {
-    font-size: .9375rem;
+    font-size: theme('fontSize.t4');
     font-weight: 600;
   }
   .etape-suivi p {
-    font-size: .8438rem;
+    font-size: theme('fontSize.t2');
     line-height: 1.5;
     color: var(--muted);
   }
@@ -699,9 +740,9 @@ body {
     justify-content: center;
     gap: 6px;
     min-height: 48px;
-    padding: 0 6px;
+    padding: 0 theme('spacing[1.5]');
     font-weight: 600;
-    font-size: 0.75rem;
+    font-size: theme('fontSize.t1');
     letter-spacing: 0.12em;
     text-transform: uppercase;
     color: var(--texte);

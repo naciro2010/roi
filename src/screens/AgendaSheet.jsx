@@ -8,8 +8,8 @@ import { MEMBERS } from '../data/network'
 import { formatEventDate } from '../lib/dates'
 import { useSheetDrag } from '../lib/useSheetDrag'
 
-const CHAMP = 'input-ligne text-sm'
-const ETIQUETTE = 'mb-1.5 block font-mono text-[.5938rem] font-bold uppercase tracking-mono text-fg-muted'
+const CHAMP = 'input-ligne'
+const ETIQUETTE = 'mb-1.5 block text-t1 font-bold uppercase tracking-mono text-fg-muted'
 
 /* Lieu par défaut selon le « où » choisi. */
 const LIEU_PAR_TYPE = {
@@ -59,7 +59,7 @@ function ProposeForm({ onSubmit, onCancel }) {
               type="button"
               onClick={() => setType(key)}
               aria-pressed={type === key}
-              className={`flex items-center gap-2 border px-3 py-2 text-left text-[.8125rem] font-semibold tap ${
+              className={`flex min-h-cible items-center gap-2 border px-3 py-2 text-left text-t2 font-semibold tap ${
                 type === key ? 'border-fg bg-fg text-canvas' : 'border-line text-fg-soft'
               }`}
             >
@@ -71,7 +71,7 @@ function ProposeForm({ onSubmit, onCancel }) {
 
       <div>
         <span className={ETIQUETTE}>Quand</span>
-        <div className="grid grid-cols-[1fr_auto] gap-1.5">
+        <div className="grid grid-cols-fin gap-1.5">
           <input type="date" value={date} onChange={(e) => setDate(e.target.value)} className={CHAMP} aria-label="Le jour" />
           <input type="time" value={time} onChange={(e) => setTime(e.target.value)} className={`${CHAMP} w-28`} aria-label="L'heure" />
         </div>
@@ -119,7 +119,7 @@ export default function AgendaSheet({ onClose }) {
       <div className="absolute inset-0 animate-fadeIn bg-voile" onClick={onClose} />
       <div
         style={drag.style}
-        className="animate-sheetIn absolute inset-x-0 bottom-0 mx-auto flex max-h-[88dvh] w-full max-w-[560px] flex-col overflow-hidden rounded-t-3xl bg-canvas"
+        className="animate-sheetIn absolute inset-x-0 bottom-0 mx-auto flex max-h-feuille w-full max-w-feuille flex-col overflow-hidden rounded-t-3xl bg-canvas"
       >
         {/* En-tête */}
         <div className="relative shrink-0 overflow-hidden border-b border-line-soft px-5 pb-5 pt-3">
@@ -133,18 +133,18 @@ export default function AgendaSheet({ onClose }) {
           </button>
           <div className="relative pr-10">
             <span className="titre-section">Tes rendez-vous</span>
-            <h2 className="mt-2 text-[1.375rem] leading-tight">Ce qui est prévu</h2>
-            <p className="mt-2 max-w-[38ch] text-[.875rem] leading-relaxed text-fg-muted">
+            <h2 className="mt-2 text-t6 leading-tight">Ce qui est prévu</h2>
+            <p className="mt-2 max-w-mesure text-t3 leading-relaxed text-fg-muted">
               Une rencontre avec quelqu’un : en courant, autour d’un café, en visio, ou à l’Arena le jour de la course. Elle est confirmée dès que l’autre personne valide aussi.
             </p>
-            <p className="mt-3 text-[.8125rem] text-fg-faint">
+            <p className="mt-3 text-t2 text-fg-faint">
               {meetings.length} à venir, dont {confirmedCount} confirmée{confirmedCount > 1 ? 's' : ''}.
             </p>
           </div>
         </div>
 
         {/* Liste */}
-        <div className="flex-1 space-y-3 overflow-y-auto no-scrollbar px-4 py-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
+        <div className="flex-1 space-y-3 overflow-y-auto no-scrollbar px-4 py-4 pb-sur-b">
           {proposing ? (
             <ProposeForm onSubmit={submitProposal} onCancel={() => setProposing(false)} />
           ) : (
@@ -161,15 +161,15 @@ export default function AgendaSheet({ onClose }) {
               <span className="grid h-9 w-9 shrink-0 place-items-center bg-surface-2 text-fg">
                 <Icon name="lock" className="h-4 w-4" />
               </span>
-              <span className="min-w-0 flex-1 text-[.8438rem] leading-snug text-fg-soft">
+              <span className="min-w-0 flex-1 text-t2 leading-snug text-fg-soft">
                 Avec le palier Premium, tu peux réserver six rencontres à l’avance.
               </span>
-              <span className="shrink-0 font-mono text-[.625rem] font-bold uppercase tracking-mono text-brand-500">Premium →</span>
+              <span className="shrink-0 text-t1 font-bold uppercase tracking-mono text-brand-500">Premium →</span>
             </button>
           )}
 
           {sorted.length === 0 && (
-            <p className="border border-dashed border-line-strong px-4 py-10 text-center text-[.8438rem] leading-relaxed text-fg-muted">
+            <p className="border border-dashed border-line-strong px-4 py-10 text-center text-t2 leading-relaxed text-fg-muted">
               Rien de prévu pour l’instant.<br />Propose une rencontre : ça prend une minute.
             </p>
           )}
@@ -183,35 +183,35 @@ export default function AgendaSheet({ onClose }) {
               <article key={m.id} className="border border-line bg-surface p-4">
                 <div className="flex items-center gap-3">
                   <Avatar name={m.with} size="md" onClick={() => openMember(m.with)} />
-                  <button onClick={() => openMember(m.with)} className="min-w-0 flex-1 text-left">
+                  <button onClick={() => openMember(m.with)} className="min-h-cible min-w-0 flex-1 text-left">
                     <div className="flex items-center gap-1.5">
                       <span className="truncate font-semibold text-fg">{meta.label} avec {prenom}</span>
                     </div>
-                    <div className="truncate text-[.75rem] text-fg-muted">{m.with}</div>
+                    <div className="truncate text-t1 text-fg-muted">{m.with}</div>
                   </button>
                   <span className="ico">
                     <Icon name={meta.icon} className="h-4 w-4" />
                   </span>
                 </div>
 
-                <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-[.7812rem]">
+                <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-t2">
                   <span className="inline-flex items-center gap-1.5 font-semibold text-fg-soft">
                     <Icon name="calendar" className="h-4 w-4 text-brand-500" /> {d.full} · {m.time}
                   </span>
-                  <span className="bg-surface-2 px-2 py-0.5 text-[.6875rem] font-semibold text-brand-500">{d.relative}</span>
+                  <span className="bg-surface-2 px-2 py-0.5 text-t1 font-semibold text-brand-500">{d.relative}</span>
                   <span
-                    className={`px-2 py-0.5 text-[.6875rem] font-semibold ${
+                    className={`px-2 py-0.5 text-t1 font-semibold ${
                       confirmed ? 'tag on' : 'tag'
                     }`}
                   >
                     {confirmed ? 'Confirmée' : 'À confirmer'}
                   </span>
                 </div>
-                <div className="mt-1 flex items-center gap-1.5 text-[.7812rem] text-fg-muted">
+                <div className="mt-1 flex items-center gap-1.5 text-t2 text-fg-muted">
                   <Icon name="mapPin" className="h-4 w-4 shrink-0 text-fg-faint" /> {m.place}
                 </div>
                 {m.note && (
-                  <p className="mt-2 text-[.8125rem] leading-snug text-fg-soft">
+                  <p className="mt-2 text-t2 leading-snug text-fg-soft">
                     <span className="font-semibold text-fg">Le sujet</span> · {m.note}
                   </p>
                 )}
@@ -239,7 +239,7 @@ export default function AgendaSheet({ onClose }) {
                   )}
                   <button
                     onClick={() => showToast('Dans ton calendrier')}
-                    className="ml-auto grid h-10 w-10 shrink-0 place-items-center border border-line-strong text-fg-soft tap"
+                    className="ml-auto grid h-cible w-cible shrink-0 place-items-center border border-line-strong text-fg-soft tap"
                     aria-label="Ajouter à ton calendrier"
                   >
                     <Icon name="calendar" className="h-5 w-5" />
@@ -249,7 +249,7 @@ export default function AgendaSheet({ onClose }) {
             )
           })}
 
-          <p className="pt-1 text-center text-[.6875rem] text-fg-faint">
+          <p className="pt-1 text-center text-t1 text-fg-faint">
             Tes sorties et ton binôme créent tes rencontres, sans rien saisir.
           </p>
         </div>

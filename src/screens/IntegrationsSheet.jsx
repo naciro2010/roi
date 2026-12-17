@@ -24,17 +24,17 @@ export default function IntegrationsSheet({ onClose }) {
 
   return (
     <Sheet title="Strava et ta montre" onClose={onClose}>
-      <p className="text-[.9375rem] leading-[1.6]">
+      <p className="text-t4 leading-relaxed">
         Relie Strava : tes courses arrivent seules, et les séances de ton plan se cochent d’elles-mêmes. R.O.I ne lit que tes courses. Rien n’est publié à ta place.
       </p>
 
       {/* ---- Strava ---- */}
-      <div className="mt-5 border-2 border-line bg-surface p-[18px]">
+      <div className="mt-5 border-2 border-line bg-surface p-5">
         <div className="flex items-center gap-3.5">
           <ServiceLogo service={STRAVA} />
           <div className="min-w-0 flex-1">
-            <p className="text-[.9375rem] font-semibold">Strava</p>
-            <p className="mt-0.5 text-[.8438rem] text-fg-muted">
+            <p className="text-t4 font-semibold">Strava</p>
+            <p className="mt-0.5 text-t2 text-fg-muted">
               {strava.connecte ? 'Relié' : stravaDispo ? 'Pas encore relié' : 'Bientôt disponible'}
             </p>
           </div>
@@ -54,7 +54,7 @@ export default function IntegrationsSheet({ onClose }) {
             Se connecter avec Strava
           </button>
         ) : (
-          <p className="aide mt-3 text-[.8438rem]">La connexion à Strava ouvre bientôt. En attendant, coche tes séances à la main.</p>
+          <p className="aide mt-3 text-t2">La connexion à Strava ouvre bientôt. En attendant, coche tes séances à la main.</p>
         )}
       </div>
 
@@ -67,36 +67,36 @@ export default function IntegrationsSheet({ onClose }) {
               {sorties.map((o) => (
                 <li key={o.id} className="flex items-baseline justify-between gap-3 border-b border-line-soft py-3">
                   <span className="min-w-0">
-                    <span className="block text-[.9062rem] font-semibold">{jourEtDate(o.date)}</span>
-                    <span className="mt-0.5 block text-[.8438rem] text-fg-muted">
+                    <span className="block text-t3 font-semibold">{jourEtDate(o.date)}</span>
+                    <span className="mt-0.5 block text-t2 text-fg-muted">
                       {o.avec > 0 ? `Avec ${o.avec} autre${o.avec > 1 ? 's' : ''}` : 'En solo'}
                     </span>
                   </span>
-                  <span className="shrink-0 text-right text-[.875rem] tabular-nums">
+                  <span className="shrink-0 text-right text-t3 tabular-nums">
                     {kmTexte(o.km)} km · {allure(o.sec / o.km)} /km
                   </span>
                 </li>
               ))}
             </ul>
           ) : (
-            <p className="aide text-[.875rem]">Aucune course ces dernières semaines. La prochaine arrivera seule.</p>
+            <p className="aide text-t3">Aucune course ces dernières semaines. La prochaine arrivera seule.</p>
           )}
           {!planEntrainement && (
-            <button onClick={() => { onClose(); openEntrainement() }} className="mt-3 min-h-[44px] text-left text-[.8438rem] font-semibold text-brand-500 tap">
+            <button onClick={() => { onClose(); openEntrainement() }} className="mt-3 min-h-cible text-left text-t2 font-semibold text-brand-500 tap">
               Lancer mon plan d’entraînement
             </button>
           )}
-          <p className="mt-4 text-[.75rem] text-fg-faint">Fourni par Strava</p>
+          <p className="mt-4 text-t1 text-fg-faint">Fourni par Strava</p>
         </>
       )}
 
       {/* ---- La montre ---- */}
       <h3 className="titre-section mb-1 mt-6">Ta montre</h3>
-      <p className="text-[.9062rem] leading-[1.6]">
+      <p className="text-t3 leading-relaxed">
         Rien à relier ici. {MONTRES.slice(0, -1).join(', ')} et {MONTRES[MONTRES.length - 1]} envoient déjà leurs sorties à Strava : active l’envoi vers Strava dans l’app de ta montre, et elles arrivent jusqu’ici.
       </p>
 
-      <p className="aide mt-6 text-[.8438rem]">
+      <p className="aide mt-6 text-t2">
         Tu déconnectes quand tu veux : R.O.I retire alors son accès chez Strava et oublie tes sorties.
       </p>
     </Sheet>

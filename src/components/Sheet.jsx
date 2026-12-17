@@ -14,21 +14,21 @@ export default function Sheet({ title, onClose, children, footer, pad = true, ma
       <div className="absolute inset-0 animate-fadeIn bg-voile" onClick={onClose} />
       <div
         style={{ maxWidth, ...drag.style }}
-        className="animate-sheetUp relative flex max-h-[88dvh] w-full flex-col overflow-hidden rounded-t-3xl bg-canvas"
+        className="animate-sheetUp relative flex max-h-feuille w-full flex-col overflow-hidden rounded-t-3xl bg-canvas"
       >
         <div
           {...drag.handleProps}
-          className="flex shrink-0 items-center justify-between gap-3 bg-canvas px-5 pb-3 pt-[18px]"
+          className="flex shrink-0 items-center justify-between gap-3 bg-canvas px-5 pb-3 pt-5"
         >
-          <h2 className="text-[1.25rem] font-medium tracking-[-.01em]">{title}</h2>
+          <h2 className="text-t5 font-medium tracking-titre">{title}</h2>
           <button onClick={onClose} className="rond tap" aria-label="Fermer">
-            <Icon name="x" className="h-[17px] w-[17px]" />
+            <Icon name="x" className="h-4.5 w-4.5" />
           </button>
         </div>
 
         <div className={`no-scrollbar flex-1 overflow-y-auto ${pad ? 'px-5 pb-7' : 'pb-7'}`}>{children}</div>
 
-        {footer && <div className="shrink-0 border-t border-line-soft bg-canvas px-5 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">{footer}</div>}
+        {footer && <div className="shrink-0 border-t border-line-soft bg-canvas px-5 py-3 pb-sur-b">{footer}</div>}
       </div>
     </div>
   )
@@ -36,5 +36,5 @@ export default function Sheet({ title, onClose, children, footer, pad = true, ma
 
 /* Le bloc encre d'une sheet : le seul aplat plein de l'écran. */
 export function SheetBloc({ className = '', children }) {
-  return <div className={`surface-hero rounded-2xl p-[22px] ${className}`}>{children}</div>
+  return <div className={`surface-hero rounded-2xl p-6 ${className}`}>{children}</div>
 }

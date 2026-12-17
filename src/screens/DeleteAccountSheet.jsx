@@ -19,16 +19,16 @@ export default function DeleteAccountSheet({ onClose }) {
 
   return (
     <Sheet title="Supprimer mon compte" onClose={onClose}>
-      <p className="text-[.9062rem] leading-[1.65] text-fg-soft">
+      <p className="text-t3 leading-relaxed text-fg-soft">
         Ton dossier est supprimé de runoninvestment.com tout de suite : ton profil, ta préinscription et tes
         invitations. Tes conversations et ton suivi sont effacés de cet appareil. C’est définitif.
       </p>
-      <p className="mt-3 text-[.9062rem] leading-[1.65] text-fg-soft">
+      <p className="mt-3 text-t3 leading-relaxed text-fg-soft">
         Ton abonnement n’est pas résilié par cette action : il se gère dans les réglages de ton compte
         App Store ou Google Play. Si tu as déjà réglé un dossard, écris-nous avant de supprimer ton
         compte : il est attaché à ton dossier.
       </p>
-      <label className="mt-5 block text-[.8438rem] font-semibold" htmlFor="confirm">
+      <label className="mt-5 block text-t2 font-semibold" htmlFor="confirm">
         Écris SUPPRIMER pour confirmer
       </label>
       <input
@@ -37,13 +37,13 @@ export default function DeleteAccountSheet({ onClose }) {
         onChange={(e) => setMot(e.target.value)}
         autoCapitalize="characters"
         autoComplete="off"
-        className="champ mt-2 w-full"
+        className="input-ligne mt-2 w-full"
       />
-      {etat.erreur && <p role="alert" className="mt-3 text-[.8438rem] text-brand-500">{etat.erreur}</p>}
+      {etat.erreur && <p role="alert" className="mt-3 text-t2 text-brand-500">{etat.erreur}</p>}
       <button
         onClick={confirmer}
         disabled={!ok || etat.cours}
-        className="mt-5 w-full rounded-full bg-brand-500 px-5 py-3 text-[.875rem] font-semibold text-craie tap disabled:opacity-40"
+        className="btn btn-impact mt-5 w-full"
       >
         {etat.cours ? 'Suppression…' : 'Supprimer définitivement mon compte'}
       </button>

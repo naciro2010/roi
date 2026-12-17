@@ -17,36 +17,16 @@ export function Card({ as: Tag = 'div', className = '', children, ...props }) {
   )
 }
 
-/* Le bouton : une pilule, trois variantes.
-   `accent` = orange · `encre` = neutre plein · `bordure` = secondaire.
-   `fait` est l'état « c'est envoyé » : gris chaud, non cliquable. */
-const BTN_VARIANTES = {
-  accent: 'bg-brand-500 text-craie border-transparent',
-  encre: 'bg-encre text-craie border-transparent',
-  bordure: 'bg-transparent text-fg border-line-strong',
-  fait: 'bg-craie-2 text-fg-muted border-transparent',
-}
-export function Btn({ variante = 'accent', full = false, className = '', children, ...props }) {
-  return (
-    <button
-      className={`inline-flex items-center justify-center gap-2 rounded-full border-2 px-5 py-[12px] text-[.875rem] font-semibold tap ${
-        BTN_VARIANTES[variante] || BTN_VARIANTES.accent
-      } ${full ? 'w-full' : ''} ${className}`}
-      {...props}
-    >
-      {children}
-    </button>
-  )
-}
+/* Les boutons sont des classes (index.css) : `btn` + une couleur (`btn-impact`,
+   `btn-encre`, `btn-ghost`, `btn-fait`), et `btn-sm` pour la petite taille.
+   Deux hauteurs seulement : 52 px, et 44 px. */
 
 /* La puce : une pilule d'information ou de filtre. */
 export function Chip({ on = false, className = '', children, ...props }) {
   const Tag = props.onClick ? 'button' : 'span'
   return (
     <Tag
-      className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3.5 py-[7px] text-[.8125rem] font-medium ${
-        on ? 'border-encre bg-encre text-craie' : 'border-line-strong bg-transparent text-fg'
-      } ${className}`}
+      className={`puce ${on ? 'on' : ''} ${props.onClick ? 'tap' : ''} ${className}`}
       {...props}
     >
       {children}
@@ -69,7 +49,7 @@ export function Badge({ dot = false, on = false, className = '', children }) {
 export function ProgressBar({ value, total, className = 'bg-craie-2', barClassName = 'bg-brand-500' }) {
   const pct = Math.min(100, Math.round((value / total) * 100))
   return (
-    <div className={`h-[3px] w-full overflow-hidden rounded-full ${className}`}>
+    <div className={`h-1 w-full overflow-hidden rounded-full ${className}`}>
       <div className={`h-full rounded-full ${barClassName} transition-all duration-500`} style={{ width: `${pct}%` }} />
     </div>
   )
@@ -77,12 +57,12 @@ export function ProgressBar({ value, total, className = 'bg-craie-2', barClassNa
 
 /* Le logotype ROI, le même que sur le site : R et I en Archivo 900 étendu,
    O en piste d'athlétisme à trois couloirs. Il prend la couleur du texte
-   (`light` : craie, sur un fond encre ou terracotta). `size` est sa hauteur. */
-export function Logo({ light = false, size = 20 }) {
+   (`light` : craie, sur un fond encre ou terracotta). Sa hauteur est celle de
+   `.logo-roi` ; `grand` le monte d'un cran. */
+export function Logo({ light = false, grand = false }) {
   return (
     <svg
-      className={`logo-roi ${light ? 'text-craie' : 'text-encre'}`}
-      style={{ height: size }}
+      className={`logo-roi ${grand ? 'h-6' : ''} ${light ? 'text-craie' : 'text-encre'}`}
       viewBox="0 0 2243 688"
       role="img"
       aria-label="ROI"
@@ -102,7 +82,7 @@ export function Logo({ light = false, size = 20 }) {
 export function PlanBadge({ plan, className = '' }) {
   if (!plan || plan === 'membre') return null
   return (
-    <span className={`inline-flex items-center rounded-full bg-brand-500 px-2 py-[3px] text-[.6875rem] font-semibold text-craie ${className}`}>
+    <span className={`tag impact ${className}`}>
       {plan === 'cercle' ? 'Cercle' : 'Premium'}
     </span>
   )
@@ -116,12 +96,12 @@ export function SectionTitle({ children, action, onAction, help }) {
       <div className="flex items-end justify-between gap-3">
         <h2 className="titre-section">{children}</h2>
         {action && (
-          <button onClick={onAction} className="-my-3 -mr-2 flex min-h-[44px] shrink-0 items-center px-2 text-[.8125rem] font-semibold text-brand-500 tap">
+          <button onClick={onAction} className="-my-3 -mr-2 flex min-h-cible shrink-0 items-center px-2 text-t2 font-semibold text-brand-500 tap">
             {action}
           </button>
         )}
       </div>
-      {help && <p className="aide mt-1.5 text-[.8438rem]">{help}</p>}
+      {help && <p className="aide mt-1.5 text-t2">{help}</p>}
     </div>
   )
 }
@@ -140,36 +120,36 @@ export function Action({ icon, label, detail, onClick, plein = false, marque, cl
             accent ? 'bg-brand-500 text-craie' : 'bg-craie-2 text-fg'
           }`}
         >
-          <Icon name={icon} className="h-[18px] w-[18px]" />
+          <Icon name={icon} className="h-4.5 w-4.5" />
         </span>
       )}
       <span className="min-w-0 flex-1">
-        <span className="block text-[.9688rem] font-semibold leading-snug text-fg">{label}</span>
-        {detail && <span className="mt-0.5 block text-[.8438rem] leading-snug text-fg-muted">{detail}</span>}
+        <span className="block text-t4 font-semibold leading-snug text-fg">{label}</span>
+        {detail && <span className="mt-0.5 block text-t2 leading-snug text-fg-muted">{detail}</span>}
       </span>
-      <Icon name="chevronRight" className="h-[18px] w-[18px] shrink-0 text-fg-faint" />
+      <Icon name="chevronRight" className="h-4.5 w-4.5 shrink-0 text-fg-faint" />
     </button>
   )
 }
 
 /* Un chiffre et ce qu'il veut dire. Le label est une phrase, pas une
    abréviation : « personnes rencontrées », pas « RDV ». */
-export function Chiffre({ value, label, suffix, size = 30 }) {
+export function Chiffre({ value, label, suffix, grand = false }) {
   return (
     <div>
-      <div className="font-medium leading-none tabular-nums" style={{ fontSize: `${size / 16}rem`, letterSpacing: '-.01em' }}>
-        {value}{suffix && <small className="ml-1 align-top text-[.8125rem] font-normal text-fg-faint">{suffix}</small>}
+      <div className={`font-medium leading-none tracking-titre tabular-nums ${grand ? 'text-t8' : 'text-t7'}`}>
+        {value}{suffix && <small className="ml-1 align-top text-t2 font-normal text-fg-faint">{suffix}</small>}
       </div>
-      <div className="mt-2 text-[.7812rem] leading-[1.3] text-fg-muted">{label}</div>
+      <div className="mt-2 text-t2 leading-snug text-fg-muted">{label}</div>
     </div>
   )
 }
 
 /* Une tuile de stat : le chiffre, ce qu'il veut dire, dans une carte. */
-export function Tuile({ value, label, size = 30 }) {
+export function Tuile({ value, label, grand = false }) {
   return (
     <div className="rounded-lg border border-line bg-surface px-3.5 py-4">
-      <Chiffre value={value} label={label} size={size} />
+      <Chiffre value={value} label={label} grand={grand} />
     </div>
   )
 }

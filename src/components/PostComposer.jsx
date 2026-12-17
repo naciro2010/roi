@@ -26,9 +26,9 @@ export default function PostComposer({ open, onClose, onPublish }) {
   return (
     <div className="absolute inset-0 z-40">
       <div className="absolute inset-0 animate-fadeIn bg-voile" onClick={onClose} />
-      <div className="animate-sheetIn absolute inset-x-0 bottom-0 mx-auto flex max-h-[88dvh] w-full max-w-[560px] flex-col overflow-hidden rounded-t-3xl bg-canvas">
+      <div className="animate-sheetIn absolute inset-x-0 bottom-0 mx-auto flex max-h-feuille w-full max-w-feuille flex-col overflow-hidden rounded-t-3xl bg-canvas">
         <div className="flex shrink-0 items-center justify-between border-b border-fg px-5 py-3.5">
-          <button onClick={onClose} className="font-mono text-[.625rem] font-bold uppercase tracking-mono text-fg-muted tap">Annuler</button>
+          <button onClick={onClose} className="inline-flex min-h-cible items-center text-t1 font-bold uppercase tracking-mono text-fg-muted tap">Annuler</button>
           <h2 className="titre-section">Écrire dans le fil</h2>
           <button onClick={publish} disabled={!text.trim()} className="btn btn-impact btn-sm">
             <span>Publier</span>
@@ -39,8 +39,8 @@ export default function PostComposer({ open, onClose, onPublish }) {
           <div className="flex items-center gap-3">
             <Avatar name={CURRENT_USER.name} size="md" />
             <div>
-              <div className="text-sm font-medium text-fg">{CURRENT_USER.name}</div>
-              <div className="text-[.75rem] text-fg-faint">{profile.title}</div>
+              <div className="text-t3 font-medium text-fg">{CURRENT_USER.name}</div>
+              <div className="text-t1 text-fg-faint">{profile.title}</div>
             </div>
           </div>
 
@@ -62,7 +62,7 @@ export default function PostComposer({ open, onClose, onPublish }) {
             onChange={(e) => setText(e.target.value)}
             rows={7}
             placeholder="Une rencontre, une présentation faite, une sortie, un conseil…"
-            className="input-ligne mt-4 w-full resize-none text-[.875rem] leading-relaxed"
+            className="input-ligne mt-4 w-full resize-none text-t3 leading-relaxed"
           />
         </div>
       </div>

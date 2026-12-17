@@ -30,11 +30,11 @@ export default function PostCard({ post, activity, onLike, onAddComment, onOpenA
   return (
     <article className="overflow-hidden rounded-xl border border-line bg-surface">
       {/* En-tête auteur */}
-      <div className="flex items-center gap-3 px-[18px] pt-4">
+      <div className="flex items-center gap-3 px-5 pt-4">
         <Avatar name={post.author} size="md" onClick={onOpenAuthor} />
-        <button onClick={onOpenAuthor} className="min-h-[44px] min-w-0 flex-1 text-left">
-          <div className="truncate text-[.9375rem] font-semibold text-fg">{post.author}</div>
-          <div className="mt-px truncate text-[.8125rem] text-fg-faint">{subtitleFor(post.author)} · {post.time}</div>
+        <button onClick={onOpenAuthor} className="min-h-cible min-w-0 flex-1 text-left">
+          <div className="truncate text-t4 font-semibold text-fg">{post.author}</div>
+          <div className="mt-px truncate text-t2 text-fg-faint">{subtitleFor(post.author)} · {post.time}</div>
         </button>
         {/* Ce qu'on fait rarement (signaler) est rangé ici, loin des réponses. */}
         {post.author !== CURRENT_USER.name && (
@@ -42,26 +42,26 @@ export default function PostCard({ post, activity, onLike, onAddComment, onOpenA
             onClick={() => setMenu((m) => !m)}
             aria-expanded={menu}
             aria-label="Plus d’actions"
-            className="-mr-2.5 grid h-11 w-11 shrink-0 place-items-center text-[1.25rem] leading-none text-fg-faint tap"
+            className="-mr-2.5 grid h-11 w-11 shrink-0 place-items-center text-t5 leading-none text-fg-faint tap"
           >
             <span aria-hidden>⋯</span>
           </button>
         )}
       </div>
       {menu && (
-        <div className="mx-[18px] mt-3 border-t border-line-soft pt-3">
+        <div className="mx-5 mt-3 border-t border-line-soft pt-3">
           <Signaler key="menu" name={post.author} direct onFermer={() => setMenu(false)} />
         </div>
       )}
 
       {/* Texte : un paragraphe dense, pas de puces. */}
-      <p className="mt-3 whitespace-pre-line px-[18px] text-[.9062rem] leading-[1.6] text-fg-soft">{post.text}</p>
+      <p className="mt-3 whitespace-pre-line px-5 text-t3 leading-relaxed text-fg-soft">{post.text}</p>
 
       {/* Stats de sortie, quand le post porte une activité */}
       {activity && (
         <button
           onClick={onOpenActivity}
-          className="mx-[18px] mt-3.5 flex w-[calc(100%-36px)] gap-[22px] border-t border-line-soft pt-3 text-left tap"
+          className="mt-3.5 flex w-full gap-6 border-t border-line-soft px-5 pt-3 text-left tap"
         >
           {[
             { v: nombre(activity.distance), l: 'km' },
@@ -70,8 +70,8 @@ export default function PostCard({ post, activity, onLike, onAddComment, onOpenA
             { v: avec, l: avec > 1 ? 'rencontrés' : 'rencontré' },
           ].map((s) => (
             <span key={s.l} className="min-w-0">
-              <span className="block text-[1.1875rem] font-medium tabular-nums">{s.v}</span>
-              <span className="block text-[.75rem] text-fg-faint">{s.l}</span>
+              <span className="block text-t5 font-medium tabular-nums">{s.v}</span>
+              <span className="block text-t1 text-fg-faint">{s.l}</span>
             </span>
           ))}
         </button>
@@ -82,15 +82,13 @@ export default function PostCard({ post, activity, onLike, onAddComment, onOpenA
         <button
           onClick={onLike}
           aria-pressed={post.liked}
-          className={`flex min-h-[44px] items-center gap-2 rounded-full px-4 text-[.8438rem] font-semibold ${
-            post.liked ? 'bg-brand-500 text-craie' : 'bg-craie-2 text-fg-muted'
-          }`}
+          className={`btn btn-sm ${post.liked ? 'btn-impact' : 'btn-fait'}`}
         >
-          <Icon name="thumbsUp" className="h-[17px] w-[17px]" filled={post.liked} />
+          <Icon name="thumbsUp" className="h-4.5 w-4.5" filled={post.liked} />
           {post.likes}
         </button>
         {post.comments.length > 0 && (
-          <button onClick={() => setShowComments((s) => !s)} className="ml-auto flex min-h-[44px] items-center px-2 text-[.8438rem] font-medium text-fg-muted">
+          <button onClick={() => setShowComments((s) => !s)} className="ml-auto flex min-h-cible items-center px-2 text-t2 font-medium text-fg-muted">
             {post.comments.length} réponse{post.comments.length > 1 ? 's' : ''}
           </button>
         )}
@@ -98,14 +96,14 @@ export default function PostCard({ post, activity, onLike, onAddComment, onOpenA
 
       {/* Réponses */}
       {showComments && (
-        <div className="border-t border-line-soft px-[18px] py-3.5">
+        <div className="border-t border-line-soft px-5 py-3.5">
           <div className="space-y-3">
             {post.comments.map((c, i) => (
               <div key={i} className="flex items-start gap-2.5">
                 <Avatar name={c.author} size="xs" onClick={() => onOpenAuthor?.(c.author)} />
                 <div className="min-w-0 flex-1">
-                  <div className="text-[.8438rem] font-semibold text-fg">{c.author}</div>
-                  <div className="text-[.8438rem] leading-snug text-fg-soft">{c.text}</div>
+                  <div className="text-t2 font-semibold text-fg">{c.author}</div>
+                  <div className="text-t2 leading-snug text-fg-soft">{c.text}</div>
                 </div>
               </div>
             ))}
@@ -117,13 +115,12 @@ export default function PostCard({ post, activity, onLike, onAddComment, onOpenA
               onChange={(e) => setDraft(e.target.value)}
               onKeyDown={(e) => e.key === 'Enter' && submit()}
               placeholder="Répondre…"
-              className="input-ligne flex-1 bg-canvas text-[.8438rem]"
-              style={{ padding: '8px 14px' }}
+              className="input-ligne flex-1 bg-canvas px-3.5 py-2"
             />
             <button
               onClick={submit}
               disabled={!draft.trim()}
-              className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-brand-500 text-craie tap disabled:opacity-40"
+              className="grid h-cible w-cible shrink-0 place-items-center rounded-full bg-brand-500 text-craie tap disabled:opacity-40"
               aria-label="Envoyer"
             >
               <Icon name="send" className="h-4 w-4" />

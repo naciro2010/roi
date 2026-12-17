@@ -21,8 +21,8 @@ function ResultRow({ icon, tone = 'ico', avatar, title, subtitle, onClick }) {
         </span>
       )}
       <div className="min-w-0 flex-1">
-        <div className="truncate text-sm font-semibold text-fg">{title}</div>
-        <div className="mt-0.5 truncate text-[.8125rem] text-fg-muted">{subtitle}</div>
+        <div className="truncate text-t3 font-semibold text-fg">{title}</div>
+        <div className="mt-0.5 truncate text-t2 text-fg-muted">{subtitle}</div>
       </div>
       <Icon name="chevronRight" className="h-4 w-4 shrink-0 text-fg-faint" />
     </button>
@@ -55,8 +55,8 @@ export default function GlobalSearch({ onClose }) {
 
   return (
     <div className="absolute inset-0 z-40 flex flex-col bg-surface-soft">
-      <div className="glass z-10 flex shrink-0 items-center gap-2 border-b border-line px-3 py-3 pt-[max(0.75rem,env(safe-area-inset-top))]">
-        <button onClick={onClose} className="p-1.5 text-fg-muted tap" aria-label="Retour">
+      <div className="glass z-10 flex shrink-0 items-center gap-2 border-b border-line px-3 py-3 pt-sur-h">
+        <button onClick={onClose} className="grid h-cible w-cible place-items-center text-fg-muted tap" aria-label="Retour">
           <Icon name="arrowLeft" className="h-6 w-6" />
         </button>
         <div className="champ flex flex-1 items-center gap-2">
@@ -66,10 +66,10 @@ export default function GlobalSearch({ onClose }) {
             value={q}
             onChange={(e) => setQ(e.target.value)}
             placeholder="Cherche un nom, une entreprise, une sortie…"
-            className="input-ligne text-[.9062rem]"
+            className="input-ligne text-t3"
           />
           {q && (
-            <button onClick={() => setQ('')} className="text-fg-faint tap" aria-label="Effacer">
+            <button onClick={() => setQ('')} className="grid h-cible w-cible place-items-center text-fg-faint tap" aria-label="Effacer">
               <Icon name="x" className="h-4 w-4" />
             </button>
           )}
@@ -82,15 +82,15 @@ export default function GlobalSearch({ onClose }) {
             <span className="grid h-14 w-14 place-items-center bg-surface-2 text-fg-faint">
               <Icon name="search" className="h-6 w-6" />
             </span>
-            <p className="mt-3 text-sm font-semibold text-fg-soft">Cherche dans tout R.O.I</p>
-            <p className="text-xs text-fg-faint">Les dossards, les sorties, les cercles et le fil.</p>
+            <p className="mt-3 text-t3 font-semibold text-fg-soft">Cherche dans tout R.O.I</p>
+            <p className="text-t1 text-fg-faint">Les dossards, les sorties, les cercles et le fil.</p>
           </div>
         )}
 
         {query && total === 0 && (
           <div className="grid place-items-center py-16 text-center">
-            <p className="text-sm font-semibold text-fg-soft">Rien pour « {q} »</p>
-            <p className="text-xs text-fg-faint">Essaie un nom, une entreprise ou l'un des quatre verbes.</p>
+            <p className="text-t3 font-semibold text-fg-soft">Rien pour « {q} »</p>
+            <p className="text-t1 text-fg-faint">Essaie un nom, une entreprise ou l'un des quatre verbes.</p>
           </div>
         )}
 

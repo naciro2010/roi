@@ -18,7 +18,7 @@ function RunPlan({ plan, compact = false }) {
     { icon: 'activity', text: `Allure cible ${plan.pace}` },
   ]
   return (
-    <div className={`flex flex-wrap gap-x-3 gap-y-1.5 ${compact ? 'text-[.75rem]' : 'text-[.7812rem]'}`}>
+    <div className={`flex flex-wrap gap-x-3 gap-y-1.5 ${compact ? 'text-t1' : 'text-t2'}`}>
       {items.map((it) => (
         <span key={it.text} className="inline-flex items-center gap-1.5 font-semibold text-fg-soft">
           <Icon name={it.icon} className="h-4 w-4 text-brand-500" /> {it.text}
@@ -56,7 +56,7 @@ export default function RunMatchSheet({ onClose }) {
       <div className="absolute inset-0 animate-fadeIn bg-voile" onClick={onClose} />
       <div
         style={drag.style}
-        className="animate-sheetIn absolute inset-x-0 bottom-0 mx-auto flex max-h-[88dvh] w-full max-w-[560px] flex-col overflow-hidden rounded-t-3xl bg-canvas"
+        className="animate-sheetIn absolute inset-x-0 bottom-0 mx-auto flex max-h-feuille w-full max-w-feuille flex-col overflow-hidden rounded-t-3xl bg-canvas"
       >
         {/* En-tête */}
         <div className="relative shrink-0 overflow-hidden border-b border-line-soft px-5 pb-5 pt-3">
@@ -70,15 +70,15 @@ export default function RunMatchSheet({ onClose }) {
           </button>
           <div className="relative">
             <span className="titre-section">Courir à deux</span>
-            <h2 className="titre mt-2 text-[1.375rem] leading-tight">Ton binôme de sortie</h2>
-            <p className="mt-2 max-w-[38ch] text-[.875rem] leading-relaxed text-fg-muted">
+            <h2 className="titre mt-2 text-t6 leading-tight">Ton binôme de sortie</h2>
+            <p className="mt-2 max-w-mesure text-t3 leading-relaxed text-fg-muted">
               On te propose quelqu’un qui court à peu près à ton allure, avec un jour, une heure et un lieu.
               Vous courez ensemble : la sortie tient lieu de rendez-vous.
             </p>
           </div>
         </div>
 
-        <div className="flex-1 space-y-4 overflow-y-auto no-scrollbar px-4 py-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
+        <div className="flex-1 space-y-4 overflow-y-auto no-scrollbar px-4 py-4 pb-sur-b">
           {top && (() => {
             const plan = suggestRun(top.name)
             const arche = ARCHETYPES[top.archetype]
@@ -91,7 +91,7 @@ export default function RunMatchSheet({ onClose }) {
                       <span className="truncate font-bold text-fg">{top.name}</span>
                       {arche && <Badge tone={arche.tone} dot={false}>{arche.short}</Badge>}
                     </div>
-                    <div className="truncate text-sm text-fg-muted">{personFor(top.name).title}</div>
+                    <div className="truncate text-t3 text-fg-muted">{personFor(top.name).title}</div>
                   </div>
                 </div>
 
@@ -106,7 +106,7 @@ export default function RunMatchSheet({ onClose }) {
                   <div className="titre-section mb-1.5">Pourquoi vous deux</div>
                   <div className="space-y-2">
                     {top.reasons.map((r) => (
-                      <div key={r.text} className="flex items-center gap-2 text-[.875rem] leading-snug text-fg-soft">
+                      <div key={r.text} className="flex items-center gap-2 text-t3 leading-snug text-fg-soft">
                         <Icon name={r.icon} className="h-3.5 w-3.5 shrink-0 text-brand-500" /> {r.text}
                       </div>
                     ))}
@@ -137,9 +137,9 @@ export default function RunMatchSheet({ onClose }) {
                     <article key={m.name} className="border border-line bg-surface p-3.5">
                       <div className="flex items-center gap-3">
                         <Avatar name={m.name} size="md" onClick={() => openMember(m.name)} />
-                        <button onClick={() => openMember(m.name)} className="min-w-0 flex-1 text-left">
+                        <button onClick={() => openMember(m.name)} className="min-h-cible min-w-0 flex-1 text-left">
                           <div className="truncate font-bold text-fg">{m.name}</div>
-                          <div className="truncate text-[.75rem] text-fg-muted">
+                          <div className="truncate text-t1 text-fg-muted">
                             {d.full} · {plan.distance} · allure cible {plan.pace}
                           </div>
                         </button>
@@ -162,15 +162,15 @@ export default function RunMatchSheet({ onClose }) {
                   <Icon name="lock" className="h-5 w-5" />
                 </span>
                 <div className="min-w-0 flex-1">
-                  <div className="text-sm font-extrabold">{lockedCount} autre{lockedCount > 1 ? 's' : ''} binôme{lockedCount > 1 ? 's' : ''} pour toi</div>
-                  <p className="text-[.75rem] text-craie/60">Un binôme par semaine avec ton palier {planMeta?.name ?? 'Membre'} · tous tes binômes en Premium.</p>
+                  <div className="text-t3 font-extrabold">{lockedCount} autre{lockedCount > 1 ? 's' : ''} binôme{lockedCount > 1 ? 's' : ''} pour toi</div>
+                  <p className="text-t1 text-craie/60">Un binôme par semaine avec ton palier {planMeta?.name ?? 'Membre'} · tous tes binômes en Premium.</p>
                 </div>
-                <span className="shrink-0 bg-craie px-3 py-1.5 text-xs font-bold text-fg">Premium</span>
+                <span className="shrink-0 bg-craie px-3 py-1.5 text-t1 font-bold text-fg">Premium</span>
               </div>
             </button>
           )}
 
-          <p className="pt-1 text-center text-[.6875rem] text-fg-faint">
+          <p className="pt-1 text-center text-t1 text-fg-faint">
             Classé par allure compatible, puis par ce que vous avez à vous dire.
           </p>
         </div>

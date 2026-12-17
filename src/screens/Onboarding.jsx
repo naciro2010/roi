@@ -37,30 +37,29 @@ export default function Onboarding({ onClose }) {
     <div className="surface-hero animate-fadeIn absolute inset-0 z-50 flex flex-col">
       <div className="flex items-center justify-between px-6 py-5">
         <Logo light />
-        <button onClick={onClose} className="text-[.875rem] text-craie/60 tap">Passer</button>
+        <button onClick={onClose} className="-mr-2 inline-flex min-h-cible items-center px-2 text-t3 text-craie/60 tap">Passer</button>
       </div>
 
-      <div className="mx-auto flex w-full max-w-[560px] flex-1 flex-col justify-center px-6">
-        <span className="text-[.8438rem] text-craie/55">{step + 1} sur {STEPS.length}</span>
-        <h1 className="mt-3 text-[2.5rem] leading-[1.05] tracking-[-.02em] text-craie">{s.titre}</h1>
-        <p className="mt-[18px] max-w-[40ch] text-[1.0312rem] leading-[1.6] text-craie/75">{s.texte}</p>
+      <div className="mx-auto flex w-full max-w-feuille flex-1 flex-col justify-center px-6">
+        <span className="text-t2 text-craie/55">{step + 1} sur {STEPS.length}</span>
+        <h1 className="mt-3 text-t8 leading-none tracking-titre text-craie">{s.titre}</h1>
+        <p className="mt-5 max-w-mesure text-t4 leading-relaxed text-craie/75">{s.texte}</p>
       </div>
 
       <div
-        className="mx-auto w-full max-w-[560px] px-6"
-        style={{ paddingBottom: 'max(24px, env(safe-area-inset-bottom))' }}
+        className="mx-auto w-full max-w-feuille px-6 pb-sur-b-l"
       >
-        <div className="mb-[18px] flex gap-1.5">
+        <div className="mb-5 flex gap-1.5">
           {STEPS.map((_, i) => (
             <span
               key={i}
-              className={`h-[3px] flex-1 rounded-[2px] ${i <= step ? 'bg-brand-500' : 'bg-craie/20'}`}
+              className={`h-1 flex-1  ${i <= step ? 'bg-brand-500' : 'bg-craie/20'}`}
             />
           ))}
         </div>
         <button
           onClick={() => (dernier ? onClose() : setStep((x) => x + 1))}
-          className="w-full rounded-full bg-brand-500 px-5 py-[15px] text-[.9375rem] font-semibold text-craie tap"
+          className="btn btn-impact w-full"
         >
           {dernier ? 'Commencer' : 'Continuer'}
         </button>

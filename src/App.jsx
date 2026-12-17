@@ -935,17 +935,17 @@ export default function App() {
     return (
       <div className="absolute inset-0 z-40">
         <div className="absolute inset-0 animate-fadeIn bg-voile" onClick={() => setNotifOpen(false)} />
-        <div className="animate-drawerIn absolute inset-y-0 right-0 flex w-[86%] max-w-[340px] flex-col border-l border-line-soft bg-canvas">
+        <div className="animate-drawerIn absolute inset-y-0 right-0 flex w-5/6 max-w-sm flex-col border-l border-line-soft bg-canvas">
           <div className="flex shrink-0 items-center justify-between border-b border-line-soft px-4 py-4">
-            <h2 className="text-[1.25rem] font-medium tracking-[-.01em]">Notifications</h2>
+            <h2 className="text-t5 font-medium tracking-titre">Notifications</h2>
             <button onClick={() => setNotifOpen(false)} className="rond tap" aria-label="Fermer">
-              <Icon name="x" className="h-[17px] w-[17px]" />
+              <Icon name="x" className="h-4.5 w-4.5" />
             </button>
           </div>
           {unreadNotif > 0 && (
             <button
               onClick={() => setNotifs((ns) => ns.map((n) => ({ ...n, unread: false })))}
-              className="shrink-0 border-b border-line-soft px-4 py-3 text-left text-[.8438rem] font-semibold text-brand-500 tap"
+              className="shrink-0 border-b border-line-soft px-4 py-3 text-left text-t2 font-semibold text-brand-500 tap"
             >
               Tout marquer comme lu
             </button>
@@ -954,11 +954,11 @@ export default function App() {
             {notifs.map((n) => (
               <div key={n.id} className={`flex gap-3 border-b border-line-soft px-4 py-3.5 ${n.unread ? 'bg-surface' : ''}`}>
                 <span className="ico">
-                  <Icon name={n.icon} className="h-[18px] w-[18px]" filled={n.icon === 'heart' || n.icon === 'sparkles'} />
+                  <Icon name={n.icon} className="h-4.5 w-4.5" filled={n.icon === 'heart' || n.icon === 'sparkles'} />
                 </span>
                 <div className="min-w-0 flex-1">
-                  <p className="text-[.875rem] leading-snug text-fg">{n.text}</p>
-                  <p className="mt-1 text-[.7812rem] text-fg-faint">{n.time}</p>
+                  <p className="text-t3 leading-snug text-fg">{n.text}</p>
+                  <p className="mt-1 text-t2 text-fg-faint">{n.time}</p>
                 </div>
                 {n.unread && <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-brand-500" />}
               </div>
@@ -981,7 +981,7 @@ export default function App() {
 
   return (
     <AppContext.Provider value={ctx}>
-      <div className={`relative flex h-[100dvh] w-full justify-center overflow-hidden bg-canvas ${eco ? 'eco' : ''}`}>
+      <div className={`relative flex h-dvh w-full justify-center overflow-hidden bg-canvas ${eco ? 'eco' : ''}`}>
         {/* Navigation latérale (desktop) — remplace la BottomNav sur grand écran. */}
         <Sidebar active={tab} onChange={goTo} unread={navUnread} />
 
@@ -989,13 +989,13 @@ export default function App() {
             confortable sur bureau (vrai layout web, sans maquette « téléphone »). */}
         {/* Colonne de contenu : pleine largeur sur mobile, 620 px centrés
             sur bureau — la mesure confortable d'une colonne de lecture. */}
-        <div className="relative flex h-full w-full flex-col overflow-hidden bg-canvas lg:max-w-[620px]">
+        <div className="relative flex h-full w-full flex-col overflow-hidden bg-canvas lg:max-w-colonne">
 
           {/* L'en-tête : craie, le logotype à gauche (le bureau l'a déjà dans
               la sidebar), et à droite de quoi chercher, voir ses
               notifications et ouvrir son profil. */}
           {showHeader && (
-            <header className="z-20 flex shrink-0 items-center justify-between px-5 pb-2.5 pt-[max(0.875rem,env(safe-area-inset-top))]">
+            <header className="z-20 flex shrink-0 items-center justify-between px-5 pb-2.5 pt-sur-h">
               <span className="lg:invisible"><Logo /></span>
               <div className="-mr-2 flex items-center">
                 <button
@@ -1003,15 +1003,15 @@ export default function App() {
                   className="grid h-11 w-11 place-items-center rounded-full text-fg-faint tap hover:bg-craie-2"
                   aria-label="Rechercher"
                 >
-                  <Icon name="search" className="h-[19px] w-[19px]" />
+                  <Icon name="search" className="h-4.5 w-4.5" />
                 </button>
                 <button
                   onClick={() => setNotifOpen(true)}
                   className="relative grid h-11 w-11 place-items-center rounded-full text-fg-faint tap hover:bg-craie-2"
                   aria-label="Notifications"
                 >
-                  <Icon name="bell" className="h-[19px] w-[19px]" />
-                  {unreadNotif > 0 && <span className="absolute right-2.5 top-2.5 h-[7px] w-[7px] rounded-full bg-brand-500" />}
+                  <Icon name="bell" className="h-4.5 w-4.5" />
+                  {unreadNotif > 0 && <span className="absolute right-2.5 top-2.5 h-2 w-2 rounded-full bg-brand-500" />}
                 </button>
                 <button onClick={() => goTo('profil')} className="grid h-11 w-11 place-items-center tap" aria-label="Mon profil">
                   <Avatar name={CURRENT_USER.name} size="sm" />
@@ -1024,13 +1024,13 @@ export default function App() {
           {lectureSeule && (
             <button
               onClick={() => setPlansOpen(true)}
-              className="z-10 flex shrink-0 items-center gap-2.5 border-b border-line-soft bg-craie-2 px-5 py-2.5 text-left tap"
+              className="z-10 flex min-h-cible shrink-0 items-center gap-2.5 border-b border-line-soft bg-craie-2 px-5 py-2.5 text-left tap"
             >
               <Icon name="lock" className="h-4 w-4 shrink-0 text-fg-muted" />
-              <span className="min-w-0 flex-1 text-[.8438rem] leading-snug text-fg-muted">
+              <span className="min-w-0 flex-1 text-t2 leading-snug text-fg-muted">
                 <b className="font-semibold text-fg">Abonnement expiré</b> · tu peux tout lire, mais plus écrire.
               </span>
-              <span className="shrink-0 text-[.8438rem] font-semibold text-brand-500">Reprendre</span>
+              <span className="shrink-0 text-t2 font-semibold text-brand-500">Reprendre</span>
             </button>
           )}
 
@@ -1041,7 +1041,7 @@ export default function App() {
           {toast && (
             <div
               key={toast.key}
-              className="animate-toastIn pointer-events-none absolute bottom-[104px] left-1/2 z-50 -translate-x-1/2 rounded-full bg-encre px-5 py-[11px] text-[.8438rem] font-medium text-craie"
+              className="animate-toastIn pointer-events-none absolute bottom-28 left-1/2 z-50 -translate-x-1/2 rounded-full bg-encre px-5 py-3 text-t2 font-medium text-craie"
             >
               {toast.msg}
             </div>

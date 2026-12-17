@@ -38,9 +38,49 @@ export default {
       none: '0', sm: '0', DEFAULT: '0', md: '0', lg: '0',
       xl: '0', '2xl': '0', '3xl': '0', full: '999px',
     },
+    /* L'échelle de texte : neuf tailles, pas une de plus. `t1` (12 px) est le
+       plancher : rien ne s'écrit plus petit. Les tailles par défaut de Tailwind
+       (`text-sm`, `text-[13px]`…) n'existent plus : un texte prend un jeton. */
+    fontSize: {
+      t1: '.75rem', // 12 · mentions, méta, onglets
+      t2: '.8125rem', // 13 · texte secondaire
+      t3: '.875rem', // 14 · texte courant
+      t4: '1rem', // 16 · texte mis en avant, saisie
+      t5: '1.1875rem', // 19 · titre de carte, de feuille
+      t6: '1.375rem', // 22 · titre d'écran
+      t7: '1.75rem', // 28 · chiffre
+      t8: '2.25rem', // 36 · grand chiffre
+      t9: '3.25rem', // 52 · titre d'entrée
+    },
     extend: {
       /* La bascule nav basse ↔ sidebar se fait à 1000 px. */
       screens: { lg: '1000px' },
+      /* Espacement : l'échelle de Tailwind (4, 8, 12, 16, 20, 24… px), sans
+         valeur entre crochets. Trois ajouts : la taille d'une icône de ligne,
+         et les deux hauteurs de cible (44 px au minimum, 52 px pour l'action
+         principale), les mêmes que sur le site. */
+      spacing: {
+        4.5: '1.125rem', // 18 · icône de ligne
+        cible: '2.75rem', // 44 · cible tactile minimale, petit bouton
+        bouton: '3.25rem', // 52 · bouton principal
+        /* Les zones sûres de l'appareil (encoche, barre d'accueil). */
+        'sur-h': 'max(0.75rem, env(safe-area-inset-top))',
+        'sur-b': 'max(1rem, env(safe-area-inset-bottom))',
+        'sur-b-s': 'max(0.5rem, env(safe-area-inset-bottom))',
+        'sur-b-l': 'max(1.5rem, env(safe-area-inset-bottom))',
+      },
+      maxWidth: {
+        feuille: '35rem', // une feuille, une colonne de lecture
+        colonne: '38.75rem', // la colonne de l'app sur grand écran
+        'mesure-s': '24ch',
+        mesure: '38ch',
+        bulle: '78%',
+      },
+      maxHeight: { feuille: '88dvh' },
+      zIndex: { dessus: '500' }, // au-dessus de la carte (Leaflet)
+      flex: { 2: '2 2 0%' },
+      gridTemplateColumns: { fin: '1fr auto' },
+      lineHeight: { titre: '.9' },
       colors: {
         /* Ni blanc ni noir purs : la craie et l'encre les remplacent partout,
            y compris là où l'app disait `text-white`. */
@@ -108,6 +148,7 @@ export default {
         // Les mentions en capitales sont espacées, comme sur le site.
         mono: '.14em',
         label: '.16em',
+        titre: '-.02em', // titres et chiffres
       },
       keyframes: {
         fadeIn: { '0%': { opacity: '0' }, '100%': { opacity: '1' } },

@@ -74,7 +74,13 @@ L'app n'a pas de base à elle : elle lit et écrit **la base PostgreSQL du site*
 - **L'accent** : le terracotta est réservé à ce qui se touche ou change d'état (boutons, liens, onglet actif, non-lu). Un titre de section n'est pas en terracotta.
 - **Formes** : angles droits partout (l'échelle `borderRadius` vaut 0, sauf `full`), boutons et puces en pilule. Deux poids de filet : 2 px pour ce qui se touche (lignes d'action, champs, sélecteur segmenté), 1 px pour ce qui se lit (cartes du fil, tuiles, nouvelles).
 - **Cibles tactiles** : 44 px au moins pour tout ce qui se touche (en-tête, liens de section, actions du fil).
-- **Tailles de texte en `rem`** : les classes s'écrivent `text-[.9063rem]`, jamais `text-[14.5px]`. Le texte suit la taille choisie dans le navigateur et celle du système (`<meta name="text-scale">`), et le zoom n'est plus bloqué. Les champs font au moins 16 px.
+- **Un système, pas des valeurs (17/12/2026)**. Tout passe par les jetons de `tailwind.config.js` ; plus aucune classe entre crochets (`text-[.9rem]`, `p-[18px]`, `h-[17px]`…) dans `src/`.
+  - **Texte** : neuf tailles, `text-t1` (12 px, le plancher) à `text-t9` (52 px), en `rem` : le texte suit la taille choisie dans le navigateur. Les tailles par défaut de Tailwind (`text-sm`…) n'existent plus. Un champ de saisie fait au moins 16 px (pas de zoom sous iOS).
+  - **Espacement et dimensions** : l'échelle de Tailwind (4, 8, 12, 16, 20, 24… px), plus `4.5` (icône de ligne), `cible` (44 px) et `bouton` (52 px), et les zones sûres (`pb-sur-b`, `pt-sur-h`).
+  - **Boutons** : une seule famille, en classes (`index.css`) : `btn` + une couleur (`btn-impact`, `btn-encre`, `btn-ghost`, `btn-fait`), `btn-sm` pour la petite taille. Deux hauteurs, 52 et 44 px, les mêmes que sur le site. On ne compose plus un bouton à la main avec `rounded-full px-5 py-3`.
+  - **Étiquettes et puces** : `tag` (un état, en capitales) et `puce` (un choix ou un filtre, en bas de casse).
+  - **Cibles** : tout ce qui se touche mesure au moins 44 px (`min-h-cible`, `h-cible w-cible`). Un avatar cliquable garde son dessin et étend sa zone de toucher (`zone-large`).
+  - **Styles en ligne** : seulement pour une valeur calculée (hauteur d'une barre, largeur d'une jauge, couleur d'un service).
 - **Chiffres** : compte à rebours, stats et numéros de dossard en Archivo 900 étendu, comme les prix et les distances du site (règle `.tabular-nums.font-medium` de `src/index.css`).
 - **Sélecteur segmenté** : des cases jointives cernées d'encre, l'active à l'encre (`.segmente`), comme le choix de distance du site.
 - **Logotype** : `ROI`, O en piste à trois couloirs, le même tracé que `assets/logo-s.svg` du site (composant `Logo`). L'icône est le O en piste, encre sur terracotta.

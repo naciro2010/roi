@@ -96,13 +96,13 @@ function ligneEntrainement({ planEntrainement: plan, openEntrainement }) {
 function Nouvelle({ n, onOpen }) {
   const cat = CATEGORIES[n.categorie]
   return (
-    <button onClick={onOpen} className="w-full rounded-xl border border-line bg-surface p-[18px] text-left tap">
-      <div className="flex items-baseline gap-2 text-[.7812rem]">
+    <button onClick={onOpen} className="w-full rounded-xl border border-line bg-surface p-5 text-left tap">
+      <div className="flex items-baseline gap-2 text-t2">
         <span className="font-semibold text-brand-500">{cat.label}</span>
         <span className="text-fg-faint">· {dateNouvelle(n.date)}</span>
       </div>
-      <div className="mt-1.5 text-[.9688rem] font-semibold leading-snug">{n.titre}</div>
-      <p className="mt-1.5 text-[.875rem] leading-[1.5] text-fg-muted">{n.chapo}</p>
+      <div className="mt-1.5 text-t4 font-semibold leading-snug">{n.titre}</div>
+      <p className="mt-1.5 text-t3 leading-normal text-fg-muted">{n.chapo}</p>
     </button>
   )
 }
@@ -117,7 +117,7 @@ export default function Accueil() {
   const [toutLeFil, setToutLeFil] = useState(false)
 
   return (
-    <div className="animate-screenIn no-scrollbar flex flex-col gap-[26px] overflow-y-auto px-5 pb-7 pt-2">
+    <div className="animate-screenIn no-scrollbar flex flex-col gap-7 overflow-y-auto px-5 pb-7 pt-2">
 
       {/* ---- Ton dossard et ta route vers la course ---- */}
       <BlocEdition dossard={u.dossard} avancement={avancement} onOpen={openRace} />

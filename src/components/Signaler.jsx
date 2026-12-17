@@ -10,27 +10,27 @@ export default function Signaler({ name, label = 'Signaler', className = '', dir
   const [ouvert, setOuvert] = useState(direct)
   const [fait, setFait] = useState(false)
 
-  if (fait) return <span className={`text-[.8125rem] text-fg-faint ${className}`}>Signalement envoyé</span>
+  if (fait) return <span className={`text-t2 text-fg-faint ${className}`}>Signalement envoyé</span>
   if (!ouvert) {
     return (
-      <button onClick={() => setOuvert(true)} className={`text-[.8125rem] text-fg-faint underline tap ${className}`}>
+      <button onClick={() => setOuvert(true)} className={`inline-flex min-h-cible items-center text-t2 text-fg-faint underline tap ${className}`}>
         {label}
       </button>
     )
   }
   return (
     <div role="group" aria-label="Motif du signalement" className={`flex flex-col gap-1.5 ${className}`}>
-      <span className="text-[.8125rem] font-semibold">{direct ? `Signaler ${name} : pourquoi ?` : 'Pourquoi ?'}</span>
+      <span className="text-t2 font-semibold">{direct ? `Signaler ${name} : pourquoi ?` : 'Pourquoi ?'}</span>
       {MOTIFS.map((m) => (
         <button
           key={m}
           onClick={() => { signaler(name, m); setFait(true) }}
-          className="rounded-full border border-line bg-surface px-3.5 py-2 text-left text-[.8438rem] tap"
+          className="puce text-left tap"
         >
           {m}
         </button>
       ))}
-      <button onClick={() => (direct ? onFermer?.() : setOuvert(false))} className="text-left text-[.8125rem] text-fg-faint underline tap">Annuler</button>
+      <button onClick={() => (direct ? onFermer?.() : setOuvert(false))} className="inline-flex min-h-cible items-center self-start text-t2 text-fg-faint underline tap">Annuler</button>
     </div>
   )
 }

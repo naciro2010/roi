@@ -36,13 +36,13 @@ function Choix({ on, label, detail, onClick }) {
       type="button"
       onClick={onClick}
       aria-pressed={on}
-      className={`flex w-full items-center gap-3.5 border-2 border-line px-[18px] py-3.5 text-left tap ${on ? 'bg-encre text-craie' : 'bg-surface'}`}
+      className={`flex w-full items-center gap-3.5 border-2 border-line px-5 py-3.5 text-left tap ${on ? 'bg-encre text-craie' : 'bg-surface'}`}
     >
       <span className="min-w-0 flex-1">
-        <span className="block text-[.9375rem] font-semibold leading-snug">{label}</span>
-        {detail && <span className={`mt-0.5 block text-[.8438rem] leading-snug ${on ? 'text-craie/70' : 'text-fg-muted'}`}>{detail}</span>}
+        <span className="block text-t4 font-semibold leading-snug">{label}</span>
+        {detail && <span className={`mt-0.5 block text-t2 leading-snug ${on ? 'text-craie/70' : 'text-fg-muted'}`}>{detail}</span>}
       </span>
-      {on && <Icon name="check" className="h-[18px] w-[18px] shrink-0" />}
+      {on && <Icon name="check" className="h-4.5 w-4.5 shrink-0" />}
     </button>
   )
 }
@@ -88,7 +88,7 @@ function Questionnaire({ initial, modification, onValider, onAnnuler, onClose })
           <button
             disabled={!pret}
             onClick={() => (etape === 1 ? onValider(reglages) : setEtape(1))}
-            className="btn btn-impact flex-[2]"
+            className="btn btn-impact flex-2"
           >
             {etape === 1 ? (modification ? 'Enregistrer' : 'Lancer mon plan') : 'Continuer'}
           </button>
@@ -115,7 +115,7 @@ function Questionnaire({ initial, modification, onValider, onAnnuler, onClose })
             </div>
             {r.objectif === 'chrono' && (
               <label className="mt-3 block">
-                <span className="mb-1.5 block text-[.8438rem] font-semibold">Ton chrono visé</span>
+                <span className="mb-1.5 block text-t2 font-semibold">Ton chrono visé</span>
                 <input
                   value={cible}
                   onChange={(e) => setCible(e.target.value)}
@@ -155,7 +155,7 @@ function Questionnaire({ initial, modification, onValider, onAnnuler, onClose })
                 ))}
               </div>
             )}
-            <button type="button" onClick={() => setARef(!aRef)} className="mt-3 text-[.8438rem] font-semibold text-brand-500 tap">
+            <button type="button" onClick={() => setARef(!aRef)} className="mt-3 inline-flex min-h-cible items-center text-t2 font-semibold text-brand-500 tap">
               {aRef ? 'Je n’ai pas de chrono récent' : 'J’ai un chrono récent'}
             </button>
           </div>
@@ -186,10 +186,10 @@ function LigneAllure({ z }) {
   return (
     <div className="flex items-baseline justify-between gap-3 border-b border-line-soft py-3">
       <span className="min-w-0">
-        <span className="block text-[.9062rem] font-semibold">{z.label}</span>
-        <span className="mt-0.5 block text-[.8125rem] leading-snug text-fg-muted">{z.texte}</span>
+        <span className="block text-t3 font-semibold">{z.label}</span>
+        <span className="mt-0.5 block text-t2 leading-snug text-fg-muted">{z.texte}</span>
       </span>
-      <span className="shrink-0 text-[.9062rem] font-semibold tabular-nums">{fourchette(z)}</span>
+      <span className="shrink-0 text-t3 font-semibold tabular-nums">{fourchette(z)}</span>
     </div>
   )
 }
@@ -206,13 +206,13 @@ function ListePhases({ phases, courante, onChoisir }) {
               {...(onChoisir ? { onClick: () => onChoisir(p.premier), type: 'button' } : {})}
               className="flex w-full items-start gap-3.5 border-b border-line-soft py-3 text-left"
             >
-              <span className={`mt-[7px] h-2 w-2 shrink-0 rounded-full ${ici ? 'bg-brand-500' : 'border border-line'}`} aria-hidden />
+              <span className={`mt-2 h-2 w-2 shrink-0 rounded-full ${ici ? 'bg-brand-500' : 'border border-line'}`} aria-hidden />
               <span className="min-w-0 flex-1">
                 <span className="flex items-baseline justify-between gap-3">
-                  <span className="text-[.9062rem] font-semibold">{p.label}{ici ? ' · tu es ici' : ''}</span>
-                  <span className="shrink-0 text-[.8125rem] text-fg-faint">{p.semaines} sem.</span>
+                  <span className="text-t3 font-semibold">{p.label}{ici ? ' · tu es ici' : ''}</span>
+                  <span className="shrink-0 text-t2 text-fg-faint">{p.semaines} sem.</span>
                 </span>
-                <span className="mt-0.5 block text-[.8125rem] leading-snug text-fg-muted">
+                <span className="mt-0.5 block text-t2 leading-snug text-fg-muted">
                   {p.texte} Du {dateCourte(p.du)} au {dateCourte(p.au).replace(/\.$/, '')}.
                 </span>
               </span>
@@ -264,33 +264,33 @@ function Seance({ s, semaine, onRetour, onClose }) {
 
   return (
     <>
-      <button onClick={onRetour} className="flex items-center gap-1.5 text-[.8438rem] font-semibold text-brand-500 tap">
+      <button onClick={onRetour} className="flex min-h-cible items-center gap-1.5 text-t2 font-semibold text-brand-500 tap">
         <Icon name="arrowLeft" className="h-4 w-4" /> Semaine {semaine.index + 1}
       </button>
 
       <div className="mt-3 flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <p className="text-[.8438rem] text-fg-muted">{estCourse ? EDITION.jour : jourEtDate(s.date, ref)}{s.deplacee ? ' · déplacée' : ''}</p>
-          <h3 className="display mt-1.5 text-[1.375rem]">{s.titre}</h3>
+          <p className="text-t2 text-fg-muted">{estCourse ? EDITION.jour : jourEtDate(s.date, ref)}{s.deplacee ? ' · déplacée' : ''}</p>
+          <h3 className="display mt-1.5 text-t6">{s.titre}</h3>
         </div>
         <Etat s={s} suivi={entrainement.suivi} jour={ref} />
       </div>
-      <p className="mt-1.5 text-[.9375rem] font-semibold">{s.resume}</p>
-      <p className="mt-1 text-[.8438rem] text-fg-muted">
+      <p className="mt-1.5 text-t4 font-semibold">{s.resume}</p>
+      <p className="mt-1 text-t2 text-fg-muted">
         Environ {duree(s.min)} · {kmTexte(s.km)} km
       </p>
-      <p className="mt-4 text-[.9062rem] leading-[1.6]">{s.intention}</p>
+      <p className="mt-4 text-t3 leading-relaxed">{s.intention}</p>
 
       {/* ---- Le déroulé ---- */}
       <h4 className="titre-section mb-1 mt-6">Le déroulé</h4>
       <ol className="flex flex-col">
         {s.blocs.map((b, i) => (
           <li key={i} className="flex gap-3.5 border-b border-line-soft py-3.5">
-            <span className="w-5 shrink-0 text-[.8438rem] font-semibold tabular-nums text-brand-500">{i + 1}</span>
+            <span className="w-5 shrink-0 text-t2 font-semibold tabular-nums text-brand-500">{i + 1}</span>
             <span className="min-w-0 flex-1">
-              <span className="block text-[.9062rem] font-semibold">{b.nom}</span>
-              <span className="mt-0.5 block text-[.875rem] leading-snug text-fg-muted">{b.texte}</span>
-              <span className="mt-1.5 block text-[.875rem] font-semibold tabular-nums">
+              <span className="block text-t3 font-semibold">{b.nom}</span>
+              <span className="mt-0.5 block text-t3 leading-snug text-fg-muted">{b.texte}</span>
+              <span className="mt-1.5 block text-t3 font-semibold tabular-nums">
                 {b.allure ? fourchette(b.allure) : 'À la sensation : monte fort, sans sprinter'}
               </span>
             </span>
@@ -313,15 +313,15 @@ function Seance({ s, semaine, onRetour, onClose }) {
       {/* ---- Ce que tu en dis ---- */}
       <div className="mt-6">
         {etat && demande !== 'ressenti' ? (
-          <div className="border-2 border-line p-[18px]">
-            <p className="text-[.9375rem] font-semibold">
+          <div className="border-2 border-line p-5">
+            <p className="text-t4 font-semibold">
               {etat.etat === 'fait' ? 'Tu l’as faite' : 'Tu l’as sautée'}
               {etat.ressenti ? ` · ${RESSENTIS.find((r) => r.id === etat.ressenti)?.label.toLowerCase()}` : ''}
             </p>
             {etat.sortie && (
-              <p className="mt-1 text-[.9062rem] tabular-nums">{reel(etat.sortie)}</p>
+              <p className="mt-1 text-t3 tabular-nums">{reel(etat.sortie)}</p>
             )}
-            <p className="mt-1 text-[.8438rem] leading-snug text-fg-muted">
+            <p className="mt-1 text-t2 leading-snug text-fg-muted">
               {etat.sortie
                 ? (etat.ressenti ? 'Relue depuis Strava.' : 'Relue depuis Strava. Dis comment c’était : c’est ton ressenti qui règle les allures des suivantes.')
                 : etat.etat === 'fait'
@@ -330,11 +330,11 @@ function Seance({ s, semaine, onRetour, onClose }) {
             </p>
             <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2">
               {etat.etat === 'fait' && !etat.ressenti && !estCourse && (
-                <button onClick={() => setDemande('ressenti')} className="min-h-[44px] text-[.8438rem] font-semibold text-brand-500 tap">
+                <button onClick={() => setDemande('ressenti')} className="min-h-cible text-t2 font-semibold text-brand-500 tap">
                   Dire comment c’était
                 </button>
               )}
-              <button onClick={() => { oublierSeance(s.id); setDemande(null) }} className="min-h-[44px] text-[.8438rem] font-semibold text-brand-500 tap">
+              <button onClick={() => { oublierSeance(s.id); setDemande(null) }} className="min-h-cible text-t2 font-semibold text-brand-500 tap">
                 {etat.sortie ? 'Ce n’était pas cette séance' : 'Corriger'}
               </button>
             </div>
@@ -364,9 +364,9 @@ function Seance({ s, semaine, onRetour, onClose }) {
                 ))}
               </div>
             ) : (
-              <p className="aide text-[.8438rem]">Il ne reste pas de jour libre cette semaine. Tu peux la sauter : la suivante reste la bonne.</p>
+              <p className="aide text-t2">Il ne reste pas de jour libre cette semaine. Tu peux la sauter : la suivante reste la bonne.</p>
             )}
-            <button onClick={() => setDemande(null)} className="mt-3 text-[.8438rem] font-semibold text-fg-muted tap">Annuler</button>
+            <button onClick={() => setDemande(null)} className="mt-3 inline-flex min-h-cible items-center text-t2 font-semibold text-fg-muted tap">Annuler</button>
           </div>
         ) : (
           <div className="flex flex-col gap-2.5">
@@ -374,7 +374,7 @@ function Seance({ s, semaine, onRetour, onClose }) {
               {estCourse ? 'J’ai passé la ligne' : 'C’est fait'}
             </button>
             {!estCourse && (
-              <div className="flex justify-center gap-6 pt-1 text-[.8438rem] font-semibold text-fg-muted">
+              <div className="flex justify-center gap-6 pt-1 text-t2 font-semibold text-fg-muted">
                 <button onClick={() => setDemande('deplacer')} className="tap">La déplacer</button>
                 <button
                   onClick={() => { noterSeance(s.id, 'saute'); showToast('Séance sautée : la suivante reste la bonne'); onRetour() }}
@@ -442,18 +442,18 @@ export default function EntrainementSheet({ seance: seanceInitiale = null, onClo
     <Sheet title="Ton entraînement" onClose={onClose}>
       {/* ---- Où tu en es ---- */}
       <SheetBloc>
-        <p className="text-[.8438rem] text-craie/60">
+        <p className="text-t2 text-craie/60">
           Semaine {plan.courante + 1} sur {plan.total} · {PHASES[plan.semaines[plan.courante].phase].label}
         </p>
         <div className="mt-2.5 flex items-end gap-2.5">
-          <span className="text-[3.25rem] font-medium leading-[.9] tracking-[-.02em] tabular-nums">{faitesSemaine}</span>
-          <span className="pb-2 text-[.875rem] text-craie/70">
+          <span className="text-t9 font-medium leading-titre tracking-titre tabular-nums">{faitesSemaine}</span>
+          <span className="pb-2 text-t3 text-craie/70">
             sur {enCours.seances.length} séance{enCours.seances.length > 1 ? 's' : ''} cette semaine
           </span>
         </div>
         <div className="mt-3.5"><ProgressBar value={faitesSemaine} total={Math.max(1, enCours.seances.length)} className="bg-craie/15" barClassName="bg-impact-clair" /></div>
         {ajustement > 0 && (
-          <p className="mt-3 text-[.8438rem] leading-snug text-craie/70">
+          <p className="mt-3 text-t2 leading-snug text-craie/70">
             Tes allures sont {plan.forme > 0 ? 'accélérées' : 'adoucies'} de {String(ajustement).replace('.', ',')} %, d’après tes ressentis.
           </p>
         )}
@@ -478,18 +478,18 @@ export default function EntrainementSheet({ seance: seanceInitiale = null, onClo
       {/* ---- La semaine ---- */}
       <div className="mt-6 flex items-center justify-between gap-3">
         <button onClick={() => setVue(index - 1)} disabled={index === 0} className="rond tap disabled:opacity-30" aria-label="Semaine précédente">
-          <Icon name="arrowLeft" className="h-[17px] w-[17px]" />
+          <Icon name="arrowLeft" className="h-4.5 w-4.5" />
         </button>
         <div className="min-w-0 text-center">
-          <div className="text-[.9688rem] font-semibold">
+          <div className="text-t4 font-semibold">
             Semaine {index + 1}{index === plan.courante ? ' · cette semaine' : ''}
           </div>
-          <div className="mt-0.5 text-[.8125rem] text-fg-muted">
+          <div className="mt-0.5 text-t2 text-fg-muted">
             Du {dateCourte(semaine.lundi)} au {dateCourte(semaine.dimanche)} · {phase.label}
           </div>
         </div>
         <button onClick={() => setVue(index + 1)} disabled={index === plan.total - 1} className="rond tap disabled:opacity-30" aria-label="Semaine suivante">
-          <Icon name="arrowRight" className="h-[17px] w-[17px]" />
+          <Icon name="arrowRight" className="h-4.5 w-4.5" />
         </button>
       </div>
 
@@ -506,33 +506,33 @@ export default function EntrainementSheet({ seance: seanceInitiale = null, onClo
       <div className="mt-3 flex flex-col gap-2.5">
         {semaine.seances.map((s) => (
           <button key={s.id} onClick={() => setSeanceId(s.id)} className="flex w-full items-stretch border-2 border-line bg-surface text-left tap">
-            <span className="flex w-[62px] shrink-0 flex-col items-center justify-center border-r-2 border-line py-3">
-              <span className="text-[.6875rem] font-semibold uppercase tracking-[.1em] text-brand-500">{JOURS_COURTS[jourDe(s.date)]}</span>
-              <span className="mt-0.5 text-[1.25rem] font-medium leading-none tabular-nums">{lire(s.date).getDate()}</span>
+            <span className="flex w-16 shrink-0 flex-col items-center justify-center border-r-2 border-line py-3">
+              <span className="text-t1 font-semibold uppercase tracking-mono text-brand-500">{JOURS_COURTS[jourDe(s.date)]}</span>
+              <span className="mt-0.5 text-t5 font-medium leading-none tabular-nums">{lire(s.date).getDate()}</span>
             </span>
             <span className="min-w-0 flex-1 px-4 py-3.5">
               <span className="flex items-start justify-between gap-2">
-                <span className="text-[.9375rem] font-semibold leading-snug">{s.titre}</span>
+                <span className="text-t4 font-semibold leading-snug">{s.titre}</span>
                 <Etat s={s} suivi={suivi} jour={ref} />
               </span>
-              <span className="mt-0.5 block text-[.8438rem] leading-snug text-fg-muted">{s.resume}</span>
-              <span className="mt-1 block text-[.7812rem] text-fg-faint tabular-nums">
+              <span className="mt-0.5 block text-t2 leading-snug text-fg-muted">{s.resume}</span>
+              <span className="mt-1 block text-t2 text-fg-faint tabular-nums">
                 {suivi[s.id]?.sortie ? `Couru : ${reel(suivi[s.id].sortie)}` : `${duree(s.min)} · ${kmTexte(s.km)} km`}
               </span>
             </span>
           </button>
         ))}
         {semaine.seances.length === 0 && (
-          <p className="aide border-2 border-dashed border-line p-[18px] text-[.875rem]">Rien à courir cette semaine-là.</p>
+          <p className="aide border-2 border-dashed border-line p-5 text-t3">Rien à courir cette semaine-là.</p>
         )}
       </div>
       {stravaDispo && !strava.connecte && index === plan.courante && (
-        <button onClick={() => { onClose(); openIntegrations() }} className="mt-3 min-h-[44px] text-left text-[.8438rem] font-semibold text-brand-500 tap">
+        <button onClick={() => { onClose(); openIntegrations() }} className="mt-3 min-h-cible text-left text-t2 font-semibold text-brand-500 tap">
           Relier Strava ou ta montre : tes séances se cochent seules
         </button>
       )}
       {index !== plan.courante && (
-        <button onClick={() => setVue(plan.courante)} className="mt-2 text-[.8438rem] font-semibold text-brand-500 tap">
+        <button onClick={() => setVue(plan.courante)} className="mt-2 inline-flex min-h-cible items-center text-t2 font-semibold text-brand-500 tap">
           Revenir à cette semaine
         </button>
       )}
@@ -540,18 +540,18 @@ export default function EntrainementSheet({ seance: seanceInitiale = null, onClo
       <button
         onClick={() => setDetails((d) => !d)}
         aria-expanded={details}
-        className="mt-6 flex w-full items-center justify-between border-t border-line-soft py-4 text-left text-[.9375rem] font-semibold tap"
+        className="mt-6 flex w-full items-center justify-between border-t border-line-soft py-4 text-left text-t4 font-semibold tap"
       >
         Mes allures et tout le plan <span aria-hidden>{details ? '−' : '+'}</span>
       </button>
       {details && (
         <>
-          <p className="aide text-[.875rem]">
+          <p className="aide text-t3">
             Depuis le début : {plan.faites} séance{plan.faites > 1 ? 's' : ''} faite{plan.faites > 1 ? 's' : ''} sur {plan.seances}, {plan.kmFaits} km courus avec ce plan{plan.kmAPlusieurs > 0 ? `, dont ${plan.kmAPlusieurs} à plusieurs` : ''}.
           </p>
       {/* ---- Tes allures ---- */}
       <h3 className="titre-section mb-1 mt-5">Tes allures</h3>
-      <p className="aide mb-1 text-[.8438rem]">
+      <p className="aide mb-1 text-t2">
         Calculées depuis {reglages.reference ? `ton ${chrono(reglages.reference.sec)} sur ${kmTexte(reglages.reference.km)} km` : 'le niveau que tu as indiqué'}, puis réglées par tes ressentis.
       </p>
       {['conversation', 'seuil', 'vmaLongue', 'vma', 'course'].map((id) => <LigneAllure key={id} z={plan.allures[id]} />)}
@@ -564,15 +564,15 @@ export default function EntrainementSheet({ seance: seanceInitiale = null, onClo
       <div className="mt-6 flex flex-col gap-2.5">
         <button onClick={() => setModifier(true)} className="btn btn-ghost w-full">Changer mes jours ou mon objectif</button>
         {arret ? (
-          <div className="border-2 border-line p-[18px]">
-            <p className="text-[.9062rem] leading-snug">Arrêter efface le plan et ce que tu y as noté. Tes sorties, elles, restent.</p>
+          <div className="border-2 border-line p-5">
+            <p className="text-t3 leading-snug">Arrêter efface le plan et ce que tu y as noté. Tes sorties, elles, restent.</p>
             <div className="mt-3 flex gap-2.5">
               <button onClick={() => setArret(false)} className="btn btn-ghost flex-1">Garder</button>
               <button onClick={() => { arreterPlan(); showToast('Plan arrêté'); onClose() }} className="btn btn-encre flex-1">Arrêter</button>
             </div>
           </div>
         ) : (
-          <button onClick={() => setArret(true)} className="py-2 text-[.8438rem] font-semibold text-fg-muted tap">Arrêter ce plan</button>
+          <button onClick={() => setArret(true)} className="inline-flex min-h-cible items-center py-2 text-t2 font-semibold text-fg-muted tap">Arrêter ce plan</button>
         )}
       </div>
         </>

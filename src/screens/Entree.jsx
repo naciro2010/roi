@@ -79,10 +79,10 @@ function ChampEntreprise({ value, siren, erreur, onSaisie, onChoix }) {
               key={e.siren} id={`entreprise-${i}`} role="option" aria-selected={i === actif}
               // mousedown : avant que le champ ne perde le focus.
               onMouseDown={(ev) => { ev.preventDefault(); choisir(e) }}
-              className={`min-h-[44px] cursor-pointer px-3.5 py-2.5 ${i > 0 ? 'border-t border-line-soft' : ''} ${i === actif ? 'bg-encre text-craie' : ''}`}
+              className={`min-h-cible cursor-pointer px-3.5 py-2.5 ${i > 0 ? 'border-t border-line-soft' : ''} ${i === actif ? 'bg-encre text-craie' : ''}`}
             >
-              <span className="block text-[.9062rem] font-semibold leading-snug">{e.nom}</span>
-              <span className={`block text-[.8125rem] ${i === actif ? 'text-craie/70' : 'text-fg-muted'}`}>
+              <span className="block text-t3 font-semibold leading-snug">{e.nom}</span>
+              <span className={`block text-t2 ${i === actif ? 'text-craie/70' : 'text-fg-muted'}`}>
                 {[e.cp, e.ville].filter(Boolean).join(' ')} · SIREN {e.siren}{e.active === false ? ' · cessée' : ''}
               </span>
             </li>
@@ -90,7 +90,7 @@ function ChampEntreprise({ value, siren, erreur, onSaisie, onChoix }) {
         </ul>
       )}
       {erreur && <p className="champ-err mt-1">{erreur}</p>}
-      {siren && !erreur && <p className="aide mt-1.5 text-[.8125rem]">SIREN {siren.replace(/(\d{3})(?=\d)/g, '$1 ')}. Ton dossier sera validé plus vite.</p>}
+      {siren && !erreur && <p className="aide mt-1.5 text-t2">SIREN {siren.replace(/(\d{3})(?=\d)/g, '$1 ')}. Ton dossier sera validé plus vite.</p>}
     </div>
   )
 }
@@ -208,31 +208,31 @@ export default function Entree() {
   }
 
   const retour = (
-    <button type="button" onClick={() => aller('accueil')} className="mono text-[.7188rem] text-fg tap">← Retour</button>
+    <button type="button" onClick={() => aller('accueil')} className="mono inline-flex min-h-cible items-center text-t1 text-fg tap">← Retour</button>
   )
 
   return (
     <div className="no-scrollbar absolute inset-0 z-50 flex flex-col overflow-y-auto bg-canvas">
       {/* L'aplat terracotta du site : le logotype, ce qu'est R.O.I, en une phrase. */}
       <header className="surface-terre px-6 pb-8 pt-5">
-        <div className="mx-auto flex w-full max-w-[560px] items-center justify-between">
-          <Logo size={22} />
-          <span className="mono text-[.6875rem]">{EDITION.label} · {EDITION.moisCourt}</span>
+        <div className="mx-auto flex w-full max-w-feuille items-center justify-between">
+          <Logo grand />
+          <span className="mono text-t1">{EDITION.label} · {EDITION.moisCourt}</span>
         </div>
-        <div className="mx-auto mt-8 w-full max-w-[560px]">
-          <h1 className="text-[2rem]">On court le matin. On parle business l’après-midi.</h1>
-          <p className="mt-4 max-w-[40ch] text-[.9688rem] leading-[1.55]">
+        <div className="mx-auto mt-8 w-full max-w-feuille">
+          <h1 className="text-t8">On court le matin. On parle business l’après-midi.</h1>
+          <p className="mt-4 max-w-mesure text-t4 leading-normal">
             Ton profil, tes rendez-vous et tes contacts au même endroit. Tu entres avec ta préinscription,
             ou sur l’invitation d’un membre.
           </p>
         </div>
       </header>
 
-      <main className="mx-auto w-full max-w-[560px] flex-1 px-6 pb-10 pt-7">
+      <main className="mx-auto w-full max-w-feuille flex-1 px-6 pb-10 pt-7">
         {erreur && <p role="alert" className="form-msg ok mb-5 font-semibold text-brand-500">{erreur}</p>}
 
         {vue === 'lien' && (
-          <p className="text-[.9375rem]" aria-busy="true">{retourConnexion ? 'On ouvre ta session…' : 'On retrouve ta préinscription…'}</p>
+          <p className="text-t4" aria-busy="true">{retourConnexion ? 'On ouvre ta session…' : 'On retrouve ta préinscription…'}</p>
         )}
 
         {vue === 'accueil' && (
@@ -240,24 +240,24 @@ export default function Entree() {
             <span className="titre-section">Entrer</span>
             <button onClick={() => aller('code')} className="lien-bloc tap">
               <span className="min-w-0 flex-1">
-                <span className="block text-[.9688rem] font-semibold">J’ai une invitation</span>
-                <span className="mt-0.5 block text-[.8438rem] text-fg-muted">Un membre t’a donné son code ou son lien.</span>
+                <span className="block text-t4 font-semibold">J’ai une invitation</span>
+                <span className="mt-0.5 block text-t2 text-fg-muted">Un membre t’a donné son code ou son lien.</span>
               </span>
               <span aria-hidden="true">→</span>
             </button>
             {unique ? (
               <button onClick={() => { setCours(true); ouvrirConnexion().then((r) => { if (r.erreur) { setErreur(r.erreur); setCours(false) } }) }} disabled={cours} aria-busy={cours} className="lien-bloc tap">
                 <span className="min-w-0 flex-1">
-                  <span className="block text-[.9688rem] font-semibold">J’ai mon accès R.O.I.</span>
-                  <span className="mt-0.5 block text-[.8438rem] text-fg-muted">Le même que sur le site : une seule connexion pour les deux.</span>
+                  <span className="block text-t4 font-semibold">J’ai mon accès R.O.I.</span>
+                  <span className="mt-0.5 block text-t2 text-fg-muted">Le même que sur le site : une seule connexion pour les deux.</span>
                 </span>
                 <span aria-hidden="true">→</span>
               </button>
             ) : (
               <button onClick={() => aller('compte')} disabled={unique === undefined} className="lien-bloc tap">
                 <span className="min-w-0 flex-1">
-                  <span className="block text-[.9688rem] font-semibold">J’ai un compte sur le site</span>
-                  <span className="mt-0.5 block text-[.8438rem] text-fg-muted">L’e-mail et le mot de passe de ton espace.</span>
+                  <span className="block text-t4 font-semibold">J’ai un compte sur le site</span>
+                  <span className="mt-0.5 block text-t2 text-fg-muted">L’e-mail et le mot de passe de ton espace.</span>
                 </span>
                 <span aria-hidden="true">→</span>
               </button>
@@ -265,11 +265,11 @@ export default function Entree() {
             <a href={siteUrl('', { utm_source: plateforme === 'web' ? 'app' : `app-${plateforme}` }) + '#preinscription'} target="_blank" rel="noopener" className="btn btn-impact mt-3 justify-between">
               <span>Réserver mon dossard sur le site</span><span aria-hidden="true">→</span>
             </a>
-            <p className="text-[.8438rem] leading-[1.5] text-fg-muted">
+            <p className="text-t2 leading-normal text-fg-muted">
               Une minute, sans paiement. Tu bloques ton tarif, et le site te donne le lien qui ouvre l’app sur ton profil.
               Déjà préinscrit ? Ce lien est sur ta page de confirmation.
             </p>
-            <button onClick={() => entrer(MEMBRE_DEMO)} className="mt-4 self-start text-[.8125rem] text-fg-faint underline underline-offset-4 tap">
+            <button onClick={() => entrer(MEMBRE_DEMO)} className="mt-4 inline-flex min-h-cible items-center self-start text-t2 text-fg-faint underline underline-offset-4 tap">
               Voir la démo, sans compte
             </button>
           </div>
@@ -278,7 +278,7 @@ export default function Entree() {
         {vue === 'code' && (
           <form onSubmit={validerCode} className="flex flex-col gap-4" noValidate>
             {retour}
-            <h2 className="text-[1.375rem]">Ton code d’invitation.</h2>
+            <h2 className="text-t6">Ton code d’invitation.</h2>
             <Champ
               id="code" label="Le code" value={code} onChange={(e) => { setCode(e.target.value.toUpperCase()); setErreur('') }}
               autoCapitalize="characters" autoComplete="off" spellCheck="false" placeholder="8 caractères" maxLength={20}
@@ -294,7 +294,7 @@ export default function Entree() {
             {retour}
             <div>
               <span className="titre-section">Sur invitation</span>
-              <h2 className="mt-2 text-[1.375rem]">
+              <h2 className="mt-2 text-t6">
                 {parrain ? `${parrain.prenom} ${parrain.nom} t’invite.` : 'Tu es invité.'}
               </h2>
               <p className="aide mt-2">
@@ -326,8 +326,7 @@ export default function Entree() {
                 {DISTANCES.map(([v, l], i) => (
                   <label
                     key={v}
-                    className={`relative flex min-h-[46px] cursor-pointer items-center justify-center text-[.875rem] font-black uppercase ${i ? 'border-l-2 border-line' : ''} ${saisie.distance === v ? 'bg-encre text-craie' : ''}`}
-                    style={{ fontStretch: '125%' }}
+                    className={`relative flex min-h-cible cursor-pointer items-center justify-center text-t3 font-black uppercase etendu ${i ? 'border-l-2 border-line' : ''} ${saisie.distance === v ? 'bg-encre text-craie' : ''}`}
                   >
                     <input type="radio" name="distance" value={v} checked={saisie.distance === v} onChange={maj('distance')} className="absolute inset-0 cursor-pointer opacity-0" />
                     {l}
@@ -336,8 +335,8 @@ export default function Entree() {
               </div>
             </fieldset>
             <label className={`flex cursor-pointer items-start gap-3 border-2 p-3 ${champs.consent ? 'border-brand-500' : 'border-line'}`}>
-              <input type="checkbox" checked={accord} onChange={(e) => { setAccord(e.target.checked); setChamps((c) => ({ ...c, consent: undefined })) }} className="mt-0.5 h-5 w-5 shrink-0 accent-[#B5412B]" />
-              <span className="text-[.8438rem] leading-[1.45]">
+              <input type="checkbox" checked={accord} onChange={(e) => { setAccord(e.target.checked); setChamps((c) => ({ ...c, consent: undefined })) }} className="mt-0.5 h-5 w-5 shrink-0 accent-brand-500" />
+              <span className="text-t2 leading-snug">
                 J’accepte que R.O.I. utilise ces informations pour traiter ma préinscription et créer mon profil dans l’app.
                 Suppression sur simple demande à contact@runoninvestment.com.
               </span>
@@ -352,13 +351,13 @@ export default function Entree() {
         {vue === 'compte' && (
           <form onSubmit={envoyerCompte} className="flex flex-col gap-4" noValidate>
             {retour}
-            <h2 className="text-[1.375rem]">Ton compte sur le site.</h2>
+            <h2 className="text-t6">Ton compte sur le site.</h2>
             <Champ id="c-email" label="E-mail" type="email" inputMode="email" autoComplete="email" value={compte.email} onChange={(e) => { setCompte((c) => ({ ...c, email: e.target.value })); setErreur('') }} />
             <Champ id="c-mdp" label="Mot de passe" type="password" autoComplete="current-password" value={compte.mdp} onChange={(e) => { setCompte((c) => ({ ...c, mdp: e.target.value })); setErreur('') }} />
             <button type="submit" disabled={cours} aria-busy={cours} className="btn btn-impact justify-between">
               <span>Entrer</span><span aria-hidden="true">→</span>
             </button>
-            <p className="text-[.8438rem] leading-[1.5] text-fg-muted">
+            <p className="text-t2 leading-normal text-fg-muted">
               Préinscrit sans mot de passe ? Utilise le lien de ta page de confirmation, ou finalise ton dossier sur le site pour créer ton mot de passe.
             </p>
           </form>

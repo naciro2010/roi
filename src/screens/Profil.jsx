@@ -16,11 +16,11 @@ const MOBILE_WEB = /Android|iPhone|iPad|iPod/i.test(typeof navigator !== 'undefi
    app ont disparu. */
 function LigneReglage({ icon, label, hint, onClick }) {
   return (
-    <button onClick={onClick} className="flex w-full items-center gap-3.5 border-b border-line-soft px-0.5 py-[15px] text-left tap">
-      <Icon name={icon} className="h-[19px] w-[19px] shrink-0 text-fg-muted" />
-      <span className="min-w-0 flex-1 text-[.9375rem] font-medium">{label}</span>
-      {hint && <span className="shrink-0 text-[.8438rem] text-fg-faint">{hint}</span>}
-      <Icon name="chevronRight" className="h-[17px] w-[17px] shrink-0 text-fg-faint" />
+    <button onClick={onClick} className="flex w-full items-center gap-3.5 border-b border-line-soft px-0.5 py-4 text-left tap">
+      <Icon name={icon} className="h-4.5 w-4.5 shrink-0 text-fg-muted" />
+      <span className="min-w-0 flex-1 text-t4 font-medium">{label}</span>
+      {hint && <span className="shrink-0 text-t2 text-fg-faint">{hint}</span>}
+      <Icon name="chevronRight" className="h-4.5 w-4.5 shrink-0 text-fg-faint" />
     </button>
   )
 }
@@ -41,17 +41,17 @@ export default function Profil() {
     <div className="animate-screenIn no-scrollbar h-full overflow-y-auto px-5 pb-7 pt-2">
       {/* ---- Qui tu es ici. Le dossard recto/verso a quitté l'app. ---- */}
       <div className="flex items-center gap-4">
-        <span className="grid h-[66px] w-[66px] shrink-0 place-items-center rounded-full bg-encre text-[1.375rem] font-medium uppercase text-craie">
+        <span className="grid h-16 w-16 shrink-0 place-items-center rounded-full bg-encre text-t6 font-medium uppercase text-craie">
           {initials(u.name)}
         </span>
         <div className="min-w-0">
-          <h1 className="text-[1.125rem]">{u.name}</h1>
-          <p className="mt-[3px] flex flex-wrap items-center gap-2 text-[.875rem] text-fg-muted">
+          <h1 className="text-t5">{u.name}</h1>
+          <p className="mt-1 flex flex-wrap items-center gap-2 text-t3 text-fg-muted">
             {profile.title}
             <PlanBadge plan={plan} />
           </p>
-          <p className="mt-px text-[.8438rem] text-fg-faint">{u.location} · {EDITION.label}</p>
-          <p className="mt-1.5 text-[.8438rem] text-fg-muted">
+          <p className="mt-px text-t2 text-fg-faint">{u.location} · {EDITION.label}</p>
+          <p className="mt-1.5 text-t2 text-fg-muted">
             {preinscrit ? 'Préinscription n° ' : 'Dossard n° '}<b className="font-semibold tabular-nums text-fg">{numeroDossard(u.dossard.numero)}</b>
             {' '}· {distanceById(u.dossard.distance).label}
           </p>
@@ -60,13 +60,13 @@ export default function Profil() {
 
       {/* ---- Trois chiffres ---- */}
       <div className="mt-5 grid grid-cols-3 gap-2.5">
-        <Tuile value={u.roi.connections} label="personnes rencontrées" size={28} />
-        <Tuile value={u.stats.km} label="km courus à plusieurs" size={28} />
-        <Tuile value={u.roi.meetings} label="présentations faites" size={28} />
+        <Tuile value={u.roi.connections} label="personnes rencontrées" />
+        <Tuile value={u.stats.km} label="km courus à plusieurs" />
+        <Tuile value={u.roi.meetings} label="présentations faites" />
       </div>
 
       {/* ---- Ton compte : une ligne = un libellé ---- */}
-      <section className="mt-[26px]">
+      <section className="mt-7">
         <SectionTitle>Ton compte</SectionTitle>
         <div>
           <LigneReglage icon="flag" label="Ma course" hint={EDITION.label} onClick={openRace} />
@@ -88,11 +88,11 @@ export default function Profil() {
           <button
             onClick={() => setPlus((x) => !x)}
             aria-expanded={plus}
-            className="flex w-full items-center gap-3.5 border-b border-line-soft px-0.5 py-[15px] text-left tap"
+            className="flex w-full items-center gap-3.5 border-b border-line-soft px-0.5 py-4 text-left tap"
           >
-            <Icon name="sliders" className="h-[19px] w-[19px] shrink-0 text-fg-muted" />
-            <span className="min-w-0 flex-1 text-[.9375rem] font-medium">Réglages et confidentialité</span>
-            <span className="shrink-0 text-[1.125rem] text-fg-faint" aria-hidden>{plus ? '−' : '+'}</span>
+            <Icon name="sliders" className="h-4.5 w-4.5 shrink-0 text-fg-muted" />
+            <span className="min-w-0 flex-1 text-t4 font-medium">Réglages et confidentialité</span>
+            <span className="shrink-0 text-t5 text-fg-faint" aria-hidden>{plus ? '−' : '+'}</span>
           </button>
           {plus && (
             <>
@@ -115,10 +115,10 @@ export default function Profil() {
           )}
 
           {/* Mode sobriété : un interrupteur, et rien à deviner. */}
-          <div className="flex w-full items-center gap-3.5 border-b border-line-soft px-0.5 py-[15px]">
-            <Icon name="leaf" className="h-[19px] w-[19px] shrink-0 text-fg-muted" />
-            <span className="min-w-0 flex-1 text-[.9375rem] font-medium">Mode sobriété</span>
-            <button onClick={toggleEco} role="switch" aria-checked={eco} aria-label="Mode sobriété" className="shrink-0 tap">
+          <div className="flex w-full items-center gap-3.5 border-b border-line-soft px-0.5 py-4">
+            <Icon name="leaf" className="h-4.5 w-4.5 shrink-0 text-fg-muted" />
+            <span className="min-w-0 flex-1 text-t4 font-medium">Mode sobriété</span>
+            <button onClick={toggleEco} role="switch" aria-checked={eco} aria-label="Mode sobriété" className="flex min-h-cible shrink-0 items-center tap">
               <span className={`inter ${eco ? 'on' : ''}`} aria-hidden />
             </button>
           </div>
@@ -132,27 +132,27 @@ export default function Profil() {
       {/* ---- Ce que tu as déjà couru : le laissez-passer ---- */}
       {/* Avant la première édition : comment tu es entré. Après : tes courses. */}
       {u.editions.length === 0 ? (
-        <section className="mt-[26px]">
+        <section className="mt-7">
           <SectionTitle>Ton entrée</SectionTitle>
-          <div className="border-2 border-line p-[18px]">
-            <p className="text-[.9688rem] font-semibold">{u.joined}</p>
-            <p className="mt-2 text-[.8438rem] leading-snug text-fg-muted">
+          <div className="border-2 border-line p-5">
+            <p className="text-t4 font-semibold">{u.joined}</p>
+            <p className="mt-2 text-t2 leading-snug text-fg-muted">
               {EDITION.label}, {EDITION.lieu}, {EDITION.mois.toLowerCase()}. Tes courses s’afficheront ici après la ligne d’arrivée.
               {membre?.reference && !estDemo ? ` Référence ${membre.reference}.` : ''}
             </p>
           </div>
         </section>
       ) : (
-      <section className="mt-[26px]">
+      <section className="mt-7">
         <SectionTitle>Tes courses</SectionTitle>
         <div className="flex flex-col gap-2.5">
           {u.editions.map((e) => (
-            <div key={e.edition} className="rounded-xl border border-line bg-surface p-[18px]">
+            <div key={e.edition} className="rounded-xl border border-line bg-surface p-5">
               <div className="flex items-baseline justify-between gap-3">
-                <span className="text-[.9688rem] font-semibold">Édition {e.edition} · {e.nom}</span>
-                <span className="text-[.8125rem] text-fg-faint">{dateLongue(e.date)}</span>
+                <span className="text-t4 font-semibold">Édition {e.edition} · {e.nom}</span>
+                <span className="text-t2 text-fg-faint">{dateLongue(e.date)}</span>
               </div>
-              <div className="mt-3.5 flex gap-[22px]">
+              <div className="mt-3.5 flex gap-6">
                 {[
                   { v: numeroDossard(e.numero), l: 'dossard' },
                   { v: distanceById(e.distance).label, l: 'distance' },
@@ -160,12 +160,12 @@ export default function Profil() {
                   { v: `${e.classement}ᵉ`, l: `sur ${e.finishers}` },
                 ].map((c) => (
                   <span key={c.l} className="min-w-0">
-                    <span className="block text-[1.1875rem] font-medium tabular-nums">{c.v}</span>
-                    <span className="block text-[.75rem] text-fg-faint">{c.l}</span>
+                    <span className="block text-t5 font-medium tabular-nums">{c.v}</span>
+                    <span className="block text-t1 text-fg-faint">{c.l}</span>
                   </span>
                 ))}
               </div>
-              <p className="mt-3.5 border-t border-line-soft pt-3 text-[.8438rem] leading-snug text-fg-muted">{e.note}</p>
+              <p className="mt-3.5 border-t border-line-soft pt-3 text-t2 leading-snug text-fg-muted">{e.note}</p>
             </div>
           ))}
         </div>
@@ -173,27 +173,27 @@ export default function Profil() {
       )}
 
       {/* ---- Ce que tu cherches : la seule chose que les autres lisent ---- */}
-      <section className="mt-[26px]">
+      <section className="mt-7">
         <SectionTitle>Ce que tu cherches</SectionTitle>
-        <div className="rounded-xl border border-line bg-surface p-[18px]">
-          {profile.bio && <p className="text-[.9062rem] leading-[1.65] text-fg-soft">{profile.bio}</p>}
+        <div className="rounded-xl border border-line bg-surface p-5">
+          {profile.bio && <p className="text-t3 leading-relaxed text-fg-soft">{profile.bio}</p>}
 
           <div className="mt-4 flex flex-col gap-2">
             {profile.needs.map((n) => (
-              <div key={n} className="flex items-start gap-2.5 text-[.9062rem] leading-[1.4]">
-                <span className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-brand-500" />
+              <div key={n} className="flex items-start gap-2.5 text-t3 leading-snug">
+                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-500" />
                 {n}
               </div>
             ))}
           </div>
 
-          <p className="mt-[18px] text-[.8125rem] font-semibold text-fg-faint">J’apporte</p>
+          <p className="mt-5 text-t2 font-semibold text-fg-faint">J’apporte</p>
           {/* Du texte, pas des pilules : rien ici ne se touche. */}
-          <p className="mt-1.5 text-[.9062rem] leading-[1.6]">{[...profile.offering, ...profile.interests].join(' · ')}</p>
+          <p className="mt-1.5 text-t3 leading-relaxed">{[...profile.offering, ...profile.interests].join(' · ')}</p>
 
           <button
             onClick={openEditProfile}
-            className="mt-[18px] rounded-full bg-encre px-5 py-[11px] text-[.875rem] font-semibold text-craie tap"
+            className="btn btn-sm btn-encre mt-5"
           >
             Modifier mon profil
           </button>
@@ -202,20 +202,20 @@ export default function Profil() {
 
 {plus && (<>
       {/* ---- Démo : voir les deux états d'accès tels qu'ils sont ---- */}
-      {!estNatif && estDemo && <section className="mt-[26px]">
+      {!estNatif && estDemo && <section className="mt-7">
         <SectionTitle help="Cet interrupteur montre ce que voit quelqu’un dont l’abonnement a expiré.">
           Aperçu des états
         </SectionTitle>
         <div>
-          <div className="flex w-full items-center gap-3.5 border-b border-line-soft px-0.5 py-[15px]">
-            <Icon name="lock" className="h-[19px] w-[19px] shrink-0 text-fg-muted" />
-            <span className="min-w-0 flex-1 text-[.9375rem] font-medium">Abonnement expiré</span>
+          <div className="flex w-full items-center gap-3.5 border-b border-line-soft px-0.5 py-4">
+            <Icon name="lock" className="h-4.5 w-4.5 shrink-0 text-fg-muted" />
+            <span className="min-w-0 flex-1 text-t4 font-medium">Abonnement expiré</span>
             <button
               onClick={simulerExpiration}
               role="switch"
               aria-checked={etatAbo.statut === 'expire'}
               aria-label="Simuler un abonnement expiré"
-              className="shrink-0 tap"
+              className="flex min-h-cible shrink-0 items-center tap"
             >
               <span className={`inter ${etatAbo.statut === 'expire' ? 'on' : ''}`} aria-hidden />
             </button>
@@ -225,9 +225,9 @@ export default function Profil() {
 
       <button
         onClick={() => quitter()}
-        className="mt-6 flex w-full items-center justify-center gap-2 py-3 text-[.875rem] font-medium text-fg-faint tap"
+        className="mt-6 flex w-full items-center justify-center gap-2 py-3 text-t3 font-medium text-fg-faint tap"
       >
-        <Icon name="logout" className="h-[18px] w-[18px]" /> {estDemo ? 'Quitter la démo' : 'Quitter cet appareil'}
+        <Icon name="logout" className="h-4.5 w-4.5" /> {estDemo ? 'Quitter la démo' : 'Quitter cet appareil'}
       </button>
     </div>
   )
