@@ -23,6 +23,7 @@
      POST  /api/onboarding { jeton }       → { onboarding }   (introduction terminée)
      GET   /api/invitation?code=           → { invitation: { code, parrain } }
      POST  /api/preinscription { …, invitation } → { preinscription, jeton }
+     GET   /api/entreprises?q=             → { entreprises: [{ siren, nom, ville, cp }] }
      POST  /api/app/connexion { email, mdp }     → { onboarding, jeton }
      GET   /api/app/invitations?jeton=     → { code, invites }
      PATCH /api/app/profil { jeton, … }    → { onboarding }
@@ -150,6 +151,20 @@ export function parametresDuLien(url) {
     return garde.toString()
   } catch {
     return ''
+  }
+}
+
+/* L'annuaire public des entreprises, par le site : un nom ou un SIREN, cinq
+   propositions { siren, nom, ville, cp }. Une aide à la saisie : sans réponse,
+   la liste est vide et le champ se remplit à la main. */
+export async function chercherEntreprises(q) {
+  if ((q || '').trim().length < 3) return []
+  try {
+    const r = await fetch(`${SITE_URL}/api/entreprises?q=${encodeURIComponent(q.trim())}`, { headers: { Accept: 'application/json' } })
+    if (!r.ok || !(r.headers.get('content-type') || '').includes('application/json')) return []
+    return (await r.json()).entreprises || []
+  } catch {
+    return []
   }
 }
 

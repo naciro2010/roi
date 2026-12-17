@@ -4,7 +4,7 @@ import { EDITION, siteUrl } from '../data/race'
 import { plateforme } from '../lib/native'
 import {
   OBJECTIFS, MEMBRE_DEMO, depuisUrl, entrer, entrerParJeton, entrerParInvitation, entrerParCompte, quiInvite,
-  sso, adresseDuJeton, ouvrirConnexion, entrerParSso,
+  sso, adresseDuJeton, ouvrirConnexion, entrerParSso, chercherEntreprises,
 } from '../lib/membre'
 import { retourSso } from '../lib/auth'
 
@@ -22,7 +22,7 @@ import { retourSso } from '../lib/auth'
    ========================================================================== */
 
 const DISTANCES = [['5', '5 km'], ['10', '10 km']]
-const VIDE = { prenom: '', nom: '', email: '', fonction: '', entreprise: '', objectif: 'pairs', distance: '10' }
+const VIDE = { prenom: '', nom: '', email: '', fonction: '', entreprise: '', siren: '', objectif: 'pairs', distance: '10' }
 
 function Champ({ id, label, erreur, ...props }) {
   return (
@@ -30,6 +30,67 @@ function Champ({ id, label, erreur, ...props }) {
       <label htmlFor={id}>{label}</label>
       <input id={id} aria-invalid={erreur ? 'true' : undefined} {...props} />
       {erreur && <p className="champ-err mt-1">{erreur}</p>}
+    </div>
+  )
+}
+
+/* L'entreprise : on tape un nom ou un SIREN, l'annuaire public propose. En
+   choisir une pose le nom exact et garde son SIREN ; rien n'oblige à choisir. */
+function ChampEntreprise({ value, siren, erreur, onSaisie, onChoix }) {
+  const [liste, setListe] = useState([])
+  const [actif, setActif] = useState(-1)
+  const tour = useRef(0)
+  const minuteur = useRef(null)
+  const fermer = () => { tour.current += 1; window.clearTimeout(minuteur.current); setListe([]); setActif(-1) }
+  const choisir = (e) => { fermer(); onChoix(e) }
+
+  function saisir(e) {
+    const q = e.target.value
+    onSaisie(q)
+    setActif(-1)
+    window.clearTimeout(minuteur.current)
+    const moi = ++tour.current
+    if (q.trim().length < 3) return setListe([])
+    // Une réponse arrivée après une frappe plus récente ne s'affiche pas.
+    minuteur.current = window.setTimeout(() => chercherEntreprises(q).then((l) => { if (moi === tour.current) setListe(l) }), 300)
+  }
+  function clavier(e) {
+    if (!liste.length) return
+    if (e.key === 'ArrowDown') { e.preventDefault(); setActif((i) => (i + 1) % liste.length) }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); setActif((i) => (i <= 0 ? liste.length - 1 : i - 1)) }
+    else if (e.key === 'Enter' && actif >= 0) { e.preventDefault(); choisir(liste[actif]) }
+    else if (e.key === 'Escape') { e.preventDefault(); fermer() }
+  }
+
+  return (
+    <div className="champ">
+      <label htmlFor="entreprise">Entreprise</label>
+      <input
+        id="entreprise" value={value} onChange={saisir} onKeyDown={clavier} onBlur={fermer}
+        placeholder="Nom ou SIREN" autoComplete="organization" maxLength={80}
+        role="combobox" aria-autocomplete="list" aria-controls="entreprise-liste" aria-expanded={liste.length > 0}
+        aria-activedescendant={actif >= 0 ? `entreprise-${actif}` : undefined}
+        aria-invalid={erreur ? 'true' : undefined}
+      />
+      {liste.length > 0 && (
+        <ul id="entreprise-liste" role="listbox" aria-label="Entreprises trouvées" className="-mt-0.5 border-2 border-line bg-surface">
+          {liste.map((e, i) => (
+            <li
+              key={e.siren} id={`entreprise-${i}`} role="option" aria-selected={i === actif}
+              // mousedown : avant que le champ ne perde le focus.
+              onMouseDown={(ev) => { ev.preventDefault(); choisir(e) }}
+              className={`min-h-[44px] cursor-pointer px-3.5 py-2.5 ${i > 0 ? 'border-t border-line-soft' : ''} ${i === actif ? 'bg-encre text-craie' : ''}`}
+            >
+              <span className="block text-[.9062rem] font-semibold leading-snug">{e.nom}</span>
+              <span className={`block text-[.8125rem] ${i === actif ? 'text-craie/70' : 'text-fg-muted'}`}>
+                {[e.cp, e.ville].filter(Boolean).join(' ')} · SIREN {e.siren}
+              </span>
+            </li>
+          ))}
+        </ul>
+      )}
+      {erreur && <p className="champ-err mt-1">{erreur}</p>}
+      {siren && !erreur && <p className="aide mt-1.5 text-[.8125rem]">SIREN {siren.replace(/(\d{3})(?=\d)/g, '$1 ')}. Ton dossier sera validé plus vite.</p>}
     </div>
   )
 }
@@ -246,10 +307,13 @@ export default function Entree() {
               <Champ id="nom" label="Nom" value={saisie.nom} onChange={maj('nom')} erreur={champs.nom} autoComplete="family-name" />
             </div>
             <Champ id="email" label="E-mail professionnel" type="email" inputMode="email" value={saisie.email} onChange={maj('email')} erreur={champs.email} autoComplete="email" />
-            <div className="grid grid-cols-2 gap-3">
-              <Champ id="fonction" label="Poste ou activité" value={saisie.fonction} onChange={maj('fonction')} erreur={champs.fonction && 'Ton poste ou ton activité.'} placeholder="Fondatrice, DG…" autoComplete="organization-title" />
-              <Champ id="entreprise" label="Entreprise" value={saisie.entreprise} onChange={maj('entreprise')} erreur={champs.entreprise && 'Ton entreprise.'} autoComplete="organization" />
-            </div>
+            <Champ id="fonction" label="Poste ou activité" value={saisie.fonction} onChange={maj('fonction')} erreur={champs.fonction && 'Ton poste ou ton activité.'} placeholder="Fondatrice, DG…" autoComplete="organization-title" />
+            <ChampEntreprise
+              value={saisie.entreprise} siren={saisie.siren} erreur={champs.entreprise && 'Ton entreprise.'}
+              // Le nom retapé ne vaut plus le SIREN choisi.
+              onSaisie={(v) => { setSaisie((x) => ({ ...x, entreprise: v, siren: '' })); setChamps((c) => ({ ...c, entreprise: undefined })) }}
+              onChoix={(e) => { setSaisie((x) => ({ ...x, entreprise: e.nom.slice(0, 80), siren: e.siren })); setChamps((c) => ({ ...c, entreprise: undefined })) }}
+            />
             <div className="champ">
               <label htmlFor="objectif">Ton objectif principal</label>
               <select id="objectif" value={saisie.objectif} onChange={maj('objectif')}>
