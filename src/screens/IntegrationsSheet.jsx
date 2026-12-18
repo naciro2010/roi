@@ -29,7 +29,7 @@ export default function IntegrationsSheet({ onClose }) {
       </p>
 
       {/* ---- Strava ---- */}
-      <div className="mt-5 border-2 border-line bg-surface p-5">
+      <div className="mt-5 rounded-xl border border-line bg-surface shadow-card p-5">
         <div className="flex items-center gap-3.5">
           <ServiceLogo service={STRAVA} />
           <div className="min-w-0 flex-1">

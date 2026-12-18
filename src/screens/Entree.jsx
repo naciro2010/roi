@@ -73,7 +73,7 @@ function ChampEntreprise({ value, siren, erreur, onSaisie, onChoix }) {
         aria-invalid={erreur ? 'true' : undefined}
       />
       {liste.length > 0 && (
-        <ul id="entreprise-liste" role="listbox" aria-label="Entreprises trouvées" className="-mt-0.5 border-2 border-line bg-surface">
+        <ul id="entreprise-liste" role="listbox" aria-label="Entreprises trouvées" className="mt-2 rounded-xl border border-line bg-surface p-1 shadow-float">
           {liste.map((e, i) => (
             <li
               key={e.siren} id={`entreprise-${i}`} role="option" aria-selected={i === actif}
@@ -213,15 +213,15 @@ export default function Entree() {
 
   return (
     <div className="no-scrollbar absolute inset-0 z-50 flex flex-col overflow-y-auto bg-canvas">
-      {/* L'aplat terracotta du site : le logotype, ce qu'est R.O.I, en une phrase. */}
-      <header className="surface-terre px-6 pb-8 pt-5">
+      {/* Comme l'accueil du site : le logotype, ce qu'est R.O.I, en une phrase. */}
+      <header className="px-6 pb-2 pt-5">
         <div className="mx-auto flex w-full max-w-feuille items-center justify-between">
           <Logo grand />
-          <span className="mono text-t1">{EDITION.label} · {EDITION.moisCourt}</span>
+          <span className="mono text-t1 text-fg-muted">{EDITION.label} · {EDITION.moisCourt}</span>
         </div>
         <div className="mx-auto mt-8 w-full max-w-feuille">
-          <h1 className="text-t8">On court le matin. On parle business l’après-midi.</h1>
-          <p className="mt-4 max-w-mesure text-t4 leading-normal">
+          <h1 className="text-t8">On court le matin. <span className="text-brand-500">On parle business l’après-midi.</span></h1>
+          <p className="mt-4 max-w-mesure text-t4 leading-normal text-fg-muted">
             Ton profil, tes rendez-vous et tes contacts au même endroit. Tu entres avec ta préinscription,
             ou sur l’invitation d’un membre.
           </p>
@@ -322,11 +322,11 @@ export default function Entree() {
             </div>
             <fieldset className="champ">
               <legend className="lbl">Distance envisagée</legend>
-              <div className="grid grid-cols-2 border-2 border-line">
-                {DISTANCES.map(([v, l], i) => (
+              <div className="grid grid-cols-2 gap-1 rounded-lg bg-craie-2 p-1">
+                {DISTANCES.map(([v, l]) => (
                   <label
                     key={v}
-                    className={`relative flex min-h-cible cursor-pointer items-center justify-center text-t3 font-black uppercase etendu ${i ? 'border-l-2 border-line' : ''} ${saisie.distance === v ? 'bg-encre text-craie' : ''}`}
+                    className={`relative flex min-h-cible cursor-pointer items-center justify-center rounded text-t3 font-medium transition-colors ${saisie.distance === v ? 'bg-surface text-fg shadow-card' : 'text-fg-muted'}`}
                   >
                     <input type="radio" name="distance" value={v} checked={saisie.distance === v} onChange={maj('distance')} className="absolute inset-0 cursor-pointer opacity-0" />
                     {l}
@@ -334,7 +334,7 @@ export default function Entree() {
                 ))}
               </div>
             </fieldset>
-            <label className={`flex cursor-pointer items-start gap-3 border-2 p-3 ${champs.consent ? 'border-brand-500' : 'border-line'}`}>
+            <label className={`flex cursor-pointer items-start gap-3 rounded-xl border bg-surface p-4 ${champs.consent ? 'border-brand-500' : 'border-line'}`}>
               <input type="checkbox" checked={accord} onChange={(e) => { setAccord(e.target.checked); setChamps((c) => ({ ...c, consent: undefined })) }} className="mt-0.5 h-5 w-5 shrink-0 accent-brand-500" />
               <span className="text-t2 leading-snug">
                 J’accepte que R.O.I. utilise ces informations pour traiter ma préinscription et créer mon profil dans l’app.

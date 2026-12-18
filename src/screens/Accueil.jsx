@@ -96,7 +96,7 @@ function ligneEntrainement({ planEntrainement: plan, openEntrainement }) {
 function Nouvelle({ n, onOpen }) {
   const cat = CATEGORIES[n.categorie]
   return (
-    <button onClick={onOpen} className="w-full rounded-xl border border-line bg-surface p-5 text-left tap">
+    <button onClick={onOpen} className="w-full rounded-xl border border-line bg-surface p-5 text-left shadow-card tap">
       <div className="flex items-baseline gap-2 text-t2">
         <span className="font-semibold text-brand-500">{cat.label}</span>
         <span className="text-fg-faint">· {dateNouvelle(n.date)}</span>

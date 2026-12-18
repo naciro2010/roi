@@ -70,7 +70,7 @@ L'app n'a pas de base à elle : elle lit et écrit **la base PostgreSQL du site*
 ### La charte : celle du site
 
 - **Couleurs** : craie `#EFEDE8`, encre `#111111`, terracotta `#B5412B` (accent), terracotta clair `#D9573C` (le même accent sur l'encre), gris `#8C877E`. Deux gris assombris (`#4A4742`, `#66625A`) servent au texte secondaire sur la craie, où le gris de la charte ne tient pas 4,5:1.
-- **Typographie** : Archivo. Titres (`h1`, `h2`, `.display`) en 900 étendu, capitales ; titres de section (`.titre-section`) en 600, capitales espacées, à l'encre ; boutons en capitales espacées.
+- **Typographie** : Archivo, en largeur normale (charte V4, comme le site). Titres (`h1`, `h2`, `.display`) en 600, casse de phrase, interlettrage serré ; titres de section (`.titre-section`) en 500, petites capitales espacées, en gris ; boutons en casse de phrase. Cartes blanches aux angles adoucis (16 px), filets fins, ombres diffuses.
 - **L'accent** : le terracotta est réservé à ce qui se touche ou change d'état (boutons, liens, onglet actif, non-lu). Un titre de section n'est pas en terracotta.
 - **Formes** : angles droits partout (l'échelle `borderRadius` vaut 0, sauf `full`), boutons et puces en pilule. Deux poids de filet : 2 px pour ce qui se touche (lignes d'action, champs, sélecteur segmenté), 1 px pour ce qui se lit (cartes du fil, tuiles, nouvelles).
 - **Cibles tactiles** : 44 px au moins pour tout ce qui se touche (en-tête, liens de section, actions du fil).
@@ -81,7 +81,7 @@ L'app n'a pas de base à elle : elle lit et écrit **la base PostgreSQL du site*
   - **Étiquettes et puces** : `tag` (un état, en capitales) et `puce` (un choix ou un filtre, en bas de casse).
   - **Cibles** : tout ce qui se touche mesure au moins 44 px (`min-h-cible`, `h-cible w-cible`). Un avatar cliquable garde son dessin et étend sa zone de toucher (`zone-large`).
   - **Styles en ligne** : seulement pour une valeur calculée (hauteur d'une barre, largeur d'une jauge, couleur d'un service).
-- **Chiffres** : compte à rebours, stats et numéros de dossard en Archivo 900 étendu, comme les prix et les distances du site (règle `.tabular-nums.font-medium` de `src/index.css`).
+- **Chiffres** : compte à rebours, stats et numéros de dossard en Archivo 600 à chiffres tabulaires, comme les prix et les distances du site (règle `.tabular-nums.font-medium` de `src/index.css`).
 - **Sélecteur segmenté** : des cases jointives cernées d'encre, l'active à l'encre (`.segmente`), comme le choix de distance du site.
 - **Logotype** : `ROI`, O en piste à trois couloirs, le même tracé que `assets/logo-s.svg` du site (composant `Logo`). L'icône est le O en piste, encre sur terracotta.
 - Les jetons vivent dans `tailwind.config.js` ; les noms historiques (`brand`, `surface`, `fg`…) pointent dans la palette du site.

@@ -36,7 +36,7 @@ function Choix({ on, label, detail, onClick }) {
       type="button"
       onClick={onClick}
       aria-pressed={on}
-      className={`flex w-full items-center gap-3.5 border-2 border-line px-5 py-3.5 text-left tap ${on ? 'bg-encre text-craie' : 'bg-surface'}`}
+      className={`flex w-full items-center gap-3.5 rounded-xl border border-line px-5 py-3.5 text-left tap ${on ? 'bg-encre text-craie' : 'bg-surface'}`}
     >
       <span className="min-w-0 flex-1">
         <span className="block text-t4 font-semibold leading-snug">{label}</span>
@@ -313,7 +313,7 @@ function Seance({ s, semaine, onRetour, onClose }) {
       {/* ---- Ce que tu en dis ---- */}
       <div className="mt-6">
         {etat && demande !== 'ressenti' ? (
-          <div className="border-2 border-line p-5">
+          <div className="rounded-xl border border-line bg-surface p-5">
             <p className="text-t4 font-semibold">
               {etat.etat === 'fait' ? 'Tu l’as faite' : 'Tu l’as sautée'}
               {etat.ressenti ? ` · ${RESSENTIS.find((r) => r.id === etat.ressenti)?.label.toLowerCase()}` : ''}
@@ -505,7 +505,7 @@ export default function EntrainementSheet({ seance: seanceInitiale = null, onClo
 
       <div className="mt-3 flex flex-col gap-2.5">
         {semaine.seances.map((s) => (
-          <button key={s.id} onClick={() => setSeanceId(s.id)} className="flex w-full items-stretch border-2 border-line bg-surface text-left tap">
+          <button key={s.id} onClick={() => setSeanceId(s.id)} className="flex w-full items-stretch rounded-xl border border-line bg-surface shadow-card text-left tap">
             <span className="flex w-16 shrink-0 flex-col items-center justify-center border-r-2 border-line py-3">
               <span className="text-t1 font-semibold uppercase tracking-mono text-brand-500">{JOURS_COURTS[jourDe(s.date)]}</span>
               <span className="mt-0.5 text-t5 font-medium leading-none tabular-nums">{lire(s.date).getDate()}</span>
@@ -523,7 +523,7 @@ export default function EntrainementSheet({ seance: seanceInitiale = null, onClo
           </button>
         ))}
         {semaine.seances.length === 0 && (
-          <p className="aide border-2 border-dashed border-line p-5 text-t3">Rien à courir cette semaine-là.</p>
+          <p className="aide rounded-xl border border-dashed border-line-strong p-5 text-t3">Rien à courir cette semaine-là.</p>
         )}
       </div>
       {stravaDispo && !strava.connecte && index === plan.courante && (
@@ -564,7 +564,7 @@ export default function EntrainementSheet({ seance: seanceInitiale = null, onClo
       <div className="mt-6 flex flex-col gap-2.5">
         <button onClick={() => setModifier(true)} className="btn btn-ghost w-full">Changer mes jours ou mon objectif</button>
         {arret ? (
-          <div className="border-2 border-line p-5">
+          <div className="rounded-xl border border-line bg-surface p-5">
             <p className="text-t3 leading-snug">Arrêter efface le plan et ce que tu y as noté. Tes sorties, elles, restent.</p>
             <div className="mt-3 flex gap-2.5">
               <button onClick={() => setArret(false)} className="btn btn-ghost flex-1">Garder</button>

@@ -134,7 +134,7 @@ export default function Profil() {
       {u.editions.length === 0 ? (
         <section className="mt-7">
           <SectionTitle>Ton entrée</SectionTitle>
-          <div className="border-2 border-line p-5">
+          <div className="rounded-xl border border-line bg-surface p-5">
             <p className="text-t4 font-semibold">{u.joined}</p>
             <p className="mt-2 text-t2 leading-snug text-fg-muted">
               {EDITION.label}, {EDITION.lieu}, {EDITION.mois.toLowerCase()}. Tes courses s’afficheront ici après la ligne d’arrivée.

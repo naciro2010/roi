@@ -1,10 +1,11 @@
 /* ==========================================================================
-   R.O.I — RUN ON INVESTMENT · L'app · à la charte du site (charte V3)
+   R.O.I — RUN ON INVESTMENT · L'app · à la charte du site (charte V4)
    Craie · Encre · Terracotta — Archivo variable, et rien d'autre.
 
-   Même identité que runoninvestment.com : titres en Archivo 900 étendu, capitales ;
-   mentions en 600, capitales espacées ; angles droits ; filets d'encre ;
-   boutons en pilule ; le logotype ROI au O en piste. Les jetons de couleur
+   Même identité que runoninvestment.com : titres en Archivo 600, casse de
+   phrase, interlettrage serré ; mentions en 500 ; cartes blanches aux angles
+   adoucis ; filets fins ; ombres diffuses ; boutons en pilule ; le logotype
+   ROI au O en piste. Les jetons de couleur
    vivent dans tailwind.config.js ; cette feuille tient les composants partagés.
    ========================================================================== */
 
@@ -32,21 +33,23 @@
 @tailwind utilities;
 
 :root {
-  --craie: #EFEDE8;
-  --craie-2: #E3E0D9;
-  --surface: #EFEDE8;
-  --encre: #111111;
-  --encre-2: #111111;
+  --craie: #F6F4EF;
+  --craie-2: #ECE8E0;
+  --surface: #FFFEFB;
+  --encre: #141414;
+  --encre-2: #2A2826;
   --impact: #B5412B;       /* terracotta : accent sur fond clair, aplats */
   --impact-clair: #D9573C; /* le même accent, lisible sur l'encre */
   --gris: #8C877E;
   --beton: #66625A;
-  --muted: #4A4742;
-  --texte: #111111;
-  --ligne: #111111;
-  --separateur: #8C877E;
-  --ligne-forte: #111111;
-  --voile: rgba(17, 17, 17, 0.55);
+  --muted: #55514B;
+  --texte: #141414;
+  --ligne: rgba(20, 20, 20, 0.1);
+  --separateur: rgba(20, 20, 20, 0.09);
+  --ligne-forte: rgba(20, 20, 20, 0.28);
+  --voile: rgba(14, 12, 10, 0.42);
+  --ombre: 0 1px 2px rgba(20, 16, 10, 0.04), 0 8px 24px -14px rgba(20, 16, 10, 0.2);
+  --courbe: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 html,
@@ -87,11 +90,10 @@ body {
      casse normale : on lit un nom, on affiche un titre. */
   h1,
   h2 {
-    font-stretch: 125%;
-    font-weight: 900;
-    line-height: 1;
-    letter-spacing: -0.035em;
-    text-transform: uppercase;
+    font-stretch: 100%;
+    font-weight: 600;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
     overflow-wrap: break-word;
     text-wrap: balance;
   }
@@ -105,8 +107,8 @@ body {
   /* Les capitales qui restent (les titres de section) : Archivo 600,
      légèrement espacé, jamais en mono. */
   .uppercase:not(h1):not(h2) {
-    font-weight: 600;
-    letter-spacing: 0.14em;
+    font-weight: 500;
+    letter-spacing: 0.1em;
   }
 
   /* ---- Focus clavier ----
@@ -132,7 +134,7 @@ body {
   input,
   textarea,
   select {
-    border-radius: 0;
+    border-radius: 10px;
   }
   input::placeholder,
   textarea::placeholder {
@@ -160,8 +162,9 @@ body {
     --texte: #EFEDE8;
     --muted: rgba(239, 237, 232, 0.7);
     --beton: rgba(239, 237, 232, 0.6);
-    --ligne: rgba(239, 237, 232, 0.3);
-    --separateur: #8C877E;
+    --ligne: rgba(239, 237, 232, 0.16);
+    --separateur: rgba(239, 237, 232, 0.14);
+    --surface: rgba(239, 237, 232, 0.06);
   }
   /* Sur l'encre, l'accent passe au terracotta clair, comme sur le site. */
   .surface-hero .text-brand-500,
@@ -175,8 +178,8 @@ body {
     --texte: #EFEDE8;
     --muted: #EFEDE8;
     --beton: #EFEDE8;
-    --ligne: #EFEDE8;
-    --separateur: rgba(239, 237, 232, 0.5);
+    --ligne: rgba(239, 237, 232, 0.35);
+    --separateur: rgba(239, 237, 232, 0.3);
   }
   .surface-terre a:focus-visible,
   .surface-terre button:focus-visible {
@@ -199,18 +202,19 @@ body {
   /* Plus de flou ni de barre translucide : la nav et l'en-tête sont craie. */
   .glass,
   .glass-dark {
-    background: var(--craie);
+    background: color-mix(in srgb, var(--craie) 86%, transparent);
+    -webkit-backdrop-filter: saturate(1.4) blur(16px);
+    backdrop-filter: saturate(1.4) blur(16px);
     color: var(--texte);
   }
 
   /* ---- Types ---- */
   .display {
     font-family: 'Archivo VF', Archivo, system-ui, sans-serif;
-    font-stretch: 125%;
-    font-weight: 900;
-    line-height: 0.95;
-    letter-spacing: -0.035em;
-    text-transform: uppercase;
+    font-stretch: 100%;
+    font-weight: 600;
+    line-height: 1.02;
+    letter-spacing: -0.03em;
     font-variant-numeric: tabular-nums;
   }
   .titre {
@@ -223,9 +227,9 @@ body {
   /* `.mono` n'a plus rien de monospace : c'est l'étiquette en capitales. */
   .mono {
     font-family: 'Archivo VF', Archivo, system-ui, sans-serif;
-    font-weight: 600;
+    font-weight: 500;
     text-transform: uppercase;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.1em;
   }
   /* La typo évidée disparaît avec le style affiche : un titre est plein. */
   .creuse {
@@ -239,12 +243,12 @@ body {
   .titre-section {
     display: block;
     font-family: 'Archivo VF', Archivo, system-ui, sans-serif;
-    font-weight: 600;
+    font-weight: 500;
     font-size: theme('fontSize.t1');
-    letter-spacing: 0.16em;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
     line-height: 1.4;
-    color: var(--texte);
+    color: var(--muted);
   }
   .tmark {
     display: inline-flex;
@@ -267,8 +271,9 @@ body {
 
   /* ---- Barre d'accent et filet (le damier d'arrivée est retiré) ---- */
   .bar {
-    height: 6px;
-    width: 64px;
+    height: 3px;
+    width: 40px;
+    border-radius: 3px;
     background: var(--impact);
   }
   .laligne {
@@ -284,18 +289,20 @@ body {
     justify-content: center;
     gap: 8px;
     font-family: inherit;
-    font-weight: 600;
-    font-size: theme('fontSize.t2');
+    font-weight: 500;
+    font-size: theme('fontSize.t4');
     line-height: 1.2;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+    letter-spacing: -0.005em;
     text-decoration: none;
     cursor: pointer;
     min-height: theme('spacing.bouton');
     padding: theme('spacing.2') theme('spacing.6');
     border-radius: 999px;
-    border: 2px solid transparent;
-    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    border: 1px solid transparent;
+    transition: background 0.2s var(--courbe), color 0.2s var(--courbe), border-color 0.2s var(--courbe), transform 0.2s var(--courbe);
+  }
+  .btn:active:not([disabled]) {
+    transform: scale(0.985);
   }
   /* La flèche des anciens boutons n'a plus lieu d'être : on la masque
      plutôt que de la retirer de trente écrans. */
@@ -310,7 +317,8 @@ body {
   .btn-impact {
     background: var(--impact);
     border-color: var(--impact);
-    color: #EFEDE8;
+    color: #fff;
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.18) inset, 0 8px 20px -10px rgba(181, 65, 43, 0.7);
   }
   .btn-encre {
     background: var(--encre);
@@ -351,7 +359,7 @@ body {
   .btn-sm {
     min-height: theme('spacing.cible');
     padding: theme('spacing.2') theme('spacing.4');
-    font-size: theme('fontSize.t1');
+    font-size: theme('fontSize.t2');
   }
 
 
@@ -373,12 +381,10 @@ body {
     border-bottom: 1px solid var(--separateur);
   }
   .fiche dt {
-    font-size: theme('fontSize.t1');
-    font-weight: 600;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--impact);
-    padding-top: 0.1em;
+    font-size: theme('fontSize.t2');
+    font-weight: 400;
+    color: var(--muted);
+    padding-top: 0.05em;
   }
   .fiche dd {
     font-size: theme('fontSize.t3');
@@ -403,12 +409,11 @@ body {
     padding: theme('spacing[1.5]') theme('spacing.3');
     border-radius: 999px;
     border: 1px solid var(--ligne);
-    background: var(--craie);
+    background: var(--surface);
     font-family: inherit;
-    font-weight: 600;
+    font-weight: 500;
     font-size: theme('fontSize.t1');
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
+    letter-spacing: 0;
     line-height: 1.2;
     color: var(--texte);
     white-space: nowrap;
@@ -424,7 +429,7 @@ body {
     padding: theme('spacing[1.5]') theme('spacing[3.5]');
     border-radius: 999px;
     border: 1px solid var(--ligne);
-    background: var(--craie);
+    background: var(--surface);
     font-size: theme('fontSize.t2');
     font-weight: 500;
     line-height: 1.3;
@@ -499,18 +504,21 @@ body {
     width: 100%;
   }
 
-  /* ---- Carte de contenu : 18 px, un filet, le fond surface. ---- */
+  /* ---- Carte de contenu : une surface blanche, un filet fin, une ombre diffuse. ---- */
   .carte {
-    border: 2px solid var(--ligne);
+    border: 1px solid var(--ligne);
+    border-radius: 16px;
     background: var(--surface);
+    box-shadow: var(--ombre);
     padding: theme('spacing.5');
   }
   .carte + .carte {
     margin-top: 12px;
   }
   .surface-hero .carte {
-    background: transparent;
-    border-color: var(--craie);
+    background: rgba(239, 237, 232, 0.06);
+    border-color: rgba(239, 237, 232, 0.16);
+    box-shadow: none;
   }
 
   /* ---- Ligne d'action : une pastille, un libellé, une phrase, un chevron. ---- */
@@ -520,9 +528,12 @@ body {
     gap: 14px;
     width: 100%;
     text-align: left;
-    border: 2px solid var(--ligne);
+    border: 1px solid var(--ligne);
+    border-radius: 16px;
     background: var(--surface);
+    box-shadow: var(--ombre);
     padding: theme('spacing.4') theme('spacing.5');
+    transition: transform 0.2s var(--courbe);
   }
 
   /* ---- Pastille d'icône : ronde, neutre par défaut. ---- */
@@ -534,7 +545,7 @@ body {
     flex: none;
     border-radius: 50%;
     background: var(--craie);
-    border: 1px solid var(--ligne);
+    border: 1px solid transparent;
     color: var(--texte);
   }
   .ico.plein {
@@ -604,20 +615,20 @@ body {
     gap: 10px;
   }
   .cadre > * {
-    border: 2px solid var(--ligne);
+    border: 1px solid var(--ligne);
+    border-radius: 16px;
     background: var(--surface);
+    box-shadow: var(--ombre);
   }
 
   /* ---- Champs : une pilule sur le fond surface, le libellé au-dessus ---- */
   .champ > label,
   .champ > .lbl {
     display: block;
-    font-size: theme('fontSize.t1');
-    font-weight: 600;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+    font-size: theme('fontSize.t3');
+    font-weight: 500;
     color: var(--texte);
-    margin-bottom: 6px;
+    margin-bottom: 8px;
   }
   .champ input,
   .champ select,
@@ -629,14 +640,16 @@ body {
     font-weight: 400;
     color: var(--texte);
     background: var(--surface);
-    border: 2px solid var(--ligne);
-    border-radius: 0;
-    padding: theme('spacing.3') theme('spacing[3.5]');
+    border: 1px solid rgba(20, 20, 20, 0.16);
+    border-radius: 10px;
+    padding: theme('spacing.3') theme('spacing.4');
+    min-height: 3.25rem;
     width: 100%;
     min-width: 0;
     -webkit-appearance: none;
     appearance: none;
-    transition: border-color 0.15s ease;
+    box-shadow: 0 1px 2px rgba(20, 16, 10, 0.04);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
   }
   .surface-hero .champ input,
   .surface-hero .input-ligne {
@@ -661,7 +674,8 @@ body {
   .champ textarea:focus,
   .input-ligne:focus {
     outline: none;
-    border-color: var(--texte);
+    border-color: var(--impact);
+    box-shadow: 0 0 0 4px rgba(181, 65, 43, 0.16);
   }
   .champ-err {
     font-size: theme('fontSize.t2');
@@ -672,7 +686,8 @@ body {
     line-height: 1.5;
     padding: theme('spacing.3') theme('spacing[3.5]');
     background: var(--surface);
-    border: 2px solid var(--ligne);
+    border: 1px solid var(--ligne);
+    border-radius: 12px;
     color: var(--texte);
   }
   .form-msg.ok {
@@ -682,6 +697,7 @@ body {
   /* ---- Les étapes du dossier (demande → justificatif → validé → payé) ---- */
   .etape-suivi {
     position: relative;
+    border-radius: 14px;
     padding: theme('spacing[3.5]');
     display: flex;
     flex-direction: column;
@@ -720,9 +736,8 @@ body {
      Les chiffres (compte à rebours, stats, numéros de dossard) sont en
      Archivo 900 étendu, comme les prix et les distances du site. */
   .tabular-nums.font-medium {
-    font-stretch: 125%;
-    font-weight: 900;
-    letter-spacing: -0.035em;
+    font-weight: 600;
+    letter-spacing: -0.03em;
   }
   /* Deux poids de filet : 2 px pour ce qui se touche (lignes d'action,
      champs, sélecteur), 1 px pour ce qui se lit (cartes du fil, tuiles,
@@ -732,27 +747,28 @@ body {
     display: grid;
     grid-auto-flow: column;
     grid-auto-columns: minmax(0, 1fr);
-    border: 2px solid var(--ligne);
+    gap: 4px;
+    padding: 4px;
+    border-radius: 14px;
+    background: var(--craie-2);
   }
   .segmente > button {
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 6px;
-    min-height: 48px;
+    min-height: 44px;
     padding: 0 theme('spacing[1.5]');
-    font-weight: 600;
-    font-size: theme('fontSize.t1');
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--texte);
-  }
-  .segmente > button + button {
-    border-left: 2px solid var(--ligne);
+    border-radius: 10px;
+    font-weight: 500;
+    font-size: theme('fontSize.t2');
+    color: var(--muted);
+    transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
   }
   .segmente > button[aria-current='page'] {
-    background: var(--encre);
-    color: var(--craie);
+    background: var(--surface);
+    color: var(--texte);
+    box-shadow: 0 1px 2px rgba(20, 16, 10, 0.08), 0 4px 12px -6px rgba(20, 16, 10, 0.25);
   }
 
   .tap {
@@ -813,5 +829,5 @@ h1.font-medium,
 h2.font-medium,
 h1.font-semibold,
 h2.font-semibold {
-  font-weight: 900;
+  font-weight: 600;
 }

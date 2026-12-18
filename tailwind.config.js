@@ -1,42 +1,41 @@
 /** @type {import('tailwindcss').Config} */
 
 /* ==========================================================================
-   R.O.I — RUN ON INVESTMENT · L'app, à la charte du site (charte V3)
-   Les cinq couleurs du site : craie, encre, terracotta, terracotta clair
-   (le même accent sur l'encre), gris. Une seule famille, Archivo : 900 étendu
-   en capitales pour les titres, 600 en capitales espacées pour les mentions,
-   400 pour le texte. Des angles droits, des filets d'encre, des boutons en
-   pilule. Aucune ombre.
+   R.O.I — RUN ON INVESTMENT · L'app, à la charte du site (charte V4)
+   Craie, encre, terracotta, et de l'air. Une seule famille, Archivo en
+   largeur normale : 600 en casse de phrase pour les titres, 500 pour les
+   mentions, 400 pour le texte. Des cartes blanches aux angles adoucis, des
+   filets fins, des ombres diffuses ; la terracotta est un accent.
 
    Les noms de jetons historiques de l'app (canvas, surface, fg, brand, gold,
    success…) sont conservés pour que les écrans n'aient pas à changer : ils
    pointent tous dans la palette du site.
    ========================================================================== */
 
-const CRAIE = '#EFEDE8' // fond de toutes les pages, cartes comprises
-const SURFACE = '#EFEDE8' // les cartes sont de la craie cernée d'encre, comme sur le site
-const CRAIE_2 = '#E3E0D9' // sélecteur segmenté, boutons ronds secondaires (craie assombrie)
-const CRAIE_3 = '#D5D1C8'
-const ENCRE = '#111111' // texte, filets, l'unique bloc plein par écran
-const ENCRE_2 = '#111111'
+const CRAIE = '#F6F4EF' // fond de toutes les pages
+const SURFACE = '#FFFEFB' // les cartes : une surface posée sur la craie
+const CRAIE_2 = '#ECE8E0' // sélecteur segmenté, boutons ronds secondaires (craie assombrie)
+const CRAIE_3 = '#DDD8CE'
+const ENCRE = '#141414' // texte, l'unique bloc plein par écran
+const ENCRE_2 = '#2A2826'
 const IMPACT = '#B5412B' // terracotta : l'accent sur fond clair, les aplats
 const IMPACT_CLAIR = '#D9573C' // le même accent, lisible sur l'encre
 const IMPACT_SOMBRE = '#8F3221'
 const GRIS = '#8C877E' // le gris de la charte : filets fins, texte sur l'encre
 const MUTED = '#4A4742' // descriptions (le gris de la charte, assombri pour tenir 4,5:1 sur la craie)
 const BETON = '#66625A' // méta, horodatage, placeholders (même raison)
-const LIGNE = ENCRE // cartes, tuiles, champs : un filet d'encre
-const SEPARATEUR = GRIS // lignes de liste
-const LIGNE_FORTE = ENCRE
+const LIGNE = 'rgba(20,20,20,0.10)' // cartes, tuiles, champs : un filet fin
+const SEPARATEUR = 'rgba(20,20,20,0.09)' // lignes de liste
+const LIGNE_FORTE = 'rgba(20,20,20,0.28)'
 
 export default {
   content: ['./index.html', './src/**/*.{js,jsx}'],
   theme: {
-    /* Des angles droits partout, comme sur le site. Seul `full` arrondit :
-       boutons, puces et avatars sont des pilules. */
+    /* Des angles adoucis, comme sur le site : 10 px pour un champ, 16 pour
+       une carte, 24 pour une feuille. Boutons, puces et avatars en pilule. */
     borderRadius: {
-      none: '0', sm: '0', DEFAULT: '0', md: '0', lg: '0',
-      xl: '0', '2xl': '0', '3xl': '0', full: '999px',
+      none: '0', sm: '6px', DEFAULT: '10px', md: '10px', lg: '14px',
+      xl: '16px', '2xl': '20px', '3xl': '24px', full: '999px',
     },
     /* L'échelle de texte : neuf tailles, pas une de plus. `t1` (12 px) est le
        plancher : rien ne s'écrit plus petit. Les tailles par défaut de Tailwind
@@ -80,7 +79,7 @@ export default {
       zIndex: { dessus: '500' }, // au-dessus de la carte (Leaflet)
       flex: { 2: '2 2 0%' },
       gridTemplateColumns: { fin: '1fr auto' },
-      lineHeight: { titre: '.9' },
+      lineHeight: { titre: '1.02' },
       colors: {
         /* Ni blanc ni noir purs : la craie et l'encre les remplacent partout,
            y compris là où l'app disait `text-white`. */
@@ -104,7 +103,7 @@ export default {
         // Texte : encre pleine, puis les gris chauds.
         fg: { DEFAULT: ENCRE, soft: ENCRE_2, muted: MUTED, faint: BETON },
         // Le voile posé derrière les sheets.
-        voile: 'rgba(17,17,17,0.55)',
+        voile: 'rgba(14,12,10,0.42)',
 
         /* L'accent unique : le terracotta. Les tons clairs de l'échelle
            sont des craies (pour les tuiles), le 900 l'encre. */
@@ -132,9 +131,14 @@ export default {
         sans: ['"Archivo VF"', 'Archivo', 'system-ui', 'sans-serif'],
         mono: ['"Archivo VF"', 'Archivo', 'system-ui', 'sans-serif'],
       },
-      /* Aucune ombre : la hiérarchie passe par la bordure et le fond. */
+      /* Des ombres diffuses, jamais dures : la hiérarchie passe par la surface. */
       boxShadow: {
-        soft: 'none', card: 'none', float: 'none', brand: 'none', ring: 'none', dossard: 'none',
+        soft: '0 1px 2px rgba(20,16,10,.04), 0 8px 24px -14px rgba(20,16,10,.2)',
+        card: '0 1px 2px rgba(20,16,10,.04), 0 8px 24px -14px rgba(20,16,10,.2)',
+        float: '0 1px 2px rgba(20,16,10,.05), 0 24px 60px -20px rgba(20,16,10,.3)',
+        brand: '0 8px 20px -10px rgba(181,65,43,.7)',
+        ring: '0 0 0 4px rgba(181,65,43,.16)',
+        dossard: '0 24px 60px -24px rgba(20,16,10,.3)',
       },
       backgroundImage: {
         mesh: 'none',
@@ -146,9 +150,9 @@ export default {
       },
       letterSpacing: {
         // Les mentions en capitales sont espacées, comme sur le site.
-        mono: '.14em',
-        label: '.16em',
-        titre: '-.02em', // titres et chiffres
+        mono: '.1em',
+        label: '.1em',
+        titre: '-.025em', // titres et chiffres
       },
       keyframes: {
         fadeIn: { '0%': { opacity: '0' }, '100%': { opacity: '1' } },

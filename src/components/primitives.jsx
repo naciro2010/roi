@@ -11,7 +11,7 @@ import Icon from './Icon'
 /* La carte de contenu : la craie cernée d'un filet d'encre, angles droits. */
 export function Card({ as: Tag = 'div', className = '', children, ...props }) {
   return (
-    <Tag className={`border-2 border-line bg-surface ${className}`} {...props}>
+    <Tag className={`rounded-xl border border-line bg-surface shadow-card ${className}`} {...props}>
       {children}
     </Tag>
   )

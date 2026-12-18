@@ -12,7 +12,7 @@ export default function BlocEdition({ dossard, avancement, onOpen }) {
 
   return (
     // `shrink-0` : enfant direct d'une colonne flex qui défile.
-    <section className="surface-hero shrink-0">
+    <section className="surface-hero shrink-0 overflow-hidden rounded-2xl shadow-float">
       <button onClick={onOpen} className="block w-full px-5 py-4 text-left tap" aria-label={`La course : ${jours} jours avant ${EDITION.mois.toLowerCase()}`}>
         <div className="flex items-end justify-between gap-3">
           <div className="flex min-w-0 items-end gap-2">
@@ -31,7 +31,7 @@ export default function BlocEdition({ dossard, avancement, onOpen }) {
             {etapes.map((e) => (
               <span
                 key={e.id}
-                className={`h-1 flex-1 ${e.statut === 'fait' ? 'bg-brand-500' : e.statut === 'encours' ? 'bg-craie/45' : 'bg-craie/15'}`}
+                className={`h-1 flex-1 rounded-full ${e.statut === 'fait' ? 'bg-brand-500' : e.statut === 'encours' ? 'bg-craie/45' : 'bg-craie/15'}`}
               />
             ))}
           </div>
